@@ -12,8 +12,9 @@ Alias names are taken from an installed Papirus, so one glyph answers to every n
 python3 tools/build.py      # build/Aurora-Icons-{Dark,Light} and build/preview.html
 python3 tools/coverage.py   # which installed apps are covered
 python3 tools/sheet.py --from 213  # review sheet of catalog entries from index 213 on, on both Aurora panels
+python3 tools/places_sheet.py  # folders and trash on the Aurora window colours -> build/places.png
 bash tools/install.sh       # build and install both themes to ~/.local/share/icons
 python3 tools/fix-desktop.py  # launchers with an icon file path (snaps): dry run; --apply / --undo
 ```
 
-Status: 391 icons, 1696 names per theme (stage 1, first Papirus batch, batches 2a and 2b done). See docs/PLAN.md for what is next.
+Status: 391 app icons and 34 places (folders, trash), 1805 names per theme. See docs/PLAN.md for what is next.

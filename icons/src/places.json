@@ -1,0 +1,42 @@
+{
+ "_comment": "Places: folders with an embossed emblem (any glyph from src/glyphs) and the trash. names: the Icon= names they answer to.",
+ "colours": {
+  "dark":  {"back": ["#6a4ee6", "#1d9ccf"], "front": ["#8f72ff", "#38c8f0"], "emblem": "#22175a", "lip": 0.16, "depth": 0.62},
+  "light": {"back": ["#7d66f0", "#2fb3e0"], "front": ["#a993ff", "#5cd5f5"], "emblem": "#2c1e80", "lip": 0.40, "depth": 0.70}
+ },
+ "folders": [
+  {"emblem": null, "names": ["folder", "inode-directory", "folder-open", "folder-drag-accept", "folder-visiting", "gtk-directory", "stock_folder", "folder_open", "stock_open", "folder-temp", "folder-root"]},
+  {"emblem": "home", "names": ["user-home", "folder-home", "gnome-home", "folder_home", "folder_home2", "user-home-open"]},
+  {"emblem": "monitor", "names": ["user-desktop", "folder-desktop", "desktop"]},
+  {"emblem": "page-lines", "names": ["folder-documents", "folder-documents-open", "folder-text", "folder-txt", "folder_wordprocessing", "folder-notes"]},
+  {"emblem": "download", "names": ["folder-download", "folder-downloads", "folder-download-open", "folder-torrent"]},
+  {"emblem": "note", "names": ["folder-music", "folder-music-open", "folder-sound", "library-music"]},
+  {"emblem": "picture", "names": ["folder-pictures", "folder-pictures-open", "folder-images", "folder-image", "folder-picture", "folder-photos", "folder-photo", "folder-image-people"]},
+  {"emblem": "film", "names": ["folder-videos", "folder-videos-open", "folder-video", "folder-videocamera"]},
+  {"emblem": "layers", "names": ["folder-templates", "folder-templates-open"]},
+  {"emblem": "person", "names": ["folder-publicshare", "folder-publicshare-open", "folder-public"]},
+  {"emblem": "code-brackets", "names": ["folder-projects", "folder-development", "folder-code", "folder-script", "folder-html", "folder-java"]},
+  {"emblem": "git", "names": ["folder-git", "folder-github", "folder-gitlab"]},
+  {"emblem": "network", "names": ["folder-remote", "folder-remote-open", "folder-network", "network-workgroup", "gtk-network", "folder-wifi"]},
+  {"emblem": "cloud-bars", "names": ["folder-cloud", "folder-sync", "folder-mail-cloud", "folder-owncloud", "folder-pcloud", "folder-meocloud", "folder-yandex-disk", "folder-onedrive", "folder-mega"]},
+  {"emblem": "nextcloud", "names": ["folder-nextcloud"]},
+  {"emblem": "dropbox", "names": ["folder-dropbox"]},
+  {"emblem": "drive", "names": ["folder-google-drive", "folder-gdrive", "insync-folder"]},
+  {"emblem": "package", "names": ["folder-snap", "folder-applications", "folder-tar"]},
+  {"emblem": "gamepad", "names": ["folder-games"]},
+  {"emblem": "steam", "names": ["folder-steam"]},
+  {"emblem": "wineglass", "names": ["folder-wine"]},
+  {"emblem": "star4", "names": ["folder-favorites", "folder-bookmark", "folder-bookmarks", "user-bookmarks", "folder-important"]},
+  {"emblem": "clock", "names": ["folder-recent"]},
+  {"emblem": "history", "names": ["folder-backup"]},
+  {"emblem": "padlock", "names": ["folder-locked", "folder-encrypted", "folder-private"]},
+  {"emblem": "book", "names": ["folder-books"]},
+  {"emblem": "camera", "names": ["folder-camera"]},
+  {"emblem": "envelope", "names": ["folder-mail"]},
+  {"emblem": "android", "names": ["folder-android"]},
+  {"emblem": "disc", "names": ["folder-cd"]},
+  {"emblem": "refresh", "names": ["folder-syncthing"]},
+  {"emblem": "cube", "names": ["folder-vbox", "folder-vmware", "folder-docker"]}
+ ],
+ "trash": {"empty": ["user-trash", "trashcan_empty"], "full": ["user-trash-full", "trashcan_full"]}
+}

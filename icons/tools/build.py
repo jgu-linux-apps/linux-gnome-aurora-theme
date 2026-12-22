@@ -12,6 +12,7 @@ The same glyph gives both variants:
 There is no rim in either.
 """
 import argparse
+import sys
 import json
 import os
 import shutil
@@ -20,6 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 PAPIRUS_APPS = Path('/usr/share/icons/Papirus/64x64/apps')
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from places import load_places, folder, trash  # noqa: E402
 
 THEMES = {
     'dark': ('Aurora-Icons-Dark', 'Aurora icons for the dark Aurora theme'),
@@ -152,8 +156,9 @@ def build(out, use_papirus):
         (theme / 'index.theme').write_text(
             f'[Icon Theme]\nName={name}\nComment={comment}\n'
             f'Inherits={"Papirus-Dark" if variant == "dark" else "Papirus-Light"},Adwaita,hicolor\n'
-            'Directories=scalable/apps\n\n'
-            '[scalable/apps]\nSize=256\nMinSize=8\nMaxSize=512\nType=Scalable\nContext=Applications\n')
+            'Directories=scalable/apps,scalable/places\n\n'
+            '[scalable/apps]\nSize=256\nMinSize=8\nMaxSize=512\nType=Scalable\nContext=Applications\n\n'
+            '[scalable/places]\nSize=256\nMinSize=8\nMaxSize=512\nType=Scalable\nContext=Places\n')
         # names written in the catalog win over Papirus aliases of another icon
         declared = {n for icon in catalog for n in icon['names']}
         taken = set()
@@ -169,8 +174,29 @@ def build(out, use_papirus):
             for n in sorted(names - taken):
                 (apps / f'{n}.svg').symlink_to(f'{first}.svg')
                 taken.add(n)
+        stats['places'] = write_places(theme / 'scalable' / 'places', variant, glyphs, taken)
         stats['names'] = len(taken)
     return stats
+
+
+def write_places(where, variant, glyphs, taken):
+    """Folders and the trash; a name already used by an app icon stays with the app."""
+    where.mkdir(parents=True)
+    places = load_places()
+    items = [(f['names'], folder(glyphs.get(f['emblem']), variant, places)) for f in places['folders']]
+    items += [(places['trash']['empty'], trash(False, variant, places)),
+              (places['trash']['full'], trash(True, variant, places))]
+    count = 0
+    for names, inner in items:
+        names = [n for n in names if n not in taken]
+        if not names:
+            continue
+        (where / f'{names[0]}.svg').write_text(svg(inner))
+        for n in names[1:]:
+            (where / f'{n}.svg').symlink_to(f'{names[0]}.svg')
+        taken.update(names)
+        count += 1
+    return count
 
 
 # --- preview --------------------------------------------------------------
@@ -258,7 +284,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     stats = build(args.out, not args.no_papirus)
     preview(args.out)
-    print(f"{stats['icons']} icons, {stats['names']} names per theme -> {args.out}")
+    print(f"{stats['icons']} app icons, {stats['places']} places, {stats['names']} names per theme -> {args.out}")
 
 
 if __name__ == '__main__':

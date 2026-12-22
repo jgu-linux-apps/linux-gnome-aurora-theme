@@ -35,5 +35,5 @@ for t in "${THEMES[@]}"; do
         mv -T "$tmp" "$DEST/$t"
     fi
     touch "$DEST/$t"                           # tells running apps and the Shell to look again
-    echo "installed $DEST/$t ($(find "$DEST/$t/scalable/apps" -name '*.svg' | wc -l) names)"
+    echo "installed $DEST/$t ($(find "$DEST/$t/scalable" -name '*.svg' | wc -l) names)"
 done

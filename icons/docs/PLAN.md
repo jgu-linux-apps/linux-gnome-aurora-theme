@@ -99,6 +99,17 @@ Pełny GNOME: 97 ikon, 30 nowych glifów, razem 391 ikon i 1696 nazw w każdym m
 - Polari miał najpierw glif Signala (dymek z przerywaną obwódką). Dostał zwykły dymek czatu, żeby się nie myliły.
 - Arkusze: `build/batch2b-1.png`, `build/batch2b-2.png`.
 
+### Etap 4a — foldery i kosz, gotowe (2026-12-22)
+
+Foldery z Papirusa (niebieskie) zastąpione folderami Aurora w obu wariantach: 32 rodzaje folderów i kosz (pusty i pełny), 109 nazw.
+
+- **Kształt jak w macOS, po naszemu:** tylny płat z zakładką i szerszy przedni płat w gradiencie Aurory (fiolet → cyjan), bez obwódki, z cieniem i jasnym refleksem na górnej krawędzi. Ciemny wariant jest głębszy, jasny jaśniejszy.
+- **Emblemat wytłoczony** w przednim płacie: ciemniejszy odcień folderu z jasną krawędzią pod spodem. Emblematem może być dowolny glif z `src/glyphs`. Nowe glify: `home`, `monitor`.
+- **Pokryte:** katalog domowy, Pulpit, Dokumenty, Pobrane, Muzyka, Obrazy, Wideo, Szablony, Publiczny, Projekty (i development/code), git, sieć/zdalne, chmury (Nextcloud, Dropbox, Dysk Google i inne), snap, gry, Steam, Wine, ulubione, ostatnie, kopia zapasowa, zablokowane, książki, aparat, poczta, Android, CD, Syncthing, maszyny wirtualne.
+- Dane w `src/places.json`, rysowanie w `tools/places.py`, arkusz `tools/places_sheet.py` (na kolorach okna Aurory) → `build/places.png`.
+- Makieta `mockups/home_folders.py` porównała wersję A (gradient fiolet → cyjan) z B (spokojny barwinek, bliżej macOS). **Decyzja z 2026-12-22: zostaje A**, bo jest czytelniejsza na jasnym lawendowym oknie i spójna z ikonami aplikacji.
+- Ikony symboliczne w pasku bocznym Plików (`*-symbolic`) zostają bez zmian, bo motyw już je przekolorowuje.
+
 ### Stan i co dalej
 
 Zrobione:
@@ -106,13 +117,14 @@ Zrobione:
 - [x] Etap 1: GNOME, Ubuntu i wszystkie Twoje aplikacje (bez ikony Aurora zostały tylko JGu Linux Apps, zgodnie z założeniem).
 - [x] Pierwsza porcja z Papirusa (122 ikony) i etap 2a (81 ikon).
 - [x] Etap 2b: pełny GNOME i GNOME Circle (97 ikon).
+- [x] Etap 4a: foldery i kosz (34 ikony miejsc, 109 nazw).
 - [x] Prywatne repo `jgu-linux-apps/linux-gnome-aurora-theme`, ikony w `icons/`.
 
 Do zrobienia:
 - [ ] **2c, dalsze marki:** WPS Office, OnlyOffice, Microsoft 365 i Teams, Moonlight, Parsec, Steam Link, Heroic, Ryujinx, Cemu, Waydroid, Proton/Wine (ProtonUp, Protontricks), LocalSend, Tailscale, Proton Pass, Standard Notes, Logseq, Zettlr, Betterbird, Lunar Client, gry popularne na Linuksie (Minetest, SuperTuxKart, 0 A.D., OpenTTD, Wesnoth).
 - [ ] **2d, długi ogon przez podobieństwo:** ogólne narzędzia (edytory, odtwarzacze, terminale, kalkulatory) dostają wspólne glify z listy Papirusa. Marki zostają przy oryginale z Papirusa.
 - [ ] **Etap 3, połączenie z motywem** (pliki motywu, poza `icons/`): przełączanie Aurora-Icons-Dark/Light razem z trybem ciemnym/jasnym, ikony w paczce `.deb` i w `jgu-apt`.
-- [ ] **Etap 4, foldery i typy plików:** `places` i `mimetypes` w stylu Aurora.
+- [ ] **Etap 4b, urządzenia i typy plików:** dyski, pendrive, płyty, komputer (`devices`) oraz typy plików (`mimetypes`: PDF, obrazy, archiwa, dokumenty, kod) w stylu folderów.
 - [ ] **Etap 5, publikacja:** licencja GPL-3.0, README ze zrzutami (bez nazwy Wi-Fi), upublicznienie repo. Tylko na Twoją decyzję.
 
 ## 4. Etapy
