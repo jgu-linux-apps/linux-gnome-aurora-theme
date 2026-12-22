@@ -6,7 +6,11 @@ export const PALETTES = {
         text2: 'rgba(236, 235, 255, 0.68)',
         text3: 'rgba(236, 235, 255, 0.46)',
         glass: 'rgba(40, 30, 78, 0.70)',
-        panel: 'rgba(40, 30, 78, 0.70)',
+        // the top bar lets the blurred wallpaper through, as the macOS menu bar
+        panel: 'rgba(40, 30, 78, 0.30)',
+        // frosted: the blurred wallpaper under the top bar veiled in white and made more colourful (blur.js)
+        panelFrost: 0.10,
+        panelSaturation: 1.5,
         // the same surfaces when the blur is off
         panelSolid: 'rgba(30, 23, 60, 0.97)',
         glassSolid: 'rgba(40, 31, 76, 0.97)',
@@ -45,8 +49,10 @@ export const PALETTES = {
         text2: 'rgba(31, 26, 58, 0.74)',
         text3: 'rgba(31, 26, 58, 0.60)',
         glass: 'rgba(218, 210, 243, 0.76)',
-        // the top bar is a shade deeper and nearly solid, so white tray icons of apps stay visible
-        panel: 'rgba(192, 180, 230, 0.93)',
+        // the top bar lets the blurred wallpaper through; tray icons follow the colour seen there (tray.js)
+        panel: 'rgba(214, 204, 242, 0.40)',
+        panelFrost: 0.30,
+        panelSaturation: 1.5,
         panelSolid: 'rgba(192, 180, 230, 0.99)',
         glassSolid: 'rgba(226, 219, 246, 0.98)',
         solid: 'rgba(226, 219, 246, 0.98)',

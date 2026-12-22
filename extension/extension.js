@@ -134,7 +134,12 @@ export default class AuroraTheme extends Extension {
 
     _addPanelBlur() {
         if (this._blurOn)
-            this._guard(() => this._addBlur(Main.panel, Main.layoutManager.panelBox, {wallpaperOnly: true}));
+            this._guard(() => this._addBlur(Main.panel, Main.layoutManager.panelBox, {wallpaperOnly: true, vibrancy: this._panelVibrancy}));
+    }
+
+    get _panelVibrancy() {
+        const p = PALETTES[this._variant ?? 'dark'];
+        return [p.panelFrost, p.panelSaturation];
     }
 
     // a setting changed: new colours, and the blur on or off
@@ -229,6 +234,7 @@ export default class AuroraTheme extends Extension {
             };
             this._variant = variant;
             this._appVariant = system;
+            this._blurs?.get(Main.panel)?.setVibrancy(...this._panelVibrancy);
             this._file = write('gnome-shell', css);
             this._loadDockSheet(null);
             Main.setThemeStylesheet(this._file.get_path());

@@ -57,11 +57,38 @@ const RoundedCorners = GObject.registerClass({
     }
 });
 
+// the macOS "vibrancy" of the top bar: the blurred wallpaper a little more colourful and veiled in white, so the glass
+// shows even over an even, dark sky, where a blur alone changes nothing
+const Vibrancy = GObject.registerClass({
+    GTypeName: 'AuroraThemeVibrancy',
+}, class Vibrancy extends Clutter.ShaderEffect {
+    vfunc_get_static_snippet() {
+        return Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT, `
+            uniform float au_frost;
+            uniform float au_saturation;
+        `, `
+            float au_a = max(cogl_color_out.a, 0.0001);
+            vec3 au_rgb = cogl_color_out.rgb / au_a;
+            float au_grey = dot(au_rgb, vec3(0.2126, 0.7152, 0.0722));
+            au_rgb = clamp(mix(vec3(au_grey), au_rgb, au_saturation), 0.0, 1.0);
+            au_rgb = mix(au_rgb, vec3(1.0), au_frost);
+            cogl_color_out.rgb = au_rgb * au_a;
+        `);
+    }
+
+    set(frost, saturation) {
+        this.set_uniform_value('au_frost', float(frost));
+        this.set_uniform_value('au_saturation', float(saturation));
+        this.queue_repaint();
+    }
+});
+
 export const Blur = GObject.registerClass({
     GTypeName: 'AuroraThemeBlur',
 }, class Blur extends Clutter.Actor {
     // target: the glass surface; host: its ancestor directly in the uiGroup, the blur goes just below it
-    _init(target, host, {wallpaperOnly = false} = {}) {
+    // vibrancy: [frost, saturation] for the top bar
+    _init(target, host, {wallpaperOnly = false, vibrancy = null} = {}) {
         super._init({name: 'aurora-theme-blur', reactive: false, clip_to_allocation: true, visible: false});
         this._target = target;
         this._host = host;
@@ -80,6 +107,11 @@ export const Blur = GObject.registerClass({
             this._blurred.add_child(clone);
             return clone;
         });
+        if (vibrancy) {
+            this._vibrancy = new Vibrancy();
+            this._vibrancy.set(...vibrancy);
+            this.add_effect(this._vibrancy);
+        }
         if (!wallpaperOnly) {
             this._corners = new RoundedCorners();
             this.add_effect(this._corners);
@@ -96,6 +128,10 @@ export const Blur = GObject.registerClass({
         });
         Main.layoutManager.uiGroup.insert_child_below(this, host);
         this._track();
+    }
+
+    setVibrancy(frost, saturation) {
+        this._vibrancy?.set(frost, saturation);
     }
 
     // follow the surface frame by frame, only while it is on the screen
