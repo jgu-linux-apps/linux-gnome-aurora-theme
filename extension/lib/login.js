@@ -45,8 +45,11 @@ export class LoginShare {
         this._background = null;
     }
 
+    // one copy at a time: the light and the dark wallpaper often change together, and two copies at once wrote to the
+    // same temporary file (the second found it already moved)
     sync() {
-        this._sync().catch(e => console.error(`Aurora Theme: login share: ${e}`));
+        this._queue = (this._queue ?? Promise.resolve()).then(() => this._sync())
+            .catch(e => console.error(`Aurora Theme: login share: ${e}`));
     }
 
     async _sync() {

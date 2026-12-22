@@ -28,7 +28,7 @@ Requires GNOME Shell 51 (Ubuntu 26.10).
 
 ## Install
 
-    sudo apt install ./linux-gnome-aurora-theme_0.4.7_all.deb
+    sudo apt install ./linux-gnome-aurora-theme_0.4.8_all.deb
 
 Log out and in, then turn on **Aurora Theme** in the Extensions app.
 
