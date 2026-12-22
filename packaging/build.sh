@@ -27,8 +27,10 @@ for v in Light Dark; do
         "$v" "$(echo $v | tr A-Z a-z)" > "$STAGE/usr/share/themes/Aurora-$v/gnome-shell/gnome-shell.css"
     chmod 644 "$STAGE/usr/share/themes/Aurora-$v/gnome-shell/gnome-shell.css"
 done
-install -m644 "$ROOT/README.md" "$DOC/"; install -m644 "$ROOT/LICENSE" "$DOC/copyright"
-# the Aurora wallpapers (made by tools/wallpapers/make_wallpapers.py and make_scenes.py): each light/dark pair is one entry in
+install -m644 "$ROOT/README.md" "$DOC/"
+# the photo wallpapers keep their own licences (public domain, CC0, CC BY-SA 4.0), listed after the theme's licence
+cat "$ROOT/LICENSE" - "$ROOT/wallpapers/CREDITS" > "$DOC/copyright" <<< ""; chmod 644 "$DOC/copyright"
+# the Aurora wallpapers (made by tools/wallpapers/make_wallpapers.py, make_scenes.py and make_photos.py): each light/dark pair is one entry in
 # Settings > Appearance, which switches between the two with the system style
 BG="$STAGE/usr/share/backgrounds/aurora-theme"; BGP="$STAGE/usr/share/gnome-background-properties"
 mkdir -p "$BG" "$BGP"
@@ -37,8 +39,9 @@ install -m644 "$ROOT"/wallpapers/aurora-*-{light,dark}.jpg "$BG/"
     echo '<?xml version="1.0" encoding="UTF-8"?>'
     echo '<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">'
     echo '<wallpapers>'
-    for w in aurora:Aurora waves:"Aurora Waves" fjord:"Aurora Fjord" silk:"Aurora Silk" mist:"Aurora Mist" \
-             dunes:"Aurora Dunes" ridges:"Aurora Ridges" tide:"Aurora Tide" slate:"Aurora Slate" pines:"Aurora Pines"; do
+    for w in aurora:Aurora waves:"Aurora Waves" fjord:"Aurora Fjord" dunes:"Aurora Dunes" ridges:"Aurora Ridges" \
+             tide:"Aurora Tide" hebgen:"Aurora Hebgen Lake" bearlake:"Aurora Bear Lake" abisko:"Aurora Abisko" \
+             oksfjord:"Aurora Øksfjord" brofjord:"Aurora Brofjord"; do
         [ -f "$BG/aurora-${w%%:*}-light.jpg" ] && [ -f "$BG/aurora-${w%%:*}-dark.jpg" ] || { echo "missing wallpaper ${w%%:*}" >&2; exit 1; }
         cat <<XML
   <wallpaper deleted="false">
@@ -94,7 +97,7 @@ Description: Aurora look for the whole GNOME Shell
  screen and, when turned on with gnome-aurora-theme-login, the login screen.
  Also the Aurora icon themes (Aurora-Icons-Dark and Aurora-Icons-Light), which
  follow light and dark; icons not drawn yet come from Papirus.
- And ten Aurora wallpapers, each a light/dark pair, in Settings > Appearance,
+ And eleven Aurora wallpapers, each a light/dark pair, in Settings > Appearance,
  and an Aurora boot splash, turned on with gnome-aurora-theme-boot.
  Turn it on in the Extensions app after logging in again.
 CTL

@@ -13,7 +13,8 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter
 
-MOTIFS = ("aurora", "waves", "fjord", "silk", "mist")
+# silk and mist (still drawable below) left the package in 0.5.7, so they are no longer drawn by default
+MOTIFS = ("aurora", "waves", "fjord")
 TITLES = {"aurora": "Aurora", "waves": "Aurora Waves", "fjord": "Aurora Fjord",
           "silk": "Aurora Silk", "mist": "Aurora Mist"}
 

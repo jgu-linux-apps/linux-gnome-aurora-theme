@@ -19,7 +19,8 @@ from scipy.ndimage import gaussian_filter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_wallpapers import Canvas, finish, hexc, ramp, screen, smoothstep, wave1d  # noqa: E402
 
-SCENES = ("dunes", "ridges", "tide", "slate", "pines")
+# slate and pines (still drawable below) left the package in 0.5.7, so they are no longer drawn by default
+SCENES = ("dunes", "ridges", "tide")
 TITLES = {"dunes": "Aurora Dunes", "ridges": "Aurora Ridges", "tide": "Aurora Tide",
           "slate": "Aurora Slate", "pines": "Aurora Pines"}
 

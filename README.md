@@ -19,7 +19,8 @@ mode, muted lavender glass in light mode.
   your wallpaper smoked behind them and blurred behind the password field
 - Aurora icons (Aurora-Icons-Dark and Aurora-Icons-Light, in the package): app, folder, device and file type icons
   without rims, switched together with light/dark; icons not drawn yet come from Papirus (see `icons/`)
-- Ten Aurora wallpapers (five in the theme's violet, five quiet neutral scenes), each a light and a dark version, in Settings →
+- Eleven Aurora wallpapers (three in the theme's violet, three quiet neutral scenes, five real photographs: auroras,
+  snow-lit fjords), each a light and a dark version, in Settings →
   Appearance; the picture switches together with light/dark (see below)
 - Aurora boot splash, when turned on (see below): aurora curtains over a night sky, the Aurora mark and pulsing dots
   instead of the maker's logo and the spinner, with Ubuntu's logo kept at the bottom (a link to the system's own
@@ -57,18 +58,36 @@ Picking another icon theme yourself turns the switch off and keeps your choice.
 
 ## Wallpapers
 
-Ten wallpapers, 3840×2160, drawn from code (no photos, so no third-party licences). Five are in the theme's colours:
-Aurora, Aurora Waves, Aurora Fjord, Aurora Silk and Aurora Mist. Five are quiet, desaturated scenes on which the violet
-glass stands out instead of blending in, each one place by day (light) and by moonlight (dark): Aurora Dunes,
-Aurora Ridges, Aurora Tide, Aurora Slate and Aurora Pines. They are installed in
+Eleven wallpapers, 3840×2160. Three are drawn from code in the theme's colours: Aurora, Aurora Waves and Aurora Fjord.
+Three are quiet, desaturated scenes drawn from code, on which the violet glass stands out instead of blending in, each
+one place by day (light) and by moonlight (dark): Aurora Dunes, Aurora Ridges and Aurora Tide. Five are real
+photographs from Wikimedia Commons in greens, golds and blues (never violet), each graded into a light and a dark
+version of the same place, with the light one's brightness capped so it does not glare: Aurora Hebgen Lake, Aurora
+Bear Lake and Aurora Abisko (northern lights; by night for dark, a soft hazy dawn for light), Aurora Øksfjord (low
+sun over a fjord; turned into a cool night for dark) and Aurora Brofjord (moon over a fjord at blue hour). They are
+installed in
 `/usr/share/backgrounds/aurora-theme` and listed in Settings → Appearance; each entry holds a light and a dark
 picture and GNOME shows the one that matches the system style. Aurora Waves is the default wallpaper (a gsettings
 override, `50_linux-gnome-aurora-theme.gschema.override`): it shows for anyone who has not picked a wallpaper yet,
 and a wallpaper you picked yourself stays.
 
-`python3 tools/wallpapers/make_wallpapers.py` (the violet five) and `python3 tools/wallpapers/make_scenes.py` (the
-scenes) draw them again into `wallpapers/` (numpy, scipy and Pillow; `--width 960 --sheet --out DIR` for a quick
-preview sheet; the scenes' sheet shows each pair under a mock Aurora panel and dock).
+`python3 tools/wallpapers/make_wallpapers.py` (the violet ones), `python3 tools/wallpapers/make_scenes.py` (the
+scenes) and `python3 tools/wallpapers/make_photos.py --fetch` (the photos; `--fetch` downloads the originals, about
+25 MB, into `~/.cache/aurora-theme-photos`) make them again into `wallpapers/` (numpy, scipy and Pillow; `--width 960
+--sheet --out DIR` for a quick preview sheet; the scenes' and photos' sheets show each pair under a mock Aurora panel
+and dock).
+
+Photo credits (the photo wallpapers keep these licences, not the theme's licence; the graded versions of the CC BY-SA
+photos are CC BY-SA 4.0 too; also in `wallpapers/CREDITS` and the package's copyright file):
+
+- Aurora Hebgen Lake: "Aurora borealis at Earthquake Lake", Ellen Butler, USDA Forest Service, Northern Region,
+  public domain
+- Aurora Bear Lake: "The Aurora Borealis or Northern Lights shine above Bear Lake in Alaska", SSgt Joshua Strang,
+  U.S. Air Force, public domain
+- Aurora Abisko: "Aurora in Abisko near Torneträsk", Pavel.shyshkouski, CC BY-SA 4.0
+- Aurora Øksfjord: "Low sunlight at Øksfjorden in Loppa, Troms og Finnmark, Norway, 2022 August", Ximonic (Simo
+  Räsänen), CC BY-SA 4.0
+- Aurora Brofjord: "Moon and clouds over Brofjorden 2", W.carter, CC0
 
 ## Development
 
