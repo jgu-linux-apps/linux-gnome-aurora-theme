@@ -19,7 +19,7 @@ mode, muted lavender glass in light mode.
   your wallpaper smoked behind them and blurred behind the password field
 - Aurora icons (Aurora-Icons-Dark and Aurora-Icons-Light, in the package): app, folder, device and file type icons
   without rims, switched together with light/dark; icons not drawn yet come from Papirus (see `icons/`)
-- Five Aurora wallpapers (Aurora, Waves, Fjord, Silk, Mist), each a light and a dark version, in Settings →
+- Ten Aurora wallpapers (five in the theme's violet, five quiet neutral scenes), each a light and a dark version, in Settings →
   Appearance; the picture switches together with light/dark (see below)
 - Not changed: older GTK 3 apps get the colours only partly (libhandy apps such as
   Disks keep their own)
@@ -28,7 +28,7 @@ Requires GNOME Shell 51 (Ubuntu 26.10).
 
 ## Install
 
-    sudo apt install ./linux-gnome-aurora-theme_0.4.8_all.deb
+    sudo apt install ./linux-gnome-aurora-theme_0.4.10_all.deb
 
 Log out and in, then turn on **Aurora Theme** in the Extensions app.
 
@@ -54,13 +54,18 @@ Picking another icon theme yourself turns the switch off and keeps your choice.
 
 ## Wallpapers
 
-Five wallpapers in the theme's colours, 3840×2160, drawn from code (no photos, so no third-party licences):
-Aurora, Aurora Waves, Aurora Fjord, Aurora Silk and Aurora Mist. They are installed in
+Ten wallpapers, 3840×2160, drawn from code (no photos, so no third-party licences). Five are in the theme's colours:
+Aurora, Aurora Waves, Aurora Fjord, Aurora Silk and Aurora Mist. Five are quiet, desaturated scenes on which the violet
+glass stands out instead of blending in, each one place by day (light) and by moonlight (dark): Aurora Dunes,
+Aurora Ridges, Aurora Tide, Aurora Slate and Aurora Pines. They are installed in
 `/usr/share/backgrounds/aurora-theme` and listed in Settings → Appearance; each entry holds a light and a dark
-picture and GNOME shows the one that matches the system style. The package never sets a wallpaper by itself.
+picture and GNOME shows the one that matches the system style. Aurora Waves is the default wallpaper (a gsettings
+override, `50_linux-gnome-aurora-theme.gschema.override`): it shows for anyone who has not picked a wallpaper yet,
+and a wallpaper you picked yourself stays.
 
-`python3 tools/wallpapers/make_wallpapers.py` draws them again into `wallpapers/` (numpy, scipy and Pillow;
-`--width 960 --sheet --out DIR` for a quick preview sheet).
+`python3 tools/wallpapers/make_wallpapers.py` (the violet five) and `python3 tools/wallpapers/make_scenes.py` (the
+scenes) draw them again into `wallpapers/` (numpy, scipy and Pillow; `--width 960 --sheet --out DIR` for a quick
+preview sheet; the scenes' sheet shows each pair under a mock Aurora panel and dock).
 
 ## Development
 

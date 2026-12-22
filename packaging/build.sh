@@ -22,7 +22,7 @@ for v in Light Dark; do
     chmod 644 "$STAGE/usr/share/themes/Aurora-$v/gnome-shell/gnome-shell.css"
 done
 install -m644 "$ROOT/README.md" "$DOC/"; install -m644 "$ROOT/LICENSE" "$DOC/copyright"
-# the Aurora wallpapers (made by tools/wallpapers/make_wallpapers.py): each light/dark pair is one entry in
+# the Aurora wallpapers (made by tools/wallpapers/make_wallpapers.py and make_scenes.py): each light/dark pair is one entry in
 # Settings > Appearance, which switches between the two with the system style
 BG="$STAGE/usr/share/backgrounds/aurora-theme"; BGP="$STAGE/usr/share/gnome-background-properties"
 mkdir -p "$BG" "$BGP"
@@ -31,7 +31,8 @@ install -m644 "$ROOT"/wallpapers/aurora-*-{light,dark}.jpg "$BG/"
     echo '<?xml version="1.0" encoding="UTF-8"?>'
     echo '<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">'
     echo '<wallpapers>'
-    for w in aurora:Aurora waves:"Aurora Waves" fjord:"Aurora Fjord" silk:"Aurora Silk" mist:"Aurora Mist"; do
+    for w in aurora:Aurora waves:"Aurora Waves" fjord:"Aurora Fjord" silk:"Aurora Silk" mist:"Aurora Mist" \
+             dunes:"Aurora Dunes" ridges:"Aurora Ridges" tide:"Aurora Tide" slate:"Aurora Slate" pines:"Aurora Pines"; do
         [ -f "$BG/aurora-${w%%:*}-light.jpg" ] && [ -f "$BG/aurora-${w%%:*}-dark.jpg" ] || { echo "missing wallpaper ${w%%:*}" >&2; exit 1; }
         cat <<XML
   <wallpaper deleted="false">
@@ -48,6 +49,19 @@ XML
     echo '</wallpapers>'
 } > "$BGP/aurora-theme.xml"
 chmod 644 "$BGP/aurora-theme.xml"
+# Aurora Waves as the default wallpaper: this only changes the default, so anyone who picked a wallpaper keeps it.
+# Ubuntu sets its own in an ":ubuntu" section, which wins over a plain one, so both are here; the 50_ prefix comes
+# after Ubuntu's 10_ file. glib's dpkg trigger recompiles the schemas on install and removal.
+DEF_L="file:///usr/share/backgrounds/aurora-theme/aurora-waves-light.jpg"
+DEF_D="file:///usr/share/backgrounds/aurora-theme/aurora-waves-dark.jpg"
+[ -f "$BG/aurora-waves-light.jpg" ] && [ -f "$BG/aurora-waves-dark.jpg" ] || { echo "missing default wallpaper" >&2; exit 1; }
+mkdir -p "$STAGE/usr/share/glib-2.0/schemas"
+OVR="$STAGE/usr/share/glib-2.0/schemas/50_linux-gnome-aurora-theme.gschema.override"
+for sec in "" ":ubuntu"; do
+    printf "[org.gnome.desktop.background%s]\npicture-uri = '%s'\npicture-uri-dark = '%s'\n\n" "$sec" "$DEF_L" "$DEF_D"
+    printf "[org.gnome.desktop.screensaver%s]\npicture-uri = '%s'\n\n" "$sec" "$DEF_L"
+done > "$OVR"
+chmod 644 "$OVR"
 # the Aurora icon themes, built from icons/ (alias names come from the Papirus installed on the build machine)
 # the full set (every Papirus app name) needs Papirus here: without it the long tail would be silently missing
 [ -d /usr/share/icons/Papirus/64x64/apps ] || { echo "papirus-icon-theme is needed to build the icons" >&2; exit 1; }
@@ -74,7 +88,7 @@ Description: Aurora look for the whole GNOME Shell
  screen and, when turned on with gnome-aurora-theme-login, the login screen.
  Also the Aurora icon themes (Aurora-Icons-Dark and Aurora-Icons-Light), which
  follow light and dark; icons not drawn yet come from Papirus.
- And five Aurora wallpapers, each a light/dark pair, in Settings > Appearance.
+ And ten Aurora wallpapers, each a light/dark pair, in Settings > Appearance.
  Turn it on in the Extensions app after logging in again.
 CTL
 # the folder where each person's session leaves the wallpaper and light/dark choice for the login screen: anyone may
