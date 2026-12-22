@@ -1,0 +1,3 @@
+<path d="M60 96 196 52v42L60 138Z" fill="#MAIN" stroke="#MAIN" stroke-width="6" stroke-linejoin="round"/>
+<path d="M60 118l136 44v-42L60 76Z" fill="#ALT" stroke="#ALT" stroke-width="6" stroke-linejoin="round"/>
+<path d="M60 162l136-44v42L60 204Z" fill="#MAIN" stroke="#MAIN" stroke-width="6" stroke-linejoin="round"/>

@@ -1,0 +1,4 @@
+<path d="M98 52 42 150l28 50 56-98Z" fill="#ALT" stroke="#ALT" stroke-width="6" stroke-linejoin="round"/>
+<path d="M98 52h60l58 98h-58Z" fill="#MAIN" stroke="#MAIN" stroke-width="6" stroke-linejoin="round"/>
+<path d="M72 200h116l28-46H100Z" fill="#MAIN" stroke="#MAIN" stroke-width="6" stroke-linejoin="round"/>
+<path d="M98 52l58 98M72 200l28-46" stroke="#CUT" stroke-width="7"/>

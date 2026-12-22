@@ -1,0 +1,1604 @@
+{
+ "_comment": "One entry per icon. names: the Icon= names it answers to; more names are added from Papirus aliases at build time.",
+ "icons": [
+  {
+   "glyph": "folder",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Nautilus",
+    "system-file-manager",
+    "nautilus"
+   ]
+  },
+  {
+   "glyph": "terminal",
+   "family": "slate",
+   "names": [
+    "org.gnome.Ptyxis",
+    "org.gnome.Console",
+    "org.gnome.Terminal",
+    "utilities-terminal"
+   ]
+  },
+  {
+   "glyph": "gear",
+   "family": "aurora",
+   "names": [
+    "org.gnome.Settings",
+    "preferences-system",
+    "gnome-control-center"
+   ]
+  },
+  {
+   "glyph": "page-lines",
+   "family": "aurora",
+   "names": [
+    "org.gnome.TextEditor",
+    "accessories-text-editor"
+   ]
+  },
+  {
+   "glyph": "calculator",
+   "family": "teal",
+   "names": [
+    "org.gnome.Calculator",
+    "accessories-calculator"
+   ]
+  },
+  {
+   "glyph": "bag",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Software",
+    "system-software-install"
+   ]
+  },
+  {
+   "glyph": "calendar",
+   "family": "rose",
+   "names": [
+    "org.gnome.Calendar"
+   ]
+  },
+  {
+   "glyph": "camera",
+   "family": "slate",
+   "names": [
+    "org.gnome.Snapshot"
+   ]
+  },
+  {
+   "glyph": "remote",
+   "family": "teal",
+   "names": [
+    "org.gnome.Connections"
+   ]
+  },
+  {
+   "glyph": "clock",
+   "family": "gold",
+   "names": [
+    "org.gnome.clocks"
+   ]
+  },
+  {
+   "glyph": "weather",
+   "family": "gold",
+   "names": [
+    "org.gnome.Weather"
+   ]
+  },
+  {
+   "glyph": "map",
+   "family": "mint",
+   "names": [
+    "org.gnome.Maps",
+    "gnome-maps",
+    "maps"
+   ]
+  },
+  {
+   "glyph": "picture",
+   "family": "ember",
+   "names": [
+    "org.gnome.Loupe",
+    "eog"
+   ]
+  },
+  {
+   "glyph": "play",
+   "family": "ember",
+   "names": [
+    "org.gnome.Showtime",
+    "org.gnome.Totem"
+   ]
+  },
+  {
+   "glyph": "speaker",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Decibels"
+   ]
+  },
+  {
+   "glyph": "note",
+   "family": "rose",
+   "names": [
+    "org.gnome.Music"
+   ]
+  },
+  {
+   "glyph": "book",
+   "family": "rose",
+   "names": [
+    "org.gnome.Papers",
+    "org.gnome.Evince"
+   ]
+  },
+  {
+   "glyph": "compass",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Epiphany"
+   ]
+  },
+  {
+   "glyph": "scanner",
+   "family": "teal",
+   "names": [
+    "org.gnome.SimpleScan",
+    "simple-scan"
+   ]
+  },
+  {
+   "glyph": "lifebuoy",
+   "family": "aurora",
+   "names": [
+    "org.gnome.Yelp",
+    "help-browser"
+   ]
+  },
+  {
+   "glyph": "logs",
+   "family": "teal",
+   "names": [
+    "org.gnome.Logs"
+   ]
+  },
+  {
+   "glyph": "signpost",
+   "family": "aurora",
+   "names": [
+    "org.gnome.Tour"
+   ]
+  },
+  {
+   "glyph": "disk",
+   "family": "teal",
+   "names": [
+    "org.gnome.DiskUtility",
+    "gnome-disks"
+   ]
+  },
+  {
+   "glyph": "pie",
+   "family": "teal",
+   "names": [
+    "org.gnome.baobab"
+   ]
+  },
+  {
+   "glyph": "pulse",
+   "family": "teal",
+   "names": [
+    "org.gnome.Resources",
+    "org.gnome.SystemMonitor"
+   ]
+  },
+  {
+   "glyph": "flame",
+   "family": "ember",
+   "names": [
+    "org.gnome.Sysprof"
+   ]
+  },
+  {
+   "glyph": "sliders",
+   "family": "aurora",
+   "names": [
+    "org.gnome.tweaks"
+   ]
+  },
+  {
+   "glyph": "key",
+   "family": "gold",
+   "names": [
+    "org.gnome.seahorse.Application"
+   ]
+  },
+  {
+   "glyph": "puzzle",
+   "family": "aurora",
+   "names": [
+    "org.gnome.Extensions"
+   ]
+  },
+  {
+   "glyph": "person",
+   "family": "mint",
+   "names": [
+    "org.gnome.Contacts"
+   ]
+  },
+  {
+   "glyph": "smiley",
+   "family": "gold",
+   "names": [
+    "org.gnome.Characters"
+   ]
+  },
+  {
+   "glyph": "letter",
+   "family": "aurora",
+   "names": [
+    "org.gnome.font-viewer"
+   ]
+  },
+  {
+   "glyph": "cube",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Boxes",
+    "gnome-boxes"
+   ]
+  },
+  {
+   "glyph": "mic",
+   "family": "rose",
+   "names": [
+    "org.gnome.SoundRecorder"
+   ]
+  },
+  {
+   "glyph": "archive",
+   "family": "gold",
+   "names": [
+    "org.gnome.FileRoller"
+   ]
+  },
+  {
+   "glyph": "crop",
+   "family": "aurora",
+   "names": [
+    "org.gnome.Screenshot"
+   ]
+  },
+  {
+   "glyph": "battery",
+   "family": "mint",
+   "names": [
+    "org.gnome.PowerStats"
+   ]
+  },
+  {
+   "glyph": "vault",
+   "family": "teal",
+   "names": [
+    "org.gnome.DejaDup",
+    "deja-dup"
+   ]
+  },
+  {
+   "glyph": "bag",
+   "family": "ember",
+   "names": [
+    "snap-store"
+   ]
+  },
+  {
+   "glyph": "refresh",
+   "family": "teal",
+   "names": [
+    "system-software-update",
+    "update-manager"
+   ]
+  },
+  {
+   "glyph": "chip-up",
+   "family": "teal",
+   "names": [
+    "firmware-updater"
+   ]
+  },
+  {
+   "glyph": "shield-check",
+   "family": "teal",
+   "names": [
+    "desktop-security-center"
+   ]
+  },
+  {
+   "glyph": "package",
+   "family": "aurora",
+   "names": [
+    "software-properties",
+    "software-properties-gtk",
+    "jockey"
+   ]
+  },
+  {
+   "glyph": "translate",
+   "family": "ocean",
+   "names": [
+    "preferences-desktop-locale",
+    "gnome-language-selector"
+   ]
+  },
+  {
+   "glyph": "usb",
+   "family": "teal",
+   "names": [
+    "usb-creator-gtk",
+    "usb-creator-kde"
+   ]
+  },
+  {
+   "glyph": "network",
+   "family": "ocean",
+   "names": [
+    "preferences-system-network",
+    "nm-connection-editor"
+   ]
+  },
+  {
+   "glyph": "keyboard",
+   "family": "aurora",
+   "names": [
+    "ibus-setup",
+    "input-keyboard"
+   ]
+  },
+  {
+   "glyph": "palette",
+   "family": "dusk",
+   "names": [
+    "preferences-desktop-theme"
+   ]
+  },
+  {
+   "glyph": "shield-brick",
+   "family": "ember",
+   "names": [
+    "gufw"
+   ]
+  },
+  {
+   "glyph": "envelope",
+   "family": "ocean",
+   "names": [
+    "thunderbird",
+    "org.mozilla.Thunderbird"
+   ]
+  },
+  {
+   "glyph": "vinyl",
+   "family": "rose",
+   "names": [
+    "org.gnome.Rhythmbox3",
+    "rhythmbox"
+   ]
+  },
+  {
+   "glyph": "download",
+   "family": "rose",
+   "names": [
+    "transmission-gtk",
+    "com.transmissionbt.Transmission",
+    "transmission"
+   ]
+  },
+  {
+   "glyph": "remote",
+   "family": "ocean",
+   "names": [
+    "org.remmina.Remmina"
+   ]
+  },
+  {
+   "glyph": "aperture",
+   "family": "ember",
+   "names": [
+    "org.gnome.Shotwell",
+    "shotwell"
+   ]
+  },
+  {
+   "glyph": "firefox",
+   "family": "ember",
+   "names": [
+    "firefox",
+    "org.mozilla.firefox"
+   ],
+   "accent": "aurora"
+  },
+  {
+   "glyph": "chrome",
+   "family": "ocean",
+   "names": [
+    "google-chrome",
+    "chromium"
+   ]
+  },
+  {
+   "glyph": "brave",
+   "family": "ember",
+   "names": [
+    "brave-browser",
+    "brave"
+   ]
+  },
+  {
+   "glyph": "steam",
+   "family": "ocean",
+   "names": [
+    "steam"
+   ]
+  },
+  {
+   "glyph": "suite",
+   "family": "mint",
+   "names": [
+    "libreoffice-startcenter",
+    "libreoffice26.8-startcenter"
+   ]
+  },
+  {
+   "glyph": "page-lines",
+   "family": "ocean",
+   "names": [
+    "libreoffice-writer",
+    "libreoffice26.8-writer"
+   ]
+  },
+  {
+   "glyph": "page-grid",
+   "family": "mint",
+   "names": [
+    "libreoffice-calc",
+    "libreoffice26.8-calc"
+   ]
+  },
+  {
+   "glyph": "page-chart",
+   "family": "ember",
+   "names": [
+    "libreoffice-impress",
+    "libreoffice26.8-impress"
+   ]
+  },
+  {
+   "glyph": "shapes",
+   "family": "gold",
+   "names": [
+    "libreoffice-draw",
+    "libreoffice26.8-draw"
+   ]
+  },
+  {
+   "glyph": "database",
+   "family": "dusk",
+   "names": [
+    "libreoffice-base",
+    "libreoffice26.8-base"
+   ]
+  },
+  {
+   "glyph": "sigma",
+   "family": "slate",
+   "names": [
+    "libreoffice-math",
+    "libreoffice26.8-math"
+   ]
+  },
+  {
+   "glyph": "nib",
+   "family": "dusk",
+   "names": [
+    "org.inkscape.Inkscape",
+    "inkscape"
+   ]
+  },
+  {
+   "glyph": "brush",
+   "family": "dusk",
+   "names": [
+    "org.kde.krita",
+    "krita"
+   ]
+  },
+  {
+   "glyph": "cup-brushes",
+   "family": "gold",
+   "names": [
+    "gimp",
+    "org.gimp.GIMP"
+   ]
+  },
+  {
+   "glyph": "wand",
+   "family": "dusk",
+   "names": [
+    "display-im7.q16",
+    "display-im6.q16",
+    "imagemagick"
+   ]
+  },
+  {
+   "glyph": "rec",
+   "family": "aurora",
+   "names": [
+    "com.obsproject.Studio"
+   ]
+  },
+  {
+   "glyph": "screen-rec",
+   "family": "rose",
+   "names": [
+    "io.github.seadve.Kooha"
+   ]
+  },
+  {
+   "glyph": "clapper",
+   "family": "ocean",
+   "names": [
+    "org.openshot.OpenShot"
+   ]
+  },
+  {
+   "glyph": "waveform",
+   "family": "ocean",
+   "names": [
+    "audacity"
+   ]
+  },
+  {
+   "glyph": "play-circle",
+   "family": "dusk",
+   "names": [
+    "mpv",
+    "gnome-mpv"
+   ]
+  },
+  {
+   "glyph": "note",
+   "family": "dusk",
+   "names": [
+    "cider"
+   ]
+  },
+  {
+   "glyph": "radar",
+   "family": "rose",
+   "names": [
+    "music-radar"
+   ]
+  },
+  {
+   "glyph": "spark",
+   "family": "ember",
+   "names": [
+    "claude-desktop"
+   ]
+  },
+  {
+   "glyph": "star4",
+   "family": "dusk",
+   "names": [
+    "chrome-gdfaincndogidkdcdkhapmbffkckdkhn-Default",
+    "gemini",
+    "google-gemini"
+   ]
+  },
+  {
+   "glyph": "x-letter",
+   "family": "slate",
+   "names": [
+    "chrome-lodlkdfmihgonocnmddehnfgiljnadcf-Default"
+   ]
+  },
+  {
+   "glyph": "viber",
+   "family": "violet",
+   "names": [
+    "com.viber.Viber",
+    "jaro-viber-light",
+    "jaro-viber-dark",
+    "viber"
+   ]
+  },
+  {
+   "glyph": "teams",
+   "family": "aurora",
+   "names": [
+    "teams-for-linux",
+    "teams"
+   ]
+  },
+  {
+   "glyph": "phone-bubble",
+   "family": "mint",
+   "names": [
+    "zapzap",
+    "com.rtosta.zapzap",
+    "whatsapp",
+    "whatsapp-desktop"
+   ]
+  },
+  {
+   "glyph": "padlock",
+   "family": "mint",
+   "names": [
+    "org.keepassxc.KeePassXC",
+    "keepassxc"
+   ]
+  },
+  {
+   "glyph": "puzzle",
+   "family": "mint",
+   "names": [
+    "com.mattjakeman.ExtensionManager"
+   ]
+  },
+  {
+   "glyph": "partition",
+   "family": "ember",
+   "names": [
+    "gparted"
+   ]
+  },
+  {
+   "glyph": "vim",
+   "family": "mint",
+   "names": [
+    "gvim",
+    "vim"
+   ]
+  },
+  {
+   "glyph": "chip",
+   "family": "mint",
+   "names": [
+    "nvidia-settings"
+   ]
+  },
+  {
+   "glyph": "server",
+   "family": "ocean",
+   "names": [
+    "virt-manager"
+   ]
+  },
+  {
+   "glyph": "remote",
+   "family": "slate",
+   "names": [
+    "FreeRDP"
+   ]
+  },
+  {
+   "glyph": "boat",
+   "family": "ocean",
+   "names": [
+    "winboat"
+   ]
+  },
+  {
+   "glyph": "sticky",
+   "family": "gold",
+   "names": [
+    "xpad"
+   ]
+  },
+  {
+   "glyph": "rocket",
+   "family": "ember",
+   "names": [
+    "ai.storyteller.artcraft-launcher"
+   ]
+  },
+  {
+   "glyph": "sliders",
+   "family": "teal",
+   "names": [
+    "com.canonical.Myna.Config"
+   ]
+  },
+  {
+   "glyph": "itunes",
+   "family": "rose",
+   "names": [
+    "itunes",
+    "75C3_iTunesIco.0",
+    "4647_RichText.0"
+   ]
+  },
+  {
+   "glyph": "butterfly",
+   "family": "ocean",
+   "names": [
+    "bluesky",
+    "jaro-bluesky-light",
+    "jaro-bluesky-dark"
+   ]
+  },
+  {
+   "glyph": "tahoe",
+   "family": "aurora",
+   "names": [
+    "reims-macos-tahoe"
+   ]
+  },
+  {
+   "glyph": "sword",
+   "family": "slate",
+   "names": [
+    "steam_icon_292030"
+   ]
+  },
+  {
+   "glyph": "submarine",
+   "family": "ocean",
+   "names": [
+    "steam_icon_494840"
+   ]
+  },
+  {
+   "glyph": "opera",
+   "family": "rose",
+   "names": [
+    "opera"
+   ]
+  },
+  {
+   "glyph": "vivaldi",
+   "family": "rose",
+   "names": [
+    "vivaldi"
+   ]
+  },
+  {
+   "glyph": "edge",
+   "family": "mint",
+   "names": [
+    "microsoft-edge"
+   ]
+  },
+  {
+   "glyph": "onion",
+   "family": "dusk",
+   "names": [
+    "torbrowser",
+    "tor-browser"
+   ]
+  },
+  {
+   "glyph": "firefox",
+   "family": "ocean",
+   "names": [
+    "librewolf"
+   ],
+   "accent": "aurora"
+  },
+  {
+   "glyph": "rings",
+   "family": "slate",
+   "names": [
+    "zen-browser"
+   ]
+  },
+  {
+   "glyph": "discord",
+   "family": "aurora",
+   "names": [
+    "discord"
+   ]
+  },
+  {
+   "glyph": "plane",
+   "family": "ocean",
+   "names": [
+    "telegram",
+    "org.telegram.desktop"
+   ]
+  },
+  {
+   "glyph": "bubble-round",
+   "family": "ocean",
+   "names": [
+    "signal-desktop"
+   ]
+  },
+  {
+   "glyph": "slack",
+   "family": "dusk",
+   "names": [
+    "slack"
+   ]
+  },
+  {
+   "glyph": "skype",
+   "family": "ocean",
+   "names": [
+    "skype"
+   ]
+  },
+  {
+   "glyph": "element",
+   "family": "mint",
+   "names": [
+    "element-desktop",
+    "im.riot.Riot"
+   ]
+  },
+  {
+   "glyph": "envelope",
+   "family": "aurora",
+   "names": [
+    "org.gnome.Evolution",
+    "evolution"
+   ]
+  },
+  {
+   "glyph": "mail-open",
+   "family": "mint",
+   "names": [
+    "org.gnome.Geary",
+    "geary"
+   ]
+  },
+  {
+   "glyph": "chat",
+   "family": "slate",
+   "names": [
+    "hexchat"
+   ]
+  },
+  {
+   "glyph": "chat",
+   "family": "dusk",
+   "names": [
+    "pidgin"
+   ]
+  },
+  {
+   "glyph": "headset",
+   "family": "slate",
+   "names": [
+    "mumble"
+   ]
+  },
+  {
+   "glyph": "headset",
+   "family": "ocean",
+   "names": [
+    "teamspeak3"
+   ]
+  },
+  {
+   "glyph": "pinwheel",
+   "family": "ember",
+   "names": [
+    "google-photos"
+   ]
+  },
+  {
+   "glyph": "gmail",
+   "family": "rose",
+   "names": [
+    "gmail"
+   ]
+  },
+  {
+   "glyph": "drive",
+   "family": "mint",
+   "names": [
+    "google-drive"
+   ]
+  },
+  {
+   "glyph": "gdoc",
+   "family": "ocean",
+   "names": [
+    "google-docs"
+   ]
+  },
+  {
+   "glyph": "gslide",
+   "family": "gold",
+   "names": [
+    "google-slides"
+   ]
+  },
+  {
+   "glyph": "pin",
+   "family": "rose",
+   "names": [
+    "google-maps"
+   ]
+  },
+  {
+   "glyph": "videocam",
+   "family": "mint",
+   "names": [
+    "google-meet"
+   ]
+  },
+  {
+   "glyph": "play",
+   "family": "rose",
+   "names": [
+    "youtube"
+   ]
+  },
+  {
+   "glyph": "play-circle",
+   "family": "rose",
+   "names": [
+    "youtube-music"
+   ]
+  },
+  {
+   "glyph": "bulb",
+   "family": "gold",
+   "names": [
+    "google-keep"
+   ]
+  },
+  {
+   "glyph": "translate",
+   "family": "mint",
+   "names": [
+    "google-translate"
+   ]
+  },
+  {
+   "glyph": "chat",
+   "family": "mint",
+   "names": [
+    "google-chat"
+   ]
+  },
+  {
+   "glyph": "globe",
+   "family": "ocean",
+   "names": [
+    "google-earth"
+   ]
+  },
+  {
+   "glyph": "n-letter",
+   "family": "rose",
+   "names": [
+    "netflix"
+   ]
+  },
+  {
+   "glyph": "alien",
+   "family": "ember",
+   "names": [
+    "reddit"
+   ]
+  },
+  {
+   "glyph": "f-letter",
+   "family": "ocean",
+   "names": [
+    "facebook"
+   ]
+  },
+  {
+   "glyph": "insta",
+   "family": "dusk",
+   "names": [
+    "instagram"
+   ]
+  },
+  {
+   "glyph": "git",
+   "family": "slate",
+   "names": [
+    "github",
+    "github-desktop"
+   ]
+  },
+  {
+   "glyph": "gitlab",
+   "family": "ember",
+   "names": [
+    "gitlab"
+   ]
+  },
+  {
+   "glyph": "nib",
+   "family": "ember",
+   "names": [
+    "figma"
+   ]
+  },
+  {
+   "glyph": "spotify",
+   "family": "mint",
+   "names": [
+    "spotify"
+   ]
+  },
+  {
+   "glyph": "cloud-bars",
+   "family": "ember",
+   "names": [
+    "soundcloud"
+   ]
+  },
+  {
+   "glyph": "tidal",
+   "family": "slate",
+   "names": [
+    "tidal"
+   ]
+  },
+  {
+   "glyph": "eq",
+   "family": "dusk",
+   "names": [
+    "deezer"
+   ]
+  },
+  {
+   "glyph": "note",
+   "family": "ocean",
+   "names": [
+    "audacious"
+   ]
+  },
+  {
+   "glyph": "note",
+   "family": "ember",
+   "names": [
+    "strawberry"
+   ]
+  },
+  {
+   "glyph": "lollipop",
+   "family": "dusk",
+   "names": [
+    "lollypop"
+   ]
+  },
+  {
+   "glyph": "cone",
+   "family": "ember",
+   "names": [
+    "vlc"
+   ]
+  },
+  {
+   "glyph": "kodi",
+   "family": "ocean",
+   "names": [
+    "kodi"
+   ]
+  },
+  {
+   "glyph": "play-circle",
+   "family": "ocean",
+   "names": [
+    "io.github.celluloid_player.Celluloid"
+   ]
+  },
+  {
+   "glyph": "glass",
+   "family": "ember",
+   "names": [
+    "fr.handbrake.ghb"
+   ]
+  },
+  {
+   "glyph": "film",
+   "family": "ocean",
+   "names": [
+    "kdenlive",
+    "org.kde.kdenlive"
+   ]
+  },
+  {
+   "glyph": "clapper",
+   "family": "aurora",
+   "names": [
+    "shotcut",
+    "org.shotcut.Shotcut"
+   ]
+  },
+  {
+   "glyph": "blender",
+   "family": "ember",
+   "names": [
+    "blender"
+   ]
+  },
+  {
+   "glyph": "aperture",
+   "family": "dusk",
+   "names": [
+    "darktable"
+   ]
+  },
+  {
+   "glyph": "aperture",
+   "family": "gold",
+   "names": [
+    "rawtherapee"
+   ]
+  },
+  {
+   "glyph": "camera",
+   "family": "ocean",
+   "names": [
+    "digikam"
+   ]
+  },
+  {
+   "glyph": "screen-rec",
+   "family": "aurora",
+   "names": [
+    "peek"
+   ]
+  },
+  {
+   "glyph": "screen-rec",
+   "family": "ocean",
+   "names": [
+    "simplescreenrecorder"
+   ]
+  },
+  {
+   "glyph": "screen-rec",
+   "family": "dusk",
+   "names": [
+    "vokoscreen"
+   ]
+  },
+  {
+   "glyph": "fire",
+   "family": "rose",
+   "names": [
+    "flameshot",
+    "org.flameshot.Flameshot"
+   ]
+  },
+  {
+   "glyph": "vscode",
+   "family": "ocean",
+   "names": [
+    "code",
+    "visual-studio-code"
+   ]
+  },
+  {
+   "glyph": "vscode",
+   "family": "teal",
+   "names": [
+    "vscodium",
+    "com.vscodium.codium"
+   ]
+  },
+  {
+   "glyph": "code-brackets",
+   "family": "dusk",
+   "names": [
+    "intellij-idea"
+   ]
+  },
+  {
+   "glyph": "code-brackets",
+   "family": "mint",
+   "names": [
+    "pycharm"
+   ]
+  },
+  {
+   "glyph": "android",
+   "family": "mint",
+   "names": [
+    "android-studio"
+   ]
+  },
+  {
+   "glyph": "sublime",
+   "family": "ember",
+   "names": [
+    "sublime-text"
+   ]
+  },
+  {
+   "glyph": "git",
+   "family": "teal",
+   "names": [
+    "gitkraken"
+   ]
+  },
+  {
+   "glyph": "rocket",
+   "family": "ember",
+   "names": [
+    "postman"
+   ]
+  },
+  {
+   "glyph": "whale",
+   "family": "ocean",
+   "names": [
+    "docker-desktop"
+   ]
+  },
+  {
+   "glyph": "builder",
+   "family": "aurora",
+   "names": [
+    "org.gnome.Builder"
+   ]
+  },
+  {
+   "glyph": "diff",
+   "family": "teal",
+   "names": [
+    "meld",
+    "org.gnome.meld"
+   ]
+  },
+  {
+   "glyph": "fin",
+   "family": "ocean",
+   "names": [
+    "wireshark"
+   ]
+  },
+  {
+   "glyph": "terminal",
+   "family": "gold",
+   "names": [
+    "kitty"
+   ]
+  },
+  {
+   "glyph": "terminal",
+   "family": "dusk",
+   "names": [
+    "org.wezfurlong.wezterm"
+   ]
+  },
+  {
+   "glyph": "terminal",
+   "family": "rose",
+   "names": [
+    "terminator"
+   ]
+  },
+  {
+   "glyph": "terminal",
+   "family": "teal",
+   "names": [
+    "tilix"
+   ]
+  },
+  {
+   "glyph": "terminal",
+   "family": "ocean",
+   "names": [
+    "guake"
+   ]
+  },
+  {
+   "glyph": "terminal",
+   "family": "aurora",
+   "names": [
+    "konsole"
+   ]
+  },
+  {
+   "glyph": "terminal",
+   "family": "mint",
+   "names": [
+    "putty"
+   ]
+  },
+  {
+   "glyph": "layers",
+   "family": "ember",
+   "names": [
+    "onlyoffice-desktopeditors"
+   ]
+  },
+  {
+   "glyph": "crystal",
+   "family": "dusk",
+   "names": [
+    "obsidian",
+    "md.obsidian.Obsidian"
+   ]
+  },
+  {
+   "glyph": "notebook",
+   "family": "ocean",
+   "names": [
+    "joplin"
+   ]
+  },
+  {
+   "glyph": "n-letter",
+   "family": "slate",
+   "names": [
+    "notion"
+   ]
+  },
+  {
+   "glyph": "books",
+   "family": "gold",
+   "names": [
+    "calibre"
+   ]
+  },
+  {
+   "glyph": "z-letter",
+   "family": "rose",
+   "names": [
+    "zotero"
+   ]
+  },
+  {
+   "glyph": "notebook",
+   "family": "teal",
+   "names": [
+    "xournalpp",
+    "com.github.xournalpp.xournalpp"
+   ]
+  },
+  {
+   "glyph": "book",
+   "family": "ocean",
+   "names": [
+    "okular",
+    "org.kde.okular"
+   ]
+  },
+  {
+   "glyph": "folder",
+   "family": "teal",
+   "names": [
+    "thunar"
+   ]
+  },
+  {
+   "glyph": "folder",
+   "family": "mint",
+   "names": [
+    "nemo"
+   ]
+  },
+  {
+   "glyph": "folder",
+   "family": "gold",
+   "names": [
+    "doublecmd"
+   ]
+  },
+  {
+   "glyph": "archive",
+   "family": "ocean",
+   "names": [
+    "ark"
+   ]
+  },
+  {
+   "glyph": "archive",
+   "family": "mint",
+   "names": [
+    "peazip"
+   ]
+  },
+  {
+   "glyph": "history",
+   "family": "teal",
+   "names": [
+    "timeshift"
+   ]
+  },
+  {
+   "glyph": "broom",
+   "family": "ocean",
+   "names": [
+    "bleachbit"
+   ]
+  },
+  {
+   "glyph": "gauge",
+   "family": "teal",
+   "names": [
+    "stacer"
+   ]
+  },
+  {
+   "glyph": "pulse",
+   "family": "slate",
+   "names": [
+    "htop"
+   ]
+  },
+  {
+   "glyph": "cube",
+   "family": "aurora",
+   "names": [
+    "virtualbox"
+   ]
+  },
+  {
+   "glyph": "download",
+   "family": "ocean",
+   "names": [
+    "qbittorrent",
+    "org.qbittorrent.qBittorrent"
+   ]
+  },
+  {
+   "glyph": "download",
+   "family": "mint",
+   "names": [
+    "deluge"
+   ]
+  },
+  {
+   "glyph": "transfer",
+   "family": "rose",
+   "names": [
+    "filezilla"
+   ]
+  },
+  {
+   "glyph": "network",
+   "family": "teal",
+   "names": [
+    "syncthing"
+   ]
+  },
+  {
+   "glyph": "nextcloud",
+   "family": "ocean",
+   "names": [
+    "nextcloud"
+   ]
+  },
+  {
+   "glyph": "dropbox",
+   "family": "ocean",
+   "names": [
+    "dropbox"
+   ]
+  },
+  {
+   "glyph": "shield",
+   "family": "ocean",
+   "names": [
+    "bitwarden",
+    "com.bitwarden.desktop"
+   ]
+  },
+  {
+   "glyph": "keyhole",
+   "family": "aurora",
+   "names": [
+    "1password"
+   ]
+  },
+  {
+   "glyph": "anydesk",
+   "family": "rose",
+   "names": [
+    "anydesk"
+   ]
+  },
+  {
+   "glyph": "teamviewer",
+   "family": "ocean",
+   "names": [
+    "teamviewer"
+   ]
+  },
+  {
+   "glyph": "usb",
+   "family": "mint",
+   "names": [
+    "balena-etcher",
+    "etcher"
+   ]
+  },
+  {
+   "glyph": "usb",
+   "family": "gold",
+   "names": [
+    "ventoy"
+   ]
+  },
+  {
+   "glyph": "wineglass",
+   "family": "rose",
+   "names": [
+    "wine",
+    "winetricks"
+   ]
+  },
+  {
+   "glyph": "wineglass",
+   "family": "dusk",
+   "names": [
+    "playonlinux"
+   ]
+  },
+  {
+   "glyph": "gamepad",
+   "family": "ember",
+   "names": [
+    "lutris",
+    "net.lutris.Lutris"
+   ]
+  },
+  {
+   "glyph": "gamepad",
+   "family": "dusk",
+   "names": [
+    "heroic",
+    "com.heroicgameslauncher.hgl"
+   ]
+  },
+  {
+   "glyph": "gamepad",
+   "family": "slate",
+   "names": [
+    "epic-games"
+   ]
+  },
+  {
+   "glyph": "gamepad",
+   "family": "rose",
+   "names": [
+    "itch"
+   ]
+  },
+  {
+   "glyph": "bottle",
+   "family": "ocean",
+   "names": [
+    "com.usebottles.bottles"
+   ]
+  },
+  {
+   "glyph": "cube",
+   "family": "mint",
+   "names": [
+    "minecraft-launcher"
+   ]
+  },
+  {
+   "glyph": "invader",
+   "family": "aurora",
+   "names": [
+    "retroarch"
+   ]
+  },
+  {
+   "glyph": "gsheet",
+   "family": "mint",
+   "names": [
+    "google-sheets"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+<circle cx="128" cy="128" r="78" fill="#MAIN"/>
+<g fill="none" stroke="#CUT" stroke-width="4"><circle cx="128" cy="128" r="62"/><circle cx="128" cy="128" r="48"/></g>
+<circle cx="128" cy="128" r="28" fill="#CUT"/><circle cx="128" cy="128" r="18" fill="#TOP"/>

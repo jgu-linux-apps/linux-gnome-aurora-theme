@@ -1,0 +1,2 @@
+<rect x="50" y="56" width="38" height="150" rx="8" fill="#MAIN"/><rect x="96" y="72" width="38" height="134" rx="8" fill="#ALT"/><rect x="142" y="62" width="38" height="140" rx="8" fill="#MAIN" transform="rotate(-14 161 202)"/>
+<g fill="#CUT"><rect x="50" y="80" width="38" height="8"/><rect x="50" y="170" width="38" height="8"/></g>

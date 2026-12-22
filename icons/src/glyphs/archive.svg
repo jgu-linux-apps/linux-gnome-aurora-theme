@@ -1,0 +1,3 @@
+<rect x="60" y="48" width="136" height="160" rx="22" fill="#MAIN"/>
+<g fill="#CUT"><rect x="116" y="48" width="12" height="12"/><rect x="128" y="60" width="12" height="12"/><rect x="116" y="72" width="12" height="12"/><rect x="128" y="84" width="12" height="12"/><rect x="116" y="96" width="12" height="12"/><rect x="128" y="108" width="12" height="12"/></g>
+<rect x="110" y="128" width="36" height="40" rx="8" fill="none" stroke="#CUT" stroke-width="9"/>

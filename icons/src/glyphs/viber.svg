@@ -1,0 +1,4 @@
+<path d="M128 42c54 0 84 26 84 78 0 52-30 76-84 76h-8l-32 24v-28c-26-10-44-32-44-72 0-52 30-78 84-78Z" fill="#MAIN" stroke="#MAIN" stroke-width="6" stroke-linejoin="round"/>
+<path d="M98 94c-2 32 24 60 58 62" fill="none" stroke="#CUT" stroke-width="15" stroke-linecap="round"/>
+<g fill="#CUT"><rect x="84" y="78" width="28" height="22" rx="9" transform="rotate(-12 98 89)"/><rect x="146" y="144" width="22" height="28" rx="9" transform="rotate(-22 157 158)"/></g>
+<path d="M136 92a22 22 0 0 1 22 22M136 76a38 38 0 0 1 38 38M136 60a54 54 0 0 1 54 54" fill="none" stroke="#CUT" stroke-width="8" stroke-linecap="round"/>

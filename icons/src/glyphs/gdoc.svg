@@ -1,0 +1,3 @@
+<path d="M76 44h66l42 42v112a14 14 0 0 1-14 14H76a14 14 0 0 1-14-14V58a14 14 0 0 1 14-14Z" fill="#MAIN"/>
+<path d="M140 44v30a12 12 0 0 0 12 12h32" fill="none" stroke="#CUT" stroke-width="9"/>
+<g fill="#CUT"><rect x="84" y="112" width="84" height="11" rx="5.5"/><rect x="84" y="136" width="84" height="11" rx="5.5"/><rect x="84" y="160" width="56" height="11" rx="5.5"/></g>

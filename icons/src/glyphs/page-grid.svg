@@ -1,0 +1,4 @@
+<rect x="92" y="40" width="108" height="150" rx="14" fill="#ALT" transform="rotate(9 146 115)"/>
+<path d="M72 52h70l38 38v106a12 12 0 0 1-12 12H72a12 12 0 0 1-12-12V64a12 12 0 0 1 12-12Z" fill="#MAIN"/>
+<path d="M140 52v26a12 12 0 0 0 12 12h28" fill="none" stroke="#CUT" stroke-width="9"/>
+<path d="M80 110h80v68H80ZM80 133h80M80 156h80M106 110v68" fill="none" stroke="#CUT" stroke-width="8" stroke-linejoin="round"/>

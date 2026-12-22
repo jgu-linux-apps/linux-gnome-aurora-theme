@@ -1,0 +1,3 @@
+<path d="M100 74a24 24 0 0 1 24-24h62a24 24 0 0 1 24 24v40a24 24 0 0 1-24 24h-4v20l-26-20h-32a24 24 0 0 1-24-24Z" fill="#ALT"/>
+<path d="M46 112a26 26 0 0 1 26-26h76a26 26 0 0 1 26 26v46a26 26 0 0 1-26 26h-44l-32 24v-24h0a26 26 0 0 1-26-26Z" fill="#MAIN" stroke="#MAIN" stroke-width="4" stroke-linejoin="round"/>
+<g fill="#CUT"><circle cx="84" cy="135" r="9"/><circle cx="110" cy="135" r="9"/><circle cx="136" cy="135" r="9"/></g>

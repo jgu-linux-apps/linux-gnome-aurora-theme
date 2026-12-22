@@ -1,0 +1,2 @@
+<circle cx="128" cy="128" r="76" fill="#MAIN"/>
+<path d="M66 128l34-30v18h56V98l34 30-34 30v-18h-56v18Z" fill="#CUT" stroke="#CUT" stroke-width="4" stroke-linejoin="round"/>

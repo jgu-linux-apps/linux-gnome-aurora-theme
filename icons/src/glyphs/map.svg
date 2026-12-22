@@ -1,0 +1,5 @@
+<path d="M52 78 100 60l56 18 48-18v122l-48 18-56-18-48 18Z" fill="#ALT" stroke="#ALT" stroke-width="8" stroke-linejoin="round"/>
+<path d="M100 60v122M156 78v122" stroke="#CUT" stroke-width="6"/>
+<path d="M128 56a36 36 0 0 1 36 36c0 30-36 64-36 64s-36-34-36-64a36 36 0 0 1 36-36Z" fill="none" stroke="#CUT" stroke-width="12"/>
+<path d="M128 56a36 36 0 0 1 36 36c0 30-36 64-36 64s-36-34-36-64a36 36 0 0 1 36-36Z" fill="#MAIN"/>
+<circle cx="128" cy="92" r="13" fill="#CUT"/>

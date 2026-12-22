@@ -1,0 +1,16 @@
+{
+  "uuid": "gnome-aurora-theme@jgu",
+  "name": "Aurora Theme",
+  "description": "The Aurora look of the JGu Linux Apps series for the whole GNOME Shell: blurred navy-violet glass (dark) or pastel glass (light) for the top bar, calendar, Quick Settings, right-click menus, notifications, pop-ups, dialogs and the overview.\n\n* Follows the system light/dark setting\n* Changes no system files: turn it off and the previous look is back\n* Also colours the Dhruva dock when it is in use (its own colours are saved first and put back)",
+  "shell-version": [
+    "51"
+  ],
+  "url": "https://github.com/jgu-linux-apps/linux-gnome-aurora-theme",
+  "version-name": "0.3.2",
+  "settings-schema": "org.gnome.shell.extensions.gnome-aurora-theme",
+  "version": 6,
+  "session-modes": [
+    "user",
+    "unlock-dialog"
+  ]
+}

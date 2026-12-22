@@ -1,0 +1,3 @@
+<circle cx="128" cy="128" r="76" fill="#ALT"/>
+<circle cx="128" cy="128" r="54" fill="none" stroke="#MAIN" stroke-width="44" stroke-dasharray="42.4 42.4" stroke-dashoffset="-21.2"/>
+<circle cx="128" cy="128" r="32" fill="#CUT"/>

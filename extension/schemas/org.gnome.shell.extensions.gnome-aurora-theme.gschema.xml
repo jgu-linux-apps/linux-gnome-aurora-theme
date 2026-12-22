@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="gnome-aurora-theme">
+  <schema id="org.gnome.shell.extensions.gnome-aurora-theme" path="/org/gnome/shell/extensions/gnome-aurora-theme/">
+    <key name="blur" type="b">
+      <default>true</default>
+      <summary>Blur behind the glass</summary>
+      <description>Blur what is behind the top bar, menus, pop-ups and app windows. Off: the same colours, nearly solid.</description>
+    </key>
+    <key name="apps" type="b">
+      <default>true</default>
+      <summary>Aurora look in apps</summary>
+      <description>Give GTK apps (Files, Calculator, Settings…) the Aurora look too.</description>
+    </key>
+  </schema>
+</schemalist>

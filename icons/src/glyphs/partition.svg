@@ -1,0 +1,3 @@
+<rect x="40" y="80" width="176" height="96" rx="20" fill="#ALT"/>
+<path d="M60 80h44v96H60a20 20 0 0 1-20-20v-56a20 20 0 0 1 20-20ZM160 80h36a20 20 0 0 1 20 20v56a20 20 0 0 1-20 20h-36Z" fill="#MAIN"/>
+<path d="M104 80v96M160 80v96" stroke="#CUT" stroke-width="8"/>

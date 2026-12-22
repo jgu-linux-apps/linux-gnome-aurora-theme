@@ -1,0 +1,3 @@
+<path d="M128 46l54 92-54 72-54-72Z" fill="#MAIN" stroke="#MAIN" stroke-width="10" stroke-linejoin="round"/>
+<path d="M128 150v52" stroke="#CUT" stroke-width="9" stroke-linecap="round"/>
+<circle cx="128" cy="138" r="13" fill="#CUT"/>

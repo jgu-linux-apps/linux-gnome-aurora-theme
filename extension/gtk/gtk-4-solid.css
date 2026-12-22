@@ -1,0 +1,4 @@
+/* Aurora Theme with the blur off: the same colours, nearly solid */
+@media (prefers-color-scheme: dark) { :root { --aurora-window: rgba(25, 19, 50, 0.98); --aurora-menu: rgba(36, 27, 70, 0.98); } }
+@media (prefers-color-scheme: light) { :root { --aurora-window: rgba(222, 215, 244, 0.99); --aurora-menu: rgba(224, 217, 246, 0.99); } }
+window.background, popover > contents { backdrop-filter: none; }

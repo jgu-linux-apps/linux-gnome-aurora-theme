@@ -1,0 +1,4 @@
+<rect x="56" y="56" width="144" height="144" rx="24" fill="#MAIN"/>
+<circle cx="128" cy="118" r="32" fill="none" stroke="#CUT" stroke-width="11"/>
+<circle cx="128" cy="118" r="8" fill="#CUT"/>
+<rect x="76" y="172" width="28" height="9" rx="4.5" fill="#CUT"/>

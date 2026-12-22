@@ -1,0 +1,4 @@
+<circle cx="128" cy="128" r="76" fill="#MAIN"/>
+<circle cx="156" cy="104" r="22" fill="none" stroke="#CUT" stroke-width="11"/>
+<path d="M90 160l48-38" stroke="#CUT" stroke-width="15" stroke-linecap="round"/>
+<circle cx="90" cy="160" r="14" fill="#CUT"/>

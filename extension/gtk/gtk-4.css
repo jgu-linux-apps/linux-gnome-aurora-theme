@@ -1,0 +1,116 @@
+/* Aurora look for GTK 4 and libadwaita apps, light and dark. Loaded through ~/.config/gtk-4.0/gtk.css. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --aurora-window: rgba(25, 19, 50, 0.87);
+    --aurora-glow: radial-gradient(ellipse at 12% -5%, rgba(34, 211, 238, 0.10), transparent 55%), radial-gradient(ellipse at 100% 105%, rgba(168, 85, 247, 0.16), transparent 55%);
+    --aurora-menu: rgba(40, 30, 78, 0.74);
+    --aurora-solid: #1b1636;
+    --aurora-text: #ecebff;
+    --aurora-bar: rgba(255, 255, 255, 0.035);
+    --aurora-side: rgba(255, 255, 255, 0.045);
+    --aurora-view: rgba(10, 9, 28, 0.30);
+    --aurora-card: rgba(255, 255, 255, 0.065);
+    --aurora-rim: rgba(124, 160, 255, 0.22);
+    --aurora-line: rgba(255, 255, 255, 0.08);
+    --aurora-hover: rgba(76, 104, 188, 0.30);
+    --aurora-selected: rgba(76, 104, 188, 0.40);
+    --aurora-accent: #8b5cf6;
+    --aurora-accent-text: #b9a1ff;
+    --aurora-accent2: #22b8e6;
+  }
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --aurora-window: rgba(222, 215, 244, 0.91);
+    --aurora-glow: linear-gradient(135deg, rgba(214, 205, 240, 0.35), rgba(198, 217, 234, 0.35));
+    --aurora-menu: rgba(222, 214, 245, 0.80);
+    --aurora-solid: #e2dbf6;
+    --aurora-text: #1f1a3a;
+    --aurora-bar: rgba(255, 255, 255, 0.16);
+    --aurora-side: rgba(255, 255, 255, 0.16);
+    --aurora-view: rgba(255, 255, 255, 0.34);
+    --aurora-card: rgba(255, 255, 255, 0.42);
+    --aurora-rim: rgba(255, 255, 255, 0.55);
+    --aurora-line: rgba(31, 26, 58, 0.10);
+    --aurora-hover: rgba(38, 56, 128, 0.11);
+    --aurora-selected: rgba(38, 56, 128, 0.18);
+    --aurora-accent: #6d4dff;
+    --aurora-accent-text: #5335d6;
+    --aurora-accent2: #1a8fbd;
+  }
+}
+
+:root {
+  --accent-bg-color: var(--aurora-accent);
+  --yaru-accent-bg-color: var(--aurora-accent);
+  --accent-fg-color: #ffffff;
+  --accent-color: var(--aurora-accent-text);
+  --window-bg-color: var(--aurora-solid);
+  --window-fg-color: var(--aurora-text);
+  --view-bg-color: var(--aurora-view);
+  --view-fg-color: var(--aurora-text);
+  --headerbar-bg-color: var(--aurora-bar);
+  --headerbar-fg-color: var(--aurora-text);
+  --headerbar-backdrop-color: transparent;
+  --headerbar-border-color: var(--aurora-line);
+  --headerbar-shade-color: var(--aurora-line);
+  --headerbar-darker-shade-color: var(--aurora-line);
+  --sidebar-bg-color: var(--aurora-side);
+  --sidebar-fg-color: var(--aurora-text);
+  --sidebar-backdrop-color: var(--aurora-side);
+  --sidebar-border-color: var(--aurora-line);
+  --secondary-sidebar-bg-color: var(--aurora-side);
+  --secondary-sidebar-fg-color: var(--aurora-text);
+  --secondary-sidebar-backdrop-color: var(--aurora-side);
+  --secondary-sidebar-border-color: var(--aurora-line);
+  --card-bg-color: var(--aurora-card);
+  --card-fg-color: var(--aurora-text);
+  --dialog-bg-color: var(--aurora-solid);
+  --dialog-fg-color: var(--aurora-text);
+  --popover-bg-color: var(--aurora-menu);
+  --popover-fg-color: var(--aurora-text);
+  --overview-bg-color: var(--aurora-solid);
+  --overview-fg-color: var(--aurora-text);
+  --thumbnail-bg-color: var(--aurora-solid);
+  --thumbnail-fg-color: var(--aurora-text);
+}
+
+
+/* the window is one sheet of glass; bars, lists and pages only tint it */
+window.background {
+  background-color: var(--aurora-window);
+  background-image: var(--aurora-glow);
+  color: var(--aurora-text);
+  backdrop-filter: blur(28px);
+}
+window.background.maximized, window.background.fullscreen { background-color: var(--aurora-solid); }
+window.csd { border-color: var(--aurora-rim); }
+headerbar, .top-bar headerbar { color: var(--aurora-text); }
+toolbarview > .top-bar.raised, toolbarview > .bottom-bar.raised { background-color: var(--aurora-bar); box-shadow: 0 1px var(--aurora-line); }
+
+/* right-click and other menus */
+popover > contents, popover > arrow {
+  background-color: var(--aurora-menu);
+  color: var(--aurora-text);
+  border-color: var(--aurora-rim);
+}
+popover > contents { backdrop-filter: blur(28px); }
+popover.menu modelbutton { border-radius: 9px; }
+popover.menu modelbutton:hover, popover.menu modelbutton:selected { background-color: var(--aurora-hover); }
+tooltip.background { background-color: var(--aurora-solid); color: var(--aurora-text); border: 1px solid var(--aurora-rim); }
+
+/* violet to cyan on the main button and on what is switched on */
+button.suggested-action:not(:disabled), button.default:not(:disabled) {
+  background-image: linear-gradient(90deg, var(--aurora-accent), var(--aurora-accent2));
+  color: #ffffff;
+}
+switch:checked, progressbar > trough > progress, scale > trough > highlight {
+  background-image: linear-gradient(90deg, var(--aurora-accent), var(--aurora-accent2));
+}
+/* selected rows and items: a soft navy, not the accent */
+.navigation-sidebar > row:selected, .navigation-sidebar row:selected, list > row:selected, listview > row:selected,
+gridview > child:selected, columnview > listview > row:selected, row.activatable:selected { background-color: var(--aurora-selected); color: var(--aurora-text); }
+list > row.activatable:hover, listview > row:hover, gridview > child:hover, .navigation-sidebar row:hover { background-color: var(--aurora-hover); }
+
+/* the text editor paints its own page colour */
+textview.sourceview, textview.sourceview > text { background-color: transparent; }

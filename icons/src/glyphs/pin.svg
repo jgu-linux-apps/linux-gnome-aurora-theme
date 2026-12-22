@@ -1,0 +1,3 @@
+<ellipse cx="128" cy="204" rx="42" ry="10" fill="#ALT"/>
+<path d="M128 42a54 54 0 0 1 54 54c0 42-54 100-54 100S74 138 74 96a54 54 0 0 1 54-54Z" fill="#MAIN"/>
+<circle cx="128" cy="96" r="19" fill="#CUT"/>

@@ -1,0 +1,4 @@
+<path d="M128 50l66 36v84l-66 36-66-36V86Z" fill="#ALT" stroke="#ALT" stroke-width="10" stroke-linejoin="round"/>
+<path d="M128 50l66 36-66 36-66-36Z" fill="#MAIN" stroke="#MAIN" stroke-width="10" stroke-linejoin="round"/>
+<path d="M194 86v84l-66 36v-84Z" fill="#MAIN" stroke="#MAIN" stroke-width="10" stroke-linejoin="round"/>
+<path d="M66 88l62 34 62-34M128 122v84" fill="none" stroke="#CUT" stroke-width="7" stroke-linejoin="round"/>

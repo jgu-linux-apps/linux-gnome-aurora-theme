@@ -1,0 +1,2 @@
+<circle cx="128" cy="128" r="76" fill="#MAIN"/>
+<g fill="#CUT"><circle cx="106" cy="164" r="16"/><circle cx="162" cy="150" r="16"/><rect x="110" y="84" width="12" height="80"/><rect x="166" y="72" width="12" height="78"/><path d="M110 84l68-14v20l-68 14Z"/></g>
