@@ -13,6 +13,12 @@ const LOOK = {
         'stroke-color': ['s', '#7ca0ff'], 'stroke-opacity': ['i', 22],
         'grid-icon-color': ['s', '#ffffff'], 'separator-color': ['s', '#ffffff'], 'running-separator-color': ['s', '#ffffff'],
     },
+    // the black variant: near-black glass, a faint white edge
+    black: {
+        'blur-tint-color': ['s', '#08080a'], 'blur-tint-opacity': ['d', 0.84], 'blur-brightness': ['d', 0.45],
+        'stroke-color': ['s', '#ffffff'], 'stroke-opacity': ['i', 12],
+        'grid-icon-color': ['s', '#ffffff'], 'separator-color': ['s', '#ffffff'], 'running-separator-color': ['s', '#ffffff'],
+    },
     // over a bright window the dock must still read as a shape: a deeper lavender, a navy edge and navy glyphs
     light: {
         'blur-tint-color': ['s', '#c6bbea'], 'blur-tint-opacity': ['d', 0.92], 'blur-brightness': ['d', 0.88],

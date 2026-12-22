@@ -1,0 +1,25 @@
+/* Aurora look for GTK 4 apps, the black dark variant: laid over the dark colours of gtk-4.css (light stays as it is) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --aurora-window: rgba(8, 8, 10, 0.90);
+    --aurora-glow: none;
+    --aurora-menu: rgba(14, 14, 16, 0.84);
+    --aurora-solid: #0c0c0e;
+    --aurora-text: #f5f5f7;
+    --aurora-bar: rgba(255, 255, 255, 0.03);
+    --aurora-side: rgba(255, 255, 255, 0.035);
+    --aurora-view: rgba(0, 0, 0, 0.30);
+    --aurora-card: rgba(255, 255, 255, 0.06);
+    --aurora-rim: rgba(255, 255, 255, 0.10);
+    --aurora-line: rgba(255, 255, 255, 0.07);
+    --aurora-hover: rgba(255, 255, 255, 0.08);
+    --aurora-selected: rgba(255, 255, 255, 0.14);
+    --aurora-accent: #e2e2e8;
+    --aurora-accent-text: #d8d8de;
+    --aurora-accent2: #c4c4cc;
+    --accent-fg-color: #111114;
+  }
+  /* silver is light: the text on it is dark */
+  button.suggested-action:not(:disabled), button.default:not(:disabled) { color: #111114; }
+  switch:checked > slider { background-color: #2a2a2e; }
+}

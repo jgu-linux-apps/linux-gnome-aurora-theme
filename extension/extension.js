@@ -32,7 +32,7 @@ export default class AuroraTheme extends Extension {
         this._blurs = new Map();
         this._settings = this.getSettings();
         this._settings.connectObject('changed::blur', () => this._restart(), 'changed::apps', () => this._restart(),
-            'changed::icons', () => this._icons(), this);
+            'changed::icons', () => this._icons(), 'changed::dark-variant', () => this._applyTheme(), this);
         this._previousTheme = Main.getThemeStylesheet()?.get_path() ?? null;
         this._tray = new LegacyTray();
         this._shellChoice = new ShellThemeChoice();      // Aurora-Light / Aurora-Dark picked in Tweaks switch the system style
@@ -219,10 +219,12 @@ export default class AuroraTheme extends Extension {
                 return;
             }
             // the login screen takes the light/dark choice of the last person who used the computer
-            // everything else follows the system style, the Shell and the dock as the apps (GTK does)
+            // everything else follows the system style, the Shell and the dock as the apps (GTK does);
+            // dark is the navy-violet one, or black when that is picked in the settings
             const system = Main.getStyleVariant() === 'light' ? 'light' : 'dark';
-            const variant = this._loginData?.variant ?? system;
-            const dark = variant === 'dark';
+            const tone = system === 'dark' && !this._greeter && this._settings.get_string('dark-variant') === 'black' ? 'black' : system;
+            const variant = this._loginData?.variant ?? tone;
+            const dark = variant !== 'light';
             const p = this._blurOn ? PALETTES[variant] : {...PALETTES[variant], glass: PALETTES[variant].glassSolid, panel: PALETTES[variant].panelSolid};
             const css = `${recolor(this._baseCss(dark), p, dark)}\n${glassCss(p, dark)}`;
             const dir = GLib.build_filenamev([GLib.get_user_cache_dir(), 'gnome-aurora-theme']);
@@ -233,7 +235,7 @@ export default class AuroraTheme extends Extension {
                 return file;
             };
             this._variant = variant;
-            this._appVariant = system;
+            this._appVariant = tone;
             this._blurs?.get(Main.panel)?.setVibrancy(...this._panelVibrancy);
             this._file = write('gnome-shell', css);
             this._loadDockSheet(null);
@@ -244,9 +246,9 @@ export default class AuroraTheme extends Extension {
             this._loadDockSheet(write('dock', dockCss(PALETTES[variant])));
             applyDock(variant);
             if (this._settings.get_boolean('apps'))
-                applyApps(this.path, system, this._blurOn);
+                applyApps(this.path, tone, this._blurOn);
             if (this._settings.get_boolean('icons'))
-                applyIcons(system);
+                applyIcons(tone);
             this._tray?.schedule();
             this._loginShare?.sync();
         });

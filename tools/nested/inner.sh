@@ -11,6 +11,9 @@ gsettings set org.gnome.shell enabled-extensions "['at-test-helper@jgu', '$UUID'
 [ -n "${NO_THEME:-}" ] && gsettings set org.gnome.shell enabled-extensions "['at-test-helper@jgu']"
 [ -f "$OUT/dhruva.ini" ] && dconf load /org/gnome/shell/extensions/dhruva/ < "$OUT/dhruva.ini"
 gsettings set org.gnome.desktop.interface color-scheme "${COLOR_SCHEME:-prefer-dark}"
+# DARK_VARIANT=black: the optional black dark mode of the theme
+AT() { gsettings --schemadir "$XDG_DATA_HOME/gnome-shell/extensions/gnome-aurora-theme@jgu/schemas" "$1" org.gnome.shell.extensions.gnome-aurora-theme dark-variant ${2:+"$2"}; }
+[ -n "${DARK_VARIANT:-}" ] && AT set "$DARK_VARIANT"
 gsettings set org.gnome.desktop.background picture-uri "file://$WALL"
 gsettings set org.gnome.desktop.background picture-uri-dark "file://$WALL"
 gnome-shell --headless --virtual-monitor 1920x1080 > "$OUT/shell.log" 2>&1 &
@@ -49,6 +52,8 @@ ev "$Q dm.menu.open(); return 1" >/dev/null; sleep 0.5
 gsettings set org.gnome.desktop.interface color-scheme $other;               shot 22-switched-live 1.2
 for i in 1 2 3 4 5 6; do gsettings set org.gnome.desktop.interface color-scheme prefer-light; sleep 0.15; gsettings set org.gnome.desktop.interface color-scheme prefer-dark; sleep 0.15; done
 gsettings set org.gnome.desktop.interface color-scheme "${COLOR_SCHEME:-prefer-dark}"; shot 23-switched-back 1.2
+if [ -n "${DARK_VARIANT:-}" ]; then      # the dark variant switched live, with the calendar open
+    AT set violet; shot 24-variant-violet-live 1.2; AT set "$DARK_VARIANT"; shot 25-variant-back-live 1.2; fi
 echo "after 12 quick switches: $(ev "return [Main.getThemeStylesheet().get_basename(), Main.layoutManager.uiGroup.get_children().filter(c => c.name === 'aurora-theme-blur').length]")"
 else
 ev "Main.osdWindowManager.showAll(Gio.ThemedIcon.new('audio-volume-high-symbolic'), 'Głośniki', 0.6, 1); return 1" >/dev/null; shot 10-osd 0.6; sleep 2

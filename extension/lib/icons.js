@@ -19,7 +19,7 @@ function installed(name) {
 }
 
 export function applyIcons(variant) {
-    const name = `${PREFIX}${variant === 'dark' ? 'Dark' : 'Light'}`;
+    const name = `${PREFIX}${variant === 'light' ? 'Light' : 'Dark'}`;
     if (!installed(name))
         return;
     const settings = iface();

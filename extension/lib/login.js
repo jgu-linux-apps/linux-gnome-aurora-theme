@@ -30,7 +30,7 @@ Gio._promisify(Gio.File.prototype, 'copy_async');
 
 export class LoginShare {
     constructor(variant) {
-        this._variant = variant;        // () => 'dark' | 'light' | null
+        this._variant = variant;        // () => 'dark' | 'black' | 'light' | null
     }
 
     enable() {
@@ -58,7 +58,7 @@ export class LoginShare {
         if (!this._background || !variant || dir.query_file_type(Gio.FileQueryInfoFlags.NONE, null) !== Gio.FileType.DIRECTORY)
             return;     // the package is not installed system-wide, or the theme is off: nothing to share
         const name = GLib.get_user_name();
-        const uri = this._background.get_string(variant === 'dark' ? 'picture-uri-dark' : 'picture-uri') ||
+        const uri = this._background.get_string(variant === 'light' ? 'picture-uri' : 'picture-uri-dark') ||
             this._background.get_string('picture-uri');
         const source = uri ? Gio.File.new_for_uri(uri) : null;
         let mtime = 0, image = false;
@@ -128,7 +128,7 @@ export function readLoginData() {
             const info = owned(file, uid);
             const data = info && readJson(file);
             const time = info?.get_attribute_uint64('time::modified') ?? -1;
-            if (!data || time <= bestTime || !['dark', 'light'].includes(data.variant))
+            if (!data || time <= bestTime || !['dark', 'black', 'light'].includes(data.variant))
                 continue;
             // only a plain name inside the folder, and the same owner
             if (data.wallpaper && (!/^[\w.-]+$/.test(data.wallpaper) ||

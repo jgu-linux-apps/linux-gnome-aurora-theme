@@ -12,6 +12,9 @@ gsettings set org.gnome.shell enabled-extensions "[$EXT]"
 gsettings set org.gnome.shell welcome-dialog-last-shown-version '999'
 gsettings set org.gnome.desktop.interface gtk-theme Yaru-blue
 gsettings set org.gnome.desktop.interface color-scheme "${COLOR_SCHEME:-prefer-dark}"
+# DARK_VARIANT=black: the optional black dark mode of the theme
+AT() { gsettings --schemadir "$XDG_DATA_HOME/gnome-shell/extensions/gnome-aurora-theme@jgu/schemas" "$1" org.gnome.shell.extensions.gnome-aurora-theme dark-variant ${2:+"$2"}; }
+[ -n "${DARK_VARIANT:-}" ] && AT set "$DARK_VARIANT"
 gsettings set org.gnome.desktop.screensaver picture-uri "file://$WALL"; gsettings set org.gnome.desktop.background picture-uri "file://$WALL"; gsettings set org.gnome.desktop.background picture-uri-dark "file://$WALL"
 gnome-shell --headless --virtual-monitor 1920x1080 > "$OUT/shell.log" 2>&1 &
 trap 'kill $(jobs -p) 2>/dev/null; wait 2>/dev/null' EXIT

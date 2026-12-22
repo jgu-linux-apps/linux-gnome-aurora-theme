@@ -1,7 +1,7 @@
 // The Aurora look inside applications.
 //
 // GTK 4 / libadwaita apps read ~/.config/gtk-4.0/gtk.css: ours only imports the stylesheet of this extension.
-// GTK 3 apps take a theme by name: Aurora and Aurora-dark are made from the installed Yaru-purple, recoloured.
+// GTK 3 apps take a theme by name: Aurora, Aurora-dark and Aurora-black are made from the installed Yaru-purple, recoloured.
 // What was there before is moved aside and put back by restoreApps().
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -45,12 +45,16 @@ function applyGtk4(extensionPath, variant, blur) {
         css.move(keptCss(), Gio.FileCopyFlags.NOFOLLOW_SYMLINKS | Gio.FileCopyFlags.OVERWRITE, null, null);
     }
     const sheet = name => `@import url("${at(extensionPath, 'gtk', name).get_uri()}");\n`;
-    const text = `${MARK}\n${sheet(`colors-${variant}.css`)}${sheet('gtk-4.css')}${blur ? '' : sheet('gtk-4-solid.css')}`;
+    // the black variant: its own named colours, and its colours laid over the dark ones of gtk-4.css
+    const black = variant === 'black';
+    const text = `${MARK}\n${sheet(`colors-${variant}.css`)}${sheet('gtk-4.css')}${black ? sheet('gtk-4-black.css') : ''}` +
+        `${blur ? '' : sheet('gtk-4-solid.css')}${blur || !black ? '' : sheet('gtk-4-black-solid.css')}`;
     if (!isOurs(css) || read(css) !== text)                 // apps reload their style on every change
         write(css, text);
 }
 
-function makeGtk3(name, dark) {
+function makeGtk3(name, tone) {
+    const dark = tone !== 'light';
     const from = at(BASE, 'gtk-3.0', 'gtk.gresource');
     if (!from.query_exists(null))
         return false;
@@ -58,7 +62,7 @@ function makeGtk3(name, dark) {
     const path = `/com/ubuntu/themes/Yaru-purple/3.0/gtk${dark ? '-dark' : ''}.css`;
     const css = new TextDecoder().decode(resource.lookup_data(path, Gio.ResourceLookupFlags.NONE).get_data());
     const dir = GLib.build_filenamev([GLib.get_user_data_dir(), 'themes', name]);
-    write(at(dir, 'gtk-3.0', 'gtk.css'), `${MARK}\n${recolorAll(css, dark)}`);
+    write(at(dir, 'gtk-3.0', 'gtk.css'), `${MARK}\n${recolorAll(css, tone)}`);
     write(at(dir, 'index.theme'), `[Desktop Entry]\nType=X-GNOME-Metatheme\nName=${name}\n\n[X-GNOME-Metatheme]\nGtkTheme=${name}\n`);
     const link = at(dir, 'gtk-3.0', 'gtk.gresource');       // the pictures the stylesheet uses
     if (!exists(link))
@@ -68,8 +72,8 @@ function makeGtk3(name, dark) {
 
 export function applyApps(extensionPath, variant, blur = true) {
     applyGtk4(extensionPath, variant, blur);
-    const name = variant === 'dark' ? 'Aurora-dark' : 'Aurora';
-    if (!makeGtk3(name, variant === 'dark'))
+    const name = {dark: 'Aurora-dark', black: 'Aurora-black'}[variant] ?? 'Aurora';
+    if (!makeGtk3(name, variant))
         return;
     const settings = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
     const now = settings.get_string('gtk-theme');

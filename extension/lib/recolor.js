@@ -25,10 +25,17 @@ function parse(text) {
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
 // greys -> the navy (dark end) to lavender-white (light end) scale; real colours (red, orange…) stay
-function scale(l, dark) {
-    const stops = dark
-        ? [[0, [5, 6, 14]], [0.08, [12, 14, 26]], [0.22, [33, 30, 66]], [0.36, [62, 57, 104]], [0.70, [170, 168, 206]], [1, [240, 239, 255]]]
-        : [[0, [16, 12, 34]], [0.14, [31, 26, 58]], [0.45, [100, 93, 140]], [0.85, [205, 196, 234]], [0.95, [226, 219, 246]], [1, [247, 245, 255]]];
+const STOPS = {
+    dark: [[0, [5, 6, 14]], [0.08, [12, 14, 26]], [0.22, [33, 30, 66]], [0.36, [62, 57, 104]], [0.70, [170, 168, 206]], [1, [240, 239, 255]]],
+    light: [[0, [16, 12, 34]], [0.14, [31, 26, 58]], [0.45, [100, 93, 140]], [0.85, [205, 196, 234]], [0.95, [226, 219, 246]], [1, [247, 245, 255]]],
+    // the black variant: neutral greys down to black
+    black: [[0, [0, 0, 0]], [0.08, [8, 8, 10]], [0.22, [26, 26, 29]], [0.36, [52, 52, 56]], [0.70, [168, 168, 174]], [1, [245, 245, 247]]],
+};
+// tone: 'dark' | 'light' | 'black', or true / false for dark / light
+const toneOf = tone => typeof tone === 'string' ? tone : tone ? 'dark' : 'light';
+
+function scale(l, tone) {
+    const stops = STOPS[toneOf(tone)];
     for (let i = 1; i < stops.length; i++) {
         if (l <= stops[i][0]) {
             const [l0, c0] = stops[i - 1];
@@ -40,13 +47,21 @@ function scale(l, dark) {
 }
 
 const isGrey = ([r, g, b]) => Math.max(r, g, b) - Math.min(r, g, b) <= 14;
+// the black variant has no violet: Yaru-purple's accent (a blue violet) becomes a grey of the same lightness
+function isViolet([r, g, b]) {
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    if (max - min <= 14 || b !== max)
+        return false;
+    const hue = 60 * (4 + (r - g) / (max - min));
+    return hue >= 225 && hue <= 300;
+}
 const lightness = ([r, g, b]) => (r + g + b) / 765;
 
 export function recolorLiteral(text, dark, invert = false) {
     const c = parse(text);
     if (!c)
         return text;
-    if (!isGrey(c))
+    if (!isGrey(c) && !(toneOf(dark) === 'black' && isViolet(c)))
         return text;
     const a = c[3];
     const l = lightness(c);
@@ -70,6 +85,7 @@ function isDarkPlace(name, value, onColour) {
 
 export function recolor(css, palette, dark) {
     const out = [];
+    const tone = palette.tone ?? toneOf(dark);
     const rules = css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g);
     for (const [, rawSelector, body] of rules) {
         if (rawSelector.includes('@'))
@@ -81,6 +97,7 @@ export function recolor(css, palette, dark) {
         // light text on a coloured button (accent, red, orange) stays light
         const background = body.match(/background(?:-color)?\s*:([^;]*)/)?.[1] ?? '';
         const onColour = (background.includes('accent') && !background.includes('st-mix')) || (body.match(LITERAL) ?? []).map(parse).some(c => c && !isGrey(c));
+        const onAccent = background.includes('-st-accent-color') && !background.includes('st-mix');
         for (const part of body.split(';')) {
             const at = part.indexOf(':');
             if (at < 0)
@@ -89,10 +106,15 @@ export function recolor(css, palette, dark) {
             if (!COLOR_PROPS.test(name))
                 continue;
             const raw = part.slice(at + 1).trim();
+            // the silver accent of the black variant: the light text on it turns dark
+            if (palette.accentText && name === 'color' && onAccent) {
+                kept.push(`color: ${palette.accentText};`);
+                continue;
+            }
             const invert = !dark && isDarkPlace(name, raw, onColour);
             const value = raw
-                .replace(LITERAL, t => recolorLiteral(t, dark, invert))
-                .replace(/-st-accent-fg-color/g, '#ffffff')
+                .replace(LITERAL, t => recolorLiteral(t, tone, invert))
+                .replace(/-st-accent-fg-color/g, palette.accentText ?? '#ffffff')
                 .replace(/-st-accent-color/g, palette.accent);
             kept.push(`${name}: ${value};`);
         }

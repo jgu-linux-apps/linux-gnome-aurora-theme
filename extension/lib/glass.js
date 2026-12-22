@@ -3,11 +3,12 @@ const down = (a, b) => `background-gradient-direction: vertical; background-grad
 const across = (a, b) => `background-gradient-direction: horizontal; background-gradient-start: ${a}; background-gradient-end: ${b};`;
 
 export function glassCss(p, dark) {
+    const onAccent = p.accentText ?? '#ffffff';      // the black variant's silver accent needs dark text
     const glass = `background-color: ${p.glass}; border: 1px solid ${p.rim}; color: ${p.text};`;
     const solid = `background-color: ${p.solid}; border: 1px solid ${p.rim}; color: ${p.text};`;
     const card = `background-color: ${p.card}; border: 1px solid ${p.cardRim}; box-shadow: none; color: ${p.text};`;
-    const accent = `background-color: transparent; ${across(p.accent, p.accent2)} color: #ffffff;`;
-    const accentHover = `background-color: transparent; ${across(p.accentHover, p.accent2Hover)} color: #ffffff;`;
+    const accent = `background-color: transparent; ${across(p.accent, p.accent2)} color: ${onAccent};`;
+    const accentHover = `background-color: transparent; ${across(p.accentHover, p.accent2Hover)} color: ${onAccent};`;
     const on = dark ? '255, 255, 255' : '124, 92, 255';
     return `
 /* top bar */
@@ -37,9 +38,9 @@ export function glassCss(p, dark) {
 .aurora-lock .unlock-dialog-clock { spacing: 14px; margin-top: 0; }   /* the layout places it: Yaru's 150 px would only steal room from notifications */
 .aurora-lock .login-dialog-prompt-layout { margin-top: 0; }
 .aurora-lock .unlock-dialog-clock-hint { font-size: 15px; font-weight: 600; color: #ffffff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55); }
-.aurora-lock .user-icon { border-radius: 999px; border: none; color: #ffffff; background-color: ${p.accent}; ${across(p.accent, p.accent2)} box-shadow: 0 4px 16px rgba(20, 10, 60, 0.35); }
+.aurora-lock .user-icon { border-radius: 999px; border: none; color: ${onAccent}; background-color: ${p.accent}; ${across(p.accent, p.accent2)} box-shadow: 0 4px 16px rgba(20, 10, 60, 0.35); }
 .aurora-lock .user-icon.user-avatar { background-gradient-direction: none; background-color: transparent; }   /* the user's own picture shows as it is */
-.aurora-lock .user-icon StIcon { color: #ffffff; }
+.aurora-lock .user-icon StIcon { color: ${onAccent}; }
 .aurora-lock .user-widget.vertical .user-icon { icon-size: 128px; }
 .aurora-lock .user-widget.vertical { spacing: 12px; }
 .aurora-lock .user-widget.vertical .user-widget-label { font-size: 21px; font-weight: 600; color: #ffffff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); }
@@ -47,7 +48,7 @@ export function glassCss(p, dark) {
 .aurora-lock .login-dialog-prompt-entry:focus, .aurora-lock .login-dialog-prompt-entry:hover { border-color: ${p.selectRim}; background-color: ${p.lockEntry}; box-shadow: 0 4px 14px ${p.shadow} !important; }
 .aurora-lock .login-dialog-prompt-entry StLabel.hint-text { color: ${p.text2}; }
 .aurora-lock .login-dialog-button.next-button StIcon { margin: 0; }   /* the Shell's '.login-dialog-default-button-well :ltr' margin also hits the arrow and squeezes it */
-.aurora-lock .login-dialog-button.next-button { width: 16px; height: 16px; padding: 5px; border-radius: 999px; border: none; color: #ffffff; ${across(p.accent, p.accent2)} background-gradient-start: ${p.accent} !important; }   /* the Shell's own 'background-color: transparent !important' is the gradient's start in St */
+.aurora-lock .login-dialog-button.next-button { width: 16px; height: 16px; padding: 5px; border-radius: 999px; border: none; color: ${onAccent}; ${across(p.accent, p.accent2)} background-gradient-start: ${p.accent} !important; }   /* the Shell's own 'background-color: transparent !important' is the gradient's start in St */
 .aurora-lock .login-dialog-button.next-button:hover, .aurora-lock .login-dialog-button.next-button:focus { ${across(p.accentHover, p.accent2Hover)} background-gradient-start: ${p.accentHover} !important; }
 .aurora-lock .login-dialog-button.cancel-button, .aurora-lock .login-dialog-button.switch-user-button, .aurora-lock .login-dialog-button.login-dialog-auth-menu-button { border-radius: 999px; background-color: ${p.lockEntry}; border: 1px solid ${p.rim}; color: ${p.text}; }
 .aurora-lock .login-dialog-message, .aurora-lock .login-dialog-message-hint { color: #ffffff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.40); }
@@ -67,7 +68,7 @@ export function glassCss(p, dark) {
 .aurora-login .login-dialog-not-listed-label { color: ${p.text}; font-size: 14px; font-weight: 600; text-shadow: none; }
 .aurora-login .login-dialog-bottom-button-group .login-dialog-button { border-radius: 999px; background-color: ${p.lockEntry}; border: 1px solid ${p.rim}; color: ${p.text}; }
 .aurora-login .login-dialog-logo-bin { opacity: 0; }
-.aurora-login-fallback { background-color: #241a52; background-gradient-direction: vertical; background-gradient-start: #2b1f66; background-gradient-end: #0e3a5a; }
+.aurora-login-fallback { background-color: #241a52; ${p.tone === 'black' ? down('#18181b', '#000000') : down('#2b1f66', '#0e3a5a')} }
 .aurora-lock .unlock-dialog-notifications-container .unlock-dialog-notification-source, .aurora-lock .unlock-dialog-notifications-container .message
   { background-color: ${p.lockCard}; border: 1px solid ${p.rim}; border-radius: 20px; color: ${p.text}; box-shadow: none; }   /* a shadow here is drawn square and cut by the scroll view */
 .aurora-lock .unlock-dialog-notification-label, .aurora-lock .unlock-dialog-notification-count-text, .aurora-lock .unlock-dialog-notifications-container .message-title,
@@ -99,7 +100,7 @@ export function glassCss(p, dark) {
 .datemenu-today-button:hover, .datemenu-today-button:focus { background-color: ${p.cardHover}; }
 .calendar .calendar-day:selected { background-color: ${p.cardActive}; color: ${p.text}; }
 .calendar .calendar-today, .calendar .calendar-today:hover, .calendar .calendar-today:focus, .calendar .calendar-today:selected, .calendar .calendar-today:active
-  { background-color: transparent; ${down(dark ? '#a855f7' : p.accent, p.accent2)} color: #ffffff; font-weight: bold; }
+  { background-color: transparent; ${p.today ? `background-color: ${p.today};` : down(dark ? '#a855f7' : p.accent, p.accent2)} color: ${onAccent}; font-weight: bold; }
 
 /* Quick Settings (the arrow half of a toggle is an icon button too, so those rules go first) */
 .quick-settings .icon-button { background-color: ${p.card}; color: ${p.text}; box-shadow: none; }
@@ -113,7 +114,7 @@ export function glassCss(p, dark) {
 .quick-toggle:active, .quick-settings .quick-toggle-menu-button:active { background-color: ${p.cardActive}; }
 .quick-toggle:checked, .quick-toggle-has-menu .quick-toggle:checked { ${accent} }
 .quick-toggle:checked:hover, .quick-toggle:checked:focus, .quick-toggle-has-menu .quick-toggle:checked:hover, .quick-toggle-has-menu .quick-toggle:checked:focus { ${accentHover} }
-.quick-settings .quick-toggle-menu-button:checked { background-color: ${p.accent2}; color: #ffffff; }
+.quick-settings .quick-toggle-menu-button:checked { background-color: ${p.accent2}; color: ${onAccent}; }
 .quick-settings .quick-toggle-menu-button:checked:hover, .quick-settings .quick-toggle-menu-button:checked:focus { background-color: ${p.accent2Hover}; }
 .quick-toggle-has-menu .quick-toggle-separator, .quick-toggle-has-menu:checked .quick-toggle-separator { background-color: ${p.cardRim}; }
 .quick-toggle-menu, .quick-toggle-menu:insensitive { ${solid} border-radius: 18px; box-shadow: 0 3px 10px ${p.shadow}; }
@@ -153,6 +154,6 @@ export function glassCss(p, dark) {
 .dash-background { ${glass} }
 .app-folder-dialog { ${solid} }
 .overview-tile.app-folder { background-color: ${p.card}; }
-.tile-preview { background-color: rgba(139, 92, 246, 0.28); border: 1px solid ${p.accent}; }
+.tile-preview { background-color: ${p.tile ?? 'rgba(139, 92, 246, 0.28)'}; border: 1px solid ${p.accent}; }
 `;
 }

@@ -11,6 +11,15 @@
       <summary>Aurora look in apps</summary>
       <description>Give GTK apps (Files, Calculator, Settings…) the Aurora look too.</description>
     </key>
+    <key name="dark-variant" type="s">
+      <choices>
+        <choice value="violet"/>
+        <choice value="black"/>
+      </choices>
+      <default>'violet'</default>
+      <summary>Dark style</summary>
+      <description>The look in dark mode: violet, the navy-violet glass, or black, near-black glass with a graphite accent. Light mode stays the same.</description>
+    </key>
     <key name="icons" type="b">
       <default>true</default>
       <summary>Aurora icons</summary>

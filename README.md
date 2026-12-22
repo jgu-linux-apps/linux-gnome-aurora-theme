@@ -1,7 +1,7 @@
 # Aurora Theme for GNOME Shell
 
 The Aurora look of the JGu Linux Apps series for the whole GNOME Shell on Ubuntu: blurred navy-violet glass in dark
-mode, muted lavender glass in light mode.
+mode (or near-black glass, as an option), muted lavender glass in light mode.
 
 - Top bar, calendar and notifications, Quick Settings, all right-click menus of the Shell, notification banners,
   volume and brightness pop-ups, Alt+Tab, dialogs, the screenshot tool, search and the app grid
@@ -9,7 +9,8 @@ mode, muted lavender glass in light mode.
 - Matches the [Dhruva](https://github.com/narkagni/dhruva) dock and its menus when it is in use
 - GTK 4 / libadwaita apps (Files, Calculator, Settings, Text Editor…) get the same glass, with a real blur of what
   is behind the window, and their right-click menus too; selected rows are a soft navy
-- Settings (Extensions app → Aurora Theme): blur, the look in apps and the Aurora icons, each on or off (all on by default)
+- Settings (Extensions app → Aurora Theme): blur, the look in apps and the Aurora icons, each on or off (all on by default),
+  and the dark style: violet (the default) or near black
 - Lock screen in the same style: a large clock at the top, notifications under it, the user and the password field at
   the bottom; the wallpaper is smoked behind the clock and blurred behind the password field (only the look changes:
   unlocking stays the Shell's own, and any error brings back the stock lock screen)
@@ -32,7 +33,7 @@ Requires GNOME Shell 51 (Ubuntu 26.10).
 
 ## Install
 
-    sudo apt install ./linux-gnome-aurora-theme_0.5.10_all.deb
+    sudo apt install ./linux-gnome-aurora-theme_0.5.11_all.deb
 
 Log out and in, then turn on **Aurora Theme** in the Extensions app.
 
@@ -147,3 +148,8 @@ The Shell, the dock, apps, icons and the wallpaper always follow the system's li
 **Aurora-Light** or **Aurora-Dark** as the Shell theme in Tweaks (needs the User Themes extension) is a shortcut that
 switches the system style to light or dark; after that everything follows the system style again, also when it is
 switched elsewhere (Quick Settings, Settings, a night switcher).
+
+**Dark style** in the settings chooses what dark mode looks like: **Violet**, the navy-violet glass (the default), or
+**Near black**, near-black glass with neutral greys and a graphite (silver) accent, closer to macOS dark mode. It
+changes the Shell, the dock, GTK apps (Aurora-black for GTK 3), the lock screen and the login screen, live. Light
+mode stays the same, and dark mode still comes and goes with the system style.
