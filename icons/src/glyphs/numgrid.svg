@@ -1,0 +1,3 @@
+<g fill="#ALT"><rect x="44" y="44" width="50" height="50" rx="10"/><rect x="162" y="44" width="50" height="50" rx="10"/><rect x="103" y="103" width="50" height="50" rx="10"/><rect x="44" y="162" width="50" height="50" rx="10"/><rect x="162" y="162" width="50" height="50" rx="10"/></g>
+<g fill="#MAIN"><rect x="103" y="44" width="50" height="50" rx="10"/><rect x="44" y="103" width="50" height="50" rx="10"/><rect x="162" y="103" width="50" height="50" rx="10"/><rect x="103" y="162" width="50" height="50" rx="10"/></g>
+<path d="M122 58l8-4v30M58 116h22l-12 24M176 118c4-6 20-6 20 4 0 8-20 12-20 20h22M118 176h20l-10 10c10 0 12 6 12 9 0 8-14 10-22 4" fill="none" stroke="#CUT" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>

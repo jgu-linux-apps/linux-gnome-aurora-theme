@@ -89,17 +89,27 @@ Druga porcja z listy Papirusa: 81 ikon, 30 nowych glifów marek, 294 ikony i 138
 - Nowe narzędzie `tools/sheet.py --from N` renderuje arkusz przeglądowy samej porcji (96/48/24 px na ciemnym i jasnym panelu Aurory). Arkusze tej porcji: `build/batch2a-1.png`, `build/batch2a-2.png`.
 - Glif `glass` (kieliszek) nie jest już używany. Został na zapas.
 
+### Etap 2b — gotowe (2026-12-22)
+
+Pełny GNOME: 97 ikon, 30 nowych glifów, razem 391 ikon i 1696 nazw w każdym motywie.
+
+- **Gry GNOME (24):** pasjans Aisleriot (karty), Szachy (skoczek), Krzyżówki, Cztery w rzędzie, Hitori i Sudoku (siatka z cyframi), Klotski, Taquin, Tetravex i 2048 (klocki w różnych kolorach), Lights Off, Mahjongg, Saper, Nibbles (wąż), Quadrapassel, Reversi, Roboty (robot), Swell Foop i Five or More (kule), Tali (kości), Atomix (atom), gbrainy, GNOME Games, Highscore.
+- **Aplikacje GNOME i GNOME Circle (73):** Dialect, Authenticator, Decoder (kod QR), Eyedropper (pipeta), Curtail, Text Pieces, Blanket (liść), Black Box, Fragments, Metadata Cleaner, Komikku, Emulsion, Mousai, Brasero i Sound Juicer (płyta), Break Timer (kubek), Calls i GSConnect/KDE Connect (słuchawka), Cheese, Devhelp, Dia, Słownik, EasyTAG (etykieta), Firmware, Font Manager, Czcionki i Typography (litery Aa), GHex (sześciokąt), GTG i To Do/Planify (lista zadań), Genius, Glade, Gtranslator, Hamster, Keysign, Network Displays (ekran z falami), Notatki, OCRFeeder, Secrets, Zdjęcia, Podcasty, Polari, Przepisy (czapka kucharza), Solanum (pomidor), Usage, Citations i Apostrophe (cudzysłów), Iotas, Pika Backup, narzędzia GNOME Design (App Icon Preview, Banner Viewer, Contrast, Emblem, Icon Library, Lorem, Palette, Symbolic Preview, Vector Slicer), D-Feet, D-Spy, gThumb, frogr, gedit, gitg, Identity, Video Trimmer, gLabels, GNOME LaTeX, Parabolic, Commit, Junction, Tangram.
+- Pominięte celowo (przestarzałe albo techniczne): Adwaita Demo, Empathy, Eolie, Epiphany Canary, Passbook, Pinpoint, Social, Tau, Cowsay, CaptivePortal, OfficeRunner, Documents, ColorViewer, ChromeGnomeShell.
+- Polari miał najpierw glif Signala (dymek z przerywaną obwódką). Dostał zwykły dymek czatu, żeby się nie myliły.
+- Arkusze: `build/batch2b-1.png`, `build/batch2b-2.png`.
+
 ### Stan i co dalej
 
 Zrobione:
 - [x] Etap 0: język wizualny, generator, raport pokrycia.
 - [x] Etap 1: GNOME, Ubuntu i wszystkie Twoje aplikacje (bez ikony Aurora zostały tylko JGu Linux Apps, zgodnie z założeniem).
 - [x] Pierwsza porcja z Papirusa (122 ikony) i etap 2a (81 ikon).
+- [x] Etap 2b: pełny GNOME i GNOME Circle (97 ikon).
 - [x] Prywatne repo `jgu-linux-apps/linux-gnome-aurora-theme`, ikony w `icons/`.
 
 Do zrobienia:
-- [ ] **2b, pełny GNOME:** wszystkie aplikacje `org.gnome.*` i GNOME Circle, których jeszcze nie ma (gry GNOME, Decibels, Showtime, Papers, Secrets, Authenticator, Health, Komikku, Pika Backup, Metadata Cleaner i inne).
-- [ ] **2c, dalsze marki:** WPS Office, OnlyOffice, Microsoft 365 i Teams, Moonlight, Parsec, Steam Link, Heroic, Ryujinx, Cemu, Waydroid, Proton/Wine (ProtonUp, Protontricks), LocalSend, KDE Connect, Bitwarden, KeePassXC, Tailscale, gry popularne na Linuksie (Minetest, SuperTuxKart, 0 A.D., OpenTTD, Wesnoth).
+- [ ] **2c, dalsze marki:** WPS Office, OnlyOffice, Microsoft 365 i Teams, Moonlight, Parsec, Steam Link, Heroic, Ryujinx, Cemu, Waydroid, Proton/Wine (ProtonUp, Protontricks), LocalSend, Tailscale, Proton Pass, Standard Notes, Logseq, Zettlr, Betterbird, Lunar Client, gry popularne na Linuksie (Minetest, SuperTuxKart, 0 A.D., OpenTTD, Wesnoth).
 - [ ] **2d, długi ogon przez podobieństwo:** ogólne narzędzia (edytory, odtwarzacze, terminale, kalkulatory) dostają wspólne glify z listy Papirusa. Marki zostają przy oryginale z Papirusa.
 - [ ] **Etap 3, połączenie z motywem** (pliki motywu, poza `icons/`): przełączanie Aurora-Icons-Dark/Light razem z trybem ciemnym/jasnym, ikony w paczce `.deb` i w `jgu-apt`.
 - [ ] **Etap 4, foldery i typy plików:** `places` i `mimetypes` w stylu Aurora.
@@ -111,7 +121,7 @@ Do zrobienia:
 |---|---|---|---|
 | 0 — gotowe | język wizualny, generator, raport pokrycia, 31 próbek | 31 | 281 |
 | 1 — **gotowe** (2026-12-22) | GNOME 51 i Ubuntu 26.10 + wszystkie Twoje aplikacje spoza serii `linux-*`, narzędzie do snapów | 87 glifów, 93 ikony | 607 |
-| 2 — w toku (pierwsza porcja i 2a gotowe, 294 ikony) | **lista aplikacji z Papirusa, także tych, których nie masz** (decyzja z 2026-12-22): cele wybierane z ~3800 prawdziwych ikon Papirusa, od najpopularniejszych (przeglądarki, komunikatory, IDE, gry, grafika, audio, narzędzia KDE/XFCE) | ~400 najpierw, potem dalej | ~2500+ |
+| 2 — w toku (pierwsza porcja, 2a i 2b gotowe, 391 ikon) | **lista aplikacji z Papirusa, także tych, których nie masz** (decyzja z 2026-12-22): cele wybierane z ~3800 prawdziwych ikon Papirusa, od najpopularniejszych (przeglądarki, komunikatory, IDE, gry, grafika, audio, narzędzia KDE/XFCE) | ~400 najpierw, potem dalej | ~2500+ |
 | 3 — długi ogon | ikony folderów (`places`) i typów plików (`mimetypes`) w stylu Aurora; opcjonalnie „owijanie” obcej ikony w kafel Aurora dla aplikacji bez glifu (generowane lokalnie) | +~150 | — |
 | 4 — wydanie | paczka `.deb` w `jgu-apt`, przełączanie Dark/Light w Aurora Theme, README, zrzuty | — | — |
 

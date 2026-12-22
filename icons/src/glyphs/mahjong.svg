@@ -1,0 +1,4 @@
+<rect x="94" y="40" width="108" height="150" rx="16" fill="#ALT"/>
+<rect x="54" y="66" width="108" height="150" rx="16" fill="#MAIN"/>
+<g fill="#CUT"><circle cx="82" cy="102" r="15"/><circle cx="134" cy="102" r="15"/><circle cx="108" cy="141" r="15"/><circle cx="82" cy="180" r="15"/><circle cx="134" cy="180" r="15"/></g>
+<g fill="#TOP"><circle cx="82" cy="102" r="6"/><circle cx="134" cy="102" r="6"/><circle cx="108" cy="141" r="6"/><circle cx="82" cy="180" r="6"/><circle cx="134" cy="180" r="6"/></g>

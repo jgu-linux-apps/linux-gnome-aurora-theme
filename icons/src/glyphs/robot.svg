@@ -1,0 +1,5 @@
+<path d="M128 42v28" stroke="#MAIN" stroke-width="10" stroke-linecap="round"/><circle cx="128" cy="40" r="11" fill="#MAIN"/>
+<rect x="36" y="114" width="20" height="44" rx="8" fill="#ALT"/><rect x="200" y="114" width="20" height="44" rx="8" fill="#ALT"/>
+<rect x="54" y="72" width="148" height="128" rx="30" fill="#MAIN"/>
+<circle cx="98" cy="126" r="17" fill="#CUT"/><circle cx="158" cy="126" r="17" fill="#CUT"/>
+<rect x="90" y="160" width="76" height="15" rx="7" fill="#CUT"/>

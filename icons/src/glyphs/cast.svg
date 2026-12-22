@@ -1,0 +1,4 @@
+<rect x="40" y="52" width="176" height="124" rx="18" fill="#MAIN"/>
+<path d="M104 200h48" stroke="#ALT" stroke-width="14" stroke-linecap="round"/>
+<circle cx="72" cy="150" r="9" fill="#CUT"/>
+<path d="M66 116a36 36 0 0 1 40 40M66 84a68 68 0 0 1 72 72" fill="none" stroke="#CUT" stroke-width="11" stroke-linecap="round"/>

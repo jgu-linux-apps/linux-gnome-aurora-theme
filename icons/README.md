@@ -16,4 +16,4 @@ bash tools/install.sh       # build and install both themes to ~/.local/share/ic
 python3 tools/fix-desktop.py  # launchers with an icon file path (snaps): dry run; --apply / --undo
 ```
 
-Status: 294 icons, 1387 names per theme (stage 1, first Papirus batch and batch 2a done). See docs/PLAN.md for what is next.
+Status: 391 icons, 1696 names per theme (stage 1, first Papirus batch, batches 2a and 2b done). See docs/PLAN.md for what is next.

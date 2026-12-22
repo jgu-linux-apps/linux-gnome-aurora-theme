@@ -1,0 +1,3 @@
+<circle cx="128" cy="128" r="86" fill="#MAIN"/>
+<circle cx="128" cy="128" r="66" fill="#CUT"/>
+<path d="M128 62a66 66 0 0 0 0 132Z" fill="#TOP"/>

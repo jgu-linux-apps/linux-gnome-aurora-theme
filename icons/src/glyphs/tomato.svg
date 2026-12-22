@@ -1,0 +1,5 @@
+<circle cx="128" cy="142" r="76" fill="#MAIN"/>
+<path d="M128 70c-8-10-24-14-36-8 10 4 18 10 22 18-14-2-28 2-36 12 16 0 30 2 40 8l10-6 10 6c10-6 24-8 40-8-8-10-22-14-36-12 4-8 12-14 22-18-12-6-28-2-36 8Z" fill="none" stroke="#CUT" stroke-width="10" stroke-linejoin="round"/>
+<path d="M128 70c-8-10-24-14-36-8 10 4 18 10 22 18-14-2-28 2-36 12 16 0 30 2 40 8l10-6 10 6c10-6 24-8 40-8-8-10-22-14-36-12 4-8 12-14 22-18-12-6-28-2-36 8Z" fill="#TOP"/>
+<path d="M128 66V44" stroke="#TOP" stroke-width="9" stroke-linecap="round"/>
+<path d="M82 150a48 48 0 0 0 18 36" fill="none" stroke="#CUT" stroke-width="9" stroke-linecap="round"/>

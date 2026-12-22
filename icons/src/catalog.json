@@ -2275,6 +2275,785 @@
     "twitter-x",
     "x"
    ]
+  },
+  {
+   "glyph": "cards",
+   "family": "rose",
+   "names": [
+    "org.gnome.Aisleriot",
+    "sol",
+    "gnome-aisleriot"
+   ]
+  },
+  {
+   "glyph": "knight",
+   "family": "slate",
+   "names": [
+    "org.gnome.Chess",
+    "gnome-chess"
+   ]
+  },
+  {
+   "glyph": "crossword",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Crosswords"
+   ]
+  },
+  {
+   "glyph": "connect4",
+   "family": "ember",
+   "names": [
+    "org.gnome.Four-in-a-row",
+    "four-in-a-row"
+   ]
+  },
+  {
+   "glyph": "numgrid",
+   "family": "dusk",
+   "names": [
+    "org.gnome.Hitori",
+    "hitori"
+   ]
+  },
+  {
+   "glyph": "numgrid",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Sudoku",
+    "gnome-sudoku"
+   ]
+  },
+  {
+   "glyph": "blocks",
+   "family": "mint",
+   "names": [
+    "org.gnome.Klotski",
+    "gnome-klotski"
+   ]
+  },
+  {
+   "glyph": "blocks",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Taquin",
+    "gnome-taquin"
+   ]
+  },
+  {
+   "glyph": "blocks",
+   "family": "ember",
+   "names": [
+    "org.gnome.Tetravex",
+    "gnome-tetravex"
+   ]
+  },
+  {
+   "glyph": "blocks",
+   "family": "gold",
+   "names": [
+    "org.gnome.TwentyFortyEight",
+    "gnome-2048"
+   ]
+  },
+  {
+   "glyph": "bulb",
+   "family": "gold",
+   "names": [
+    "org.gnome.LightsOff",
+    "lightsoff"
+   ]
+  },
+  {
+   "glyph": "mahjong",
+   "family": "rose",
+   "names": [
+    "org.gnome.Mahjongg",
+    "gnome-mahjongg"
+   ]
+  },
+  {
+   "glyph": "mine",
+   "family": "slate",
+   "names": [
+    "org.gnome.Mines",
+    "gnome-mines"
+   ]
+  },
+  {
+   "glyph": "snake",
+   "family": "mint",
+   "names": [
+    "org.gnome.Nibbles",
+    "gnome-nibbles"
+   ]
+  },
+  {
+   "glyph": "tetromino",
+   "family": "dusk",
+   "names": [
+    "org.gnome.Quadrapassel",
+    "quadrapassel"
+   ]
+  },
+  {
+   "glyph": "reversi",
+   "family": "teal",
+   "names": [
+    "org.gnome.Reversi",
+    "iagno"
+   ]
+  },
+  {
+   "glyph": "robot",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Robots",
+    "gnome-robots"
+   ]
+  },
+  {
+   "glyph": "bubbles",
+   "family": "aurora",
+   "names": [
+    "org.gnome.SwellFoop",
+    "swell-foop"
+   ]
+  },
+  {
+   "glyph": "bubbles",
+   "family": "ocean",
+   "names": [
+    "org.gnome.five-or-more",
+    "five-or-more"
+   ]
+  },
+  {
+   "glyph": "dice",
+   "family": "ember",
+   "names": [
+    "org.gnome.Tali",
+    "tali"
+   ]
+  },
+  {
+   "glyph": "atom",
+   "family": "ocean",
+   "names": [
+    "org.gnome.atomix",
+    "atomix"
+   ]
+  },
+  {
+   "glyph": "bulb",
+   "family": "violet",
+   "names": [
+    "org.gnome.gbrainy",
+    "gbrainy"
+   ]
+  },
+  {
+   "glyph": "gamepad",
+   "family": "aurora",
+   "names": [
+    "org.gnome.Games",
+    "gnome-games"
+   ]
+  },
+  {
+   "glyph": "invader",
+   "family": "ember",
+   "names": [
+    "org.gnome.World.Highscore",
+    "highscore"
+   ]
+  },
+  {
+   "glyph": "translate",
+   "family": "ocean",
+   "names": [
+    "app.drey.Dialect",
+    "dialect"
+   ]
+  },
+  {
+   "glyph": "shield-check",
+   "family": "mint",
+   "names": [
+    "com.belmoussaoui.Authenticator",
+    "authenticator"
+   ]
+  },
+  {
+   "glyph": "qr",
+   "family": "slate",
+   "names": [
+    "com.belmoussaoui.Decoder",
+    "decoder"
+   ]
+  },
+  {
+   "glyph": "eyedropper",
+   "family": "dusk",
+   "names": [
+    "com.github.finefindus.eyedropper",
+    "eyedropper"
+   ]
+  },
+  {
+   "glyph": "picture",
+   "family": "rose",
+   "names": [
+    "com.github.huluti.Curtail",
+    "curtail"
+   ]
+  },
+  {
+   "glyph": "code-brackets",
+   "family": "ember",
+   "names": [
+    "com.github.liferooter.textpieces",
+    "textpieces"
+   ]
+  },
+  {
+   "glyph": "leaf",
+   "family": "mint",
+   "names": [
+    "com.rafaelmardojai.Blanket",
+    "blanket"
+   ]
+  },
+  {
+   "glyph": "terminal",
+   "family": "ember",
+   "names": [
+    "com.raggesilver.BlackBox",
+    "blackbox"
+   ]
+  },
+  {
+   "glyph": "download",
+   "family": "ocean",
+   "names": [
+    "de.haeckerfelix.Fragments",
+    "fragments"
+   ]
+  },
+  {
+   "glyph": "broom",
+   "family": "teal",
+   "names": [
+    "fr.romainvigier.MetadataCleaner",
+    "metadata-cleaner"
+   ]
+  },
+  {
+   "glyph": "books",
+   "family": "rose",
+   "names": [
+    "info.febvre.Komikku",
+    "komikku"
+   ]
+  },
+  {
+   "glyph": "palette",
+   "family": "ember",
+   "names": [
+    "io.github.lainsce.Emulsion",
+    "emulsion"
+   ]
+  },
+  {
+   "glyph": "waveform",
+   "family": "aurora",
+   "names": [
+    "io.github.seadve.Mousai",
+    "mousai"
+   ]
+  },
+  {
+   "glyph": "disc",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Brasero",
+    "brasero"
+   ]
+  },
+  {
+   "glyph": "cup",
+   "family": "gold",
+   "names": [
+    "org.gnome.BreakTimer",
+    "gnome-break-timer"
+   ]
+  },
+  {
+   "glyph": "phone",
+   "family": "mint",
+   "names": [
+    "org.gnome.Calls",
+    "gnome-calls"
+   ]
+  },
+  {
+   "glyph": "camera",
+   "family": "gold",
+   "names": [
+    "org.gnome.Cheese",
+    "cheese"
+   ]
+  },
+  {
+   "glyph": "book",
+   "family": "teal",
+   "names": [
+    "org.gnome.Devhelp",
+    "devhelp"
+   ]
+  },
+  {
+   "glyph": "shapes",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Dia",
+    "dia"
+   ]
+  },
+  {
+   "glyph": "book",
+   "family": "gold",
+   "names": [
+    "org.gnome.Dictionary",
+    "gnome-dictionary"
+   ]
+  },
+  {
+   "glyph": "tag",
+   "family": "rose",
+   "names": [
+    "org.gnome.EasyTAG",
+    "easytag"
+   ]
+  },
+  {
+   "glyph": "rss",
+   "family": "teal",
+   "names": [
+    "org.gnome.FeedReader",
+    "feedreader"
+   ]
+  },
+  {
+   "glyph": "chip-up",
+   "family": "mint",
+   "names": [
+    "org.gnome.Firmware",
+    "gnome-firmware"
+   ]
+  },
+  {
+   "glyph": "font",
+   "family": "dusk",
+   "names": [
+    "org.gnome.FontManager",
+    "font-manager"
+   ]
+  },
+  {
+   "glyph": "font",
+   "family": "ocean",
+   "names": [
+    "org.gnome.FontViewer",
+    "gnome-font-viewer"
+   ]
+  },
+  {
+   "glyph": "hex",
+   "family": "slate",
+   "names": [
+    "org.gnome.GHex",
+    "ghex"
+   ]
+  },
+  {
+   "glyph": "checklist",
+   "family": "mint",
+   "names": [
+    "org.gnome.GTG",
+    "gtg"
+   ]
+  },
+  {
+   "glyph": "sigma",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Genius",
+    "gnome-genius"
+   ]
+  },
+  {
+   "glyph": "layers",
+   "family": "teal",
+   "names": [
+    "org.gnome.Glade",
+    "glade"
+   ]
+  },
+  {
+   "glyph": "translate",
+   "family": "mint",
+   "names": [
+    "org.gnome.Gtranslator",
+    "gtranslator"
+   ]
+  },
+  {
+   "glyph": "clock",
+   "family": "ember",
+   "names": [
+    "org.gnome.Hamster",
+    "hamster"
+   ]
+  },
+  {
+   "glyph": "key",
+   "family": "teal",
+   "names": [
+    "org.gnome.Keysign",
+    "gnome-keysign"
+   ]
+  },
+  {
+   "glyph": "cast",
+   "family": "ocean",
+   "names": [
+    "org.gnome.NetworkDisplays",
+    "gnome-network-displays"
+   ]
+  },
+  {
+   "glyph": "sticky",
+   "family": "gold",
+   "names": [
+    "org.gnome.Notes",
+    "bijiben"
+   ]
+  },
+  {
+   "glyph": "scanner",
+   "family": "violet",
+   "names": [
+    "org.gnome.OCRFeeder",
+    "ocrfeeder"
+   ]
+  },
+  {
+   "glyph": "padlock",
+   "family": "violet",
+   "names": [
+    "org.gnome.World.Secrets",
+    "org.gnome.PasswordSafe",
+    "secrets"
+   ]
+  },
+  {
+   "glyph": "picture",
+   "family": "ember",
+   "names": [
+    "org.gnome.Photos",
+    "gnome-photos"
+   ]
+  },
+  {
+   "glyph": "podcast",
+   "family": "dusk",
+   "names": [
+    "org.gnome.Podcasts",
+    "gnome-podcasts"
+   ]
+  },
+  {
+   "glyph": "chat",
+   "family": "aurora",
+   "names": [
+    "org.gnome.Polari",
+    "polari"
+   ]
+  },
+  {
+   "glyph": "chef",
+   "family": "ember",
+   "names": [
+    "org.gnome.Recipes",
+    "gnome-recipes"
+   ]
+  },
+  {
+   "glyph": "phone",
+   "family": "teal",
+   "names": [
+    "org.gnome.Shell.Extensions.GSConnect",
+    "kdeconnect",
+    "org.kde.kdeconnect.app",
+    "gsconnect"
+   ]
+  },
+  {
+   "glyph": "tomato",
+   "family": "rose",
+   "names": [
+    "org.gnome.Solanum",
+    "solanum"
+   ]
+  },
+  {
+   "glyph": "disc",
+   "family": "rose",
+   "names": [
+    "org.gnome.SoundJuicer",
+    "sound-juicer"
+   ]
+  },
+  {
+   "glyph": "checklist",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Todo",
+    "gnome-todo",
+    "io.github.alainm23.planify",
+    "endeavour"
+   ]
+  },
+  {
+   "glyph": "pie",
+   "family": "teal",
+   "names": [
+    "org.gnome.Usage",
+    "gnome-usage"
+   ]
+  },
+  {
+   "glyph": "quote",
+   "family": "gold",
+   "names": [
+    "org.gnome.World.Citations",
+    "citations"
+   ]
+  },
+  {
+   "glyph": "sticky",
+   "family": "mint",
+   "names": [
+    "org.gnome.World.Iotas",
+    "iotas"
+   ]
+  },
+  {
+   "glyph": "vault",
+   "family": "ember",
+   "names": [
+    "org.gnome.World.PikaBackup",
+    "pika-backup"
+   ]
+  },
+  {
+   "glyph": "star4",
+   "family": "ocean",
+   "names": [
+    "org.gnome.design.AppIconPreview",
+    "app-icon-preview"
+   ]
+  },
+  {
+   "glyph": "picture",
+   "family": "violet",
+   "names": [
+    "org.gnome.design.BannerViewer"
+   ]
+  },
+  {
+   "glyph": "contrast",
+   "family": "slate",
+   "names": [
+    "org.gnome.design.Contrast",
+    "contrast"
+   ]
+  },
+  {
+   "glyph": "star4",
+   "family": "rose",
+   "names": [
+    "org.gnome.design.Emblem",
+    "emblem"
+   ]
+  },
+  {
+   "glyph": "shapes",
+   "family": "dusk",
+   "names": [
+    "org.gnome.design.IconLibrary",
+    "icon-library"
+   ]
+  },
+  {
+   "glyph": "page-lines",
+   "family": "teal",
+   "names": [
+    "org.gnome.design.Lorem",
+    "lorem"
+   ]
+  },
+  {
+   "glyph": "palette",
+   "family": "violet",
+   "names": [
+    "org.gnome.design.Palette"
+   ]
+  },
+  {
+   "glyph": "star4",
+   "family": "slate",
+   "names": [
+    "org.gnome.design.SymbolicPreview",
+    "symbolic-preview"
+   ]
+  },
+  {
+   "glyph": "font",
+   "family": "gold",
+   "names": [
+    "org.gnome.design.Typography",
+    "typography"
+   ]
+  },
+  {
+   "glyph": "crop",
+   "family": "violet",
+   "names": [
+    "org.gnome.design.VectorSlicer"
+   ]
+  },
+  {
+   "glyph": "network",
+   "family": "slate",
+   "names": [
+    "org.gnome.dfeet",
+    "d-feet"
+   ]
+  },
+  {
+   "glyph": "network",
+   "family": "violet",
+   "names": [
+    "org.gnome.dspy",
+    "d-spy"
+   ]
+  },
+  {
+   "glyph": "picture",
+   "family": "mint",
+   "names": [
+    "org.gnome.gThumb",
+    "gthumb"
+   ]
+  },
+  {
+   "glyph": "picture",
+   "family": "dusk",
+   "names": [
+    "org.gnome.frogr",
+    "frogr"
+   ]
+  },
+  {
+   "glyph": "page-lines",
+   "family": "ocean",
+   "names": [
+    "org.gnome.gedit",
+    "gedit"
+   ]
+  },
+  {
+   "glyph": "git",
+   "family": "teal",
+   "names": [
+    "org.gnome.gitg",
+    "gitg"
+   ]
+  },
+  {
+   "glyph": "diff",
+   "family": "ocean",
+   "names": [
+    "org.gnome.gitlab.YaLTeR.Identity",
+    "identity"
+   ]
+  },
+  {
+   "glyph": "film",
+   "family": "violet",
+   "names": [
+    "org.gnome.gitlab.YaLTeR.VideoTrimmer",
+    "video-trimmer"
+   ]
+  },
+  {
+   "glyph": "quote",
+   "family": "violet",
+   "names": [
+    "org.gnome.gitlab.somas.Apostrophe",
+    "apostrophe"
+   ]
+  },
+  {
+   "glyph": "tag",
+   "family": "teal",
+   "names": [
+    "org.gnome.glabels-3",
+    "glabels"
+   ]
+  },
+  {
+   "glyph": "sigma",
+   "family": "mint",
+   "names": [
+    "org.gnome.gnome-latex",
+    "gnome-latex"
+   ]
+  },
+  {
+   "glyph": "download",
+   "family": "rose",
+   "names": [
+    "org.nickvision.tubeconverter",
+    "tubeconverter",
+    "parabolic"
+   ]
+  },
+  {
+   "glyph": "git",
+   "family": "ember",
+   "names": [
+    "re.sonny.Commit",
+    "commit"
+   ]
+  },
+  {
+   "glyph": "signpost",
+   "family": "ocean",
+   "names": [
+    "re.sonny.Junction",
+    "junction"
+   ]
+  },
+  {
+   "glyph": "layers",
+   "family": "dusk",
+   "names": [
+    "re.sonny.Tangram",
+    "tangram"
+   ]
   }
  ]
 }
