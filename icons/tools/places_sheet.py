@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Render the places icons (folders, trash) on the Aurora window colours: tools/places_sheet.py [out.png]"""
+"""Render places icons on the Aurora window colours.
+
+  tools/places_sheet.py [out.png] [places|files]
+places: folders and trash; files: devices and file types.
+"""
 import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import load, ROOT  # noqa: E402
-from places import load_places, folder, trash  # noqa: E402
+from places import load_places, folder, trash, device, document, load_json  # noqa: E402
 
 BACKS = (('dark', '#1b1636', '#ecebff'), ('light', '#e2dbf6', '#1f1a3a'))
 
@@ -17,6 +21,12 @@ def main():
     _, _, glyphs = load()
     items = [(f['names'][0], lambda v, p, f=f: folder(glyphs.get(f['emblem']), v, places, p)) for f in places['folders']]
     items += [('user-trash', lambda v, p: trash(False, v, places, p)), ('user-trash-full', lambda v, p: trash(True, v, places, p))]
+    what = sys.argv[2] if len(sys.argv) > 2 else 'places'
+    if what == 'files':
+        palette = load()[0]
+        items = [(d['names'][0], lambda v, p, d=d: device(d['shape'], v, places, p)) for d in load_json('devices.json')['devices']]
+        items += [(t['key'], lambda v, p, t=t: document(glyphs.get(t['glyph']), palette['families'][t['family']], v, p))
+                  for t in load_json('mimetypes.json')['types']]
     cols, cw, ch = 10, 150, 170
     rows = (len(items) + cols - 1) // cols
     block = rows * ch + 16

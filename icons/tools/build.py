@@ -23,7 +23,7 @@ SRC = ROOT / 'src'
 PAPIRUS_APPS = Path('/usr/share/icons/Papirus/64x64/apps')
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from places import load_places, folder, trash  # noqa: E402
+from places import load_places, folder, trash, device, document, load_json  # noqa: E402
 
 THEMES = {
     'dark': ('Aurora-Icons-Dark', 'Aurora icons for the dark Aurora theme'),
@@ -156,9 +156,11 @@ def build(out, use_papirus):
         (theme / 'index.theme').write_text(
             f'[Icon Theme]\nName={name}\nComment={comment}\n'
             f'Inherits={"Papirus-Dark" if variant == "dark" else "Papirus-Light"},Adwaita,hicolor\n'
-            'Directories=scalable/apps,scalable/places\n\n'
+            'Directories=scalable/apps,scalable/places,scalable/devices,scalable/mimetypes\n\n'
             '[scalable/apps]\nSize=256\nMinSize=8\nMaxSize=512\nType=Scalable\nContext=Applications\n\n'
-            '[scalable/places]\nSize=256\nMinSize=8\nMaxSize=512\nType=Scalable\nContext=Places\n')
+            '[scalable/places]\nSize=256\nMinSize=8\nMaxSize=512\nType=Scalable\nContext=Places\n\n'
+            '[scalable/devices]\nSize=256\nMinSize=8\nMaxSize=512\nType=Scalable\nContext=Devices\n\n'
+            '[scalable/mimetypes]\nSize=256\nMinSize=8\nMaxSize=512\nType=Scalable\nContext=MimeTypes\n')
         # names written in the catalog win over Papirus aliases of another icon
         declared = {n for icon in catalog for n in icon['names']}
         taken = set()
@@ -175,8 +177,54 @@ def build(out, use_papirus):
                 (apps / f'{n}.svg').symlink_to(f'{first}.svg')
                 taken.add(n)
         stats['places'] = write_places(theme / 'scalable' / 'places', variant, glyphs, taken)
+        stats['devices'] = write_devices(theme / 'scalable' / 'devices', variant, taken)
+        stats['mimetypes'], stats['mime_names'] = write_mimetypes(theme / 'scalable' / 'mimetypes', variant, palette, glyphs, taken, use_papirus)
         stats['names'] = len(taken)
     return stats
+
+
+def write_group(where, items, taken):
+    """Write (names, inner svg) pairs: the first free name is a file, the rest link to it."""
+    count = 0
+    for names, inner in items:
+        names = [n for n in dict.fromkeys(names) if n not in taken]
+        if not names:
+            continue
+        (where / f'{names[0]}.svg').write_text(svg(inner))
+        for n in names[1:]:
+            (where / f'{n}.svg').symlink_to(f'{names[0]}.svg')
+        taken.update(names)
+        count += 1
+    return count
+
+
+def write_devices(where, variant, taken):
+    where.mkdir(parents=True)
+    places = load_places()
+    items = [(d['names'], device(d['shape'], variant, places)) for d in load_json('devices.json')['devices']]
+    return write_group(where, items, taken)
+
+
+def papirus_mimetypes():
+    d = PAPIRUS_APPS.parent / 'mimetypes'
+    return sorted(f.stem for f in d.iterdir() if f.suffix == '.svg') if d.is_dir() else []
+
+
+def write_mimetypes(where, variant, palette, glyphs, taken, use_papirus):
+    """File types: generic names, plus every Papirus mimetype name sorted into a type by regex."""
+    import re
+    where.mkdir(parents=True)
+    types = load_json('mimetypes.json')['types']
+    names = {t['key']: list(t['names']) for t in types}
+    for n in (papirus_mimetypes() if use_papirus else []):
+        for t in types:
+            if any(re.search(m, n) for m in t['match']):
+                names[t['key']].append(n)
+                break
+    items = [(names[t['key']], document(glyphs.get(t['glyph']), palette['families'][t['family']], variant)) for t in types]
+    before = len(taken)
+    count = write_group(where, items, taken)
+    return count, len(taken) - before
 
 
 def write_places(where, variant, glyphs, taken):
@@ -284,7 +332,8 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     stats = build(args.out, not args.no_papirus)
     preview(args.out)
-    print(f"{stats['icons']} app icons, {stats['places']} places, {stats['names']} names per theme -> {args.out}")
+    print(f"{stats['icons']} app icons, {stats['places']} places, {stats['devices']} devices, "
+          f"{stats['mimetypes']} file types ({stats['mime_names']} names), {stats['names']} names per theme -> {args.out}")
 
 
 if __name__ == '__main__':

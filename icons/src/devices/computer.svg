@@ -1,0 +1,5 @@
+<path d="M108 182h40l8 28h-56Z" fill="#METAL"/>
+<rect x="84" y="206" width="88" height="12" rx="6" fill="#METAL"/>
+<rect x="24" y="36" width="208" height="150" rx="18" fill="#BODY"/>
+<rect x="36" y="48" width="184" height="110" rx="6" fill="#SCREEN"/>
+<path d="M36 128c50-30 110-30 184-10v34a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6Z" fill="#BODY" fill-opacity="0.35"/>

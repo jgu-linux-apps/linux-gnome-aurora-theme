@@ -13,8 +13,9 @@ python3 tools/build.py      # build/Aurora-Icons-{Dark,Light} and build/preview.
 python3 tools/coverage.py   # which installed apps are covered
 python3 tools/sheet.py --from 213  # review sheet of catalog entries from index 213 on, on both Aurora panels
 python3 tools/places_sheet.py  # folders and trash on the Aurora window colours -> build/places.png
+python3 tools/places_sheet.py build/files.png files  # devices and file types
 bash tools/install.sh       # build and install both themes to ~/.local/share/icons
 python3 tools/fix-desktop.py  # launchers with an icon file path (snaps): dry run; --apply / --undo
 ```
 
-Status: 391 app icons and 34 places (folders, trash), 1805 names per theme. See docs/PLAN.md for what is next.
+Status: 391 app icons, 34 places, 12 devices and 25 file types, 2459 names per theme. See docs/PLAN.md for what is next.

@@ -110,6 +110,15 @@ Foldery z Papirusa (niebieskie) zastąpione folderami Aurora w obu wariantach: 3
 - Makieta `mockups/home_folders.py` porównała wersję A (gradient fiolet → cyjan) z B (spokojny barwinek, bliżej macOS). **Decyzja z 2026-12-22: zostaje A**, bo jest czytelniejsza na jasnym lawendowym oknie i spójna z ikonami aplikacji.
 - Ikony symboliczne w pasku bocznym Plików (`*-symbolic`) zostają bez zmian, bo motyw już je przekolorowuje.
 
+### Etap 4b — urządzenia i typy plików, gotowe (2026-12-22)
+
+12 urządzeń i 25 rodzajów plików w obu wariantach. Razem w każdym motywie jest 2459 nazw: 391 ikon aplikacji, 34 miejsca, 12 urządzeń i 25 typów plików pod 565 nazwami.
+
+- **Urządzenia** to przedmioty w kolorach folderów, bez obwódki, jak kosz: dysk, pendrive, napęd optyczny, płyta, karta SD, komputer (monitor), laptop, telefon, drukarka, aparat, słuchawki, mysz. Kształty są w `src/devices/*.svg` z tokenami `#BODY`, `#DARK`, `#METAL`, `#SCREEN`, `#PAPER`, `#HI`, `#INK`, `#LED`, nazwy w `src/devices.json`.
+- **Typy plików:** strona papieru z zagiętym rogiem, emblemat i pasek u dołu w kolorze rodziny, jak dokumenty w macOS (zamiast napisu z rozszerzeniem jest kolor, czytelny także przy 16 px). Kategorie: PDF, arkusz, prezentacja, dokument, e-book, czcionka, grafika wektorowa, obraz, dźwięk, wideo, pakiet, obraz płyty, archiwum, HTML, Markdown/TeX, skrypt, kod, kalendarz, kontakt, baza danych, klucz/certyfikat, torrent, program, tekst, plik nieznany. Nowe glify: `pdf`, `lines`, `table`, `zipper`.
+- **Dlaczego reguły:** GTK najpierw szuka dokładnej nazwy (np. `application-zip`) w całym łańcuchu motywów, a dopiero potem ogólnej. Gdybyśmy mieli tylko ikony ogólne, wygrałyby konkretne ikony Papirusa. Dlatego `src/mimetypes.json` ma reguły (regex), które przypisują ~565 nazw Papirusa do kategorii. Około 540 rzadkich nazw (np. dyskietki Commodore, formaty KDE) zostaje przy Papirusie.
+- Arkusz: `tools/places_sheet.py build/files.png files` → `build/files.png`.
+
 ### Stan i co dalej
 
 Zrobione:
@@ -118,13 +127,13 @@ Zrobione:
 - [x] Pierwsza porcja z Papirusa (122 ikony) i etap 2a (81 ikon).
 - [x] Etap 2b: pełny GNOME i GNOME Circle (97 ikon).
 - [x] Etap 4a: foldery i kosz (34 ikony miejsc, 109 nazw).
+- [x] Etap 4b: urządzenia (12) i typy plików (25 kategorii, 565 nazw).
 - [x] Prywatne repo `jgu-linux-apps/linux-gnome-aurora-theme`, ikony w `icons/`.
 
 Do zrobienia:
 - [ ] **2c, dalsze marki:** WPS Office, OnlyOffice, Microsoft 365 i Teams, Moonlight, Parsec, Steam Link, Heroic, Ryujinx, Cemu, Waydroid, Proton/Wine (ProtonUp, Protontricks), LocalSend, Tailscale, Proton Pass, Standard Notes, Logseq, Zettlr, Betterbird, Lunar Client, gry popularne na Linuksie (Minetest, SuperTuxKart, 0 A.D., OpenTTD, Wesnoth).
 - [ ] **2d, długi ogon przez podobieństwo:** ogólne narzędzia (edytory, odtwarzacze, terminale, kalkulatory) dostają wspólne glify z listy Papirusa. Marki zostają przy oryginale z Papirusa.
 - [ ] **Etap 3, połączenie z motywem** (pliki motywu, poza `icons/`): przełączanie Aurora-Icons-Dark/Light razem z trybem ciemnym/jasnym, ikony w paczce `.deb` i w `jgu-apt`.
-- [ ] **Etap 4b, urządzenia i typy plików:** dyski, pendrive, płyty, komputer (`devices`) oraz typy plików (`mimetypes`: PDF, obrazy, archiwa, dokumenty, kod) w stylu folderów.
 - [ ] **Etap 5, publikacja:** licencja GPL-3.0, README ze zrzutami (bez nazwy Wi-Fi), upublicznienie repo. Tylko na Twoją decyzję.
 
 ## 4. Etapy

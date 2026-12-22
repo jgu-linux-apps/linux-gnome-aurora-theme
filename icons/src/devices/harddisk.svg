@@ -1,0 +1,5 @@
+<path d="M52 92 76 62h104l24 30Z" fill="#DARK"/>
+<rect x="28" y="90" width="200" height="104" rx="20" fill="#BODY"/>
+<path d="M28 112a20 20 0 0 1 20-20h160a20 20 0 0 1 20 20" stroke="#HI" stroke-opacity="0.5" stroke-width="2.5" fill="none"/>
+<path d="M54 150h76M54 170h48" stroke="#INK" stroke-opacity="0.5" stroke-width="9" stroke-linecap="round"/>
+<circle cx="196" cy="160" r="8" fill="#LED"/>

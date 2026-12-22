@@ -1,0 +1,6 @@
+<rect x="80" y="36" width="96" height="60" rx="6" fill="#PAPER"/>
+<rect x="28" y="84" width="200" height="96" rx="20" fill="#BODY"/>
+<path d="M28 106a20 20 0 0 1 20-20h160a20 20 0 0 1 20 20" stroke="#HI" stroke-opacity="0.5" stroke-width="2.5" fill="none"/>
+<circle cx="200" cy="112" r="7" fill="#LED"/>
+<rect x="64" y="150" width="128" height="72" rx="6" fill="#PAPER"/>
+<path d="M84 174h88M84 194h60" stroke="#INK" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>

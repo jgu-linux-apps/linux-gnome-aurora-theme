@@ -1,0 +1,4 @@
+<path d="M128 36a92 92 0 1 1 0 184a92 92 0 1 1 0-184Zm0 74a18 18 0 1 0 0 36a18 18 0 1 0 0-36Z" fill="#METAL" fill-rule="evenodd"/>
+<path d="M128 36a92 92 0 1 1 0 184a92 92 0 1 1 0-184Zm0 74a18 18 0 1 0 0 36a18 18 0 1 0 0-36Z" fill="#BODY" fill-opacity="0.6" fill-rule="evenodd"/>
+<circle cx="128" cy="128" r="34" fill="none" stroke="#DARK" stroke-width="12"/>
+<path d="M70 92a70 70 0 0 1 36-30M186 164a70 70 0 0 1-36 30" stroke="#HI" stroke-opacity="0.6" stroke-width="7" fill="none" stroke-linecap="round"/>

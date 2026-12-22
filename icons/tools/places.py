@@ -73,3 +73,49 @@ def trash(full, variant, places, p='t'):
     body = (f'<path d="M64 86h128l-11 118a16 16 0 0 1-16 14H91a16 16 0 0 1-16-14Z" fill="url(#{p}f)" mask="url(#{p}m)"/>'
             f'<path d="M64 87h128" stroke="#fff" stroke-opacity="0.5" stroke-width="2.5"/>')
     return f'<defs>{defs}</defs><g filter="url(#{p}s)">{paper}{body}{lid}</g>'
+
+
+# --- devices and file types ------------------------------------------------
+
+METAL = ['#f4f2fc', '#bdb7d9']
+SCREEN = ['#2b2160', '#0f1a3a']
+PAPER = {'dark': ['#efebfd', '#d3ccf0'], 'light': ['#ffffff', '#ece7fb']}
+
+
+def load_json(name):
+    return json.loads((ROOT / 'src' / name).read_text())
+
+
+def device(shape, variant, places, p='d'):
+    """An object (disk, phone, printer…) from src/devices in the folder colours, with no rim."""
+    c = places['colours'][variant]
+    src = (ROOT / 'src' / 'devices' / f'{shape}.svg').read_text()
+    defs = (_grad(f'{p}b', c['front'], 30, 40, 226, 224) + _grad(f'{p}k', c['back'], 30, 40, 226, 224)
+            + _grad(f'{p}m', METAL, 128, 40, 128, 224) + _grad(f'{p}c', SCREEN, 60, 40, 200, 200)
+            + _grad(f'{p}p', PAPER['light'], 128, 30, 128, 230)
+            + f'<filter id="{p}s" x="-10%" y="-10%" width="120%" height="130%">'
+              f'<feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0b0820" flood-opacity="0.28"/></filter>')
+    for token, paint in (('#BODY', f'url(#{p}b)'), ('#DARK', f'url(#{p}k)'), ('#METAL', f'url(#{p}m)'),
+                         ('#SCREEN', f'url(#{p}c)'), ('#PAPER', f'url(#{p}p)'), ('#HI', '#ffffff'),
+                         ('#INK', c['emblem']), ('#LED', '#7ff5ff')):
+        src = src.replace(token, paint)
+    return f'<defs>{defs}</defs><g filter="url(#{p}s)">{src}</g>'
+
+
+PAGE = 'M62 26h90l54 54v136a16 16 0 0 1-16 16H62a16 16 0 0 1-16-16V42a16 16 0 0 1 16-16Z'
+FOLD = 'M152 26v40a14 14 0 0 0 14 14h40Z'
+BAND = 'M46 192h160v24a16 16 0 0 1-16 16H62a16 16 0 0 1-16-16Z'
+
+
+def document(glyph, family, variant, p='m'):
+    """A paper page with a folded corner, an emblem in the family gradient and a band at the foot."""
+    fam = family['light']
+    defs = (_grad(f'{p}p', PAPER[variant], 128, 26, 128, 232) + _grad(f'{p}g', [fam[0], fam[-1]], 60, 60, 200, 232)
+            + f'<filter id="{p}s" x="-10%" y="-10%" width="120%" height="130%">'
+              f'<feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0b0820" flood-opacity="0.30"/></filter>')
+    out = (f'<defs>{defs}</defs><g filter="url(#{p}s)"><path d="{PAGE}" fill="url(#{p}p)"/></g>'
+           f'<path d="{BAND}" fill="url(#{p}g)"/>'
+           f'<path d="{FOLD}" fill="url(#{p}g)" opacity="0.55"/>')
+    if glyph:
+        out += _emblem(glyph, f'url(#{p}g)', f'{p}e', box=(74, 72, 104))
+    return out

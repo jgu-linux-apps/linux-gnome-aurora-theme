@@ -1,0 +1,17 @@
+{
+ "_comment": "Devices: object shapes from src/devices in the folder colours. names: the Icon= names they answer to (a name an app icon already uses stays with the app).",
+ "devices": [
+  {"shape": "harddisk", "names": ["drive-harddisk", "drive-harddisk-system", "drive-harddisk-root", "drive-harddisk-ieee1394", "drive-multidisk", "drive-virtual", "blockdevice", "gnome-dev-harddisk", "gnome-dev-harddisk-1394", "gnome-dev-harddisk-usb", "drive-harddisk-solidstate", "drive-harddisk-usb"]},
+  {"shape": "usb", "names": ["drive-removable-media", "drive-removable-media-usb", "drive-removable-media-usb-pendrive", "media-removable", "removable-media", "gnome-dev-removable", "gnome-dev-removable-usb", "gnome-dev-removable-1394", "media-flash-memory-stick"]},
+  {"shape": "optical", "names": ["drive-optical", "gnome-dev-cdrom", "gnome-dev-dvd", "gnome-dev-cdrom-audio"]},
+  {"shape": "disc", "names": ["media-optical", "media-optical-cd", "media-optical-dvd", "media-optical-bd", "media-optical-blu-ray", "media-optical-data", "media-optical-audio", "media-optical-video", "media-optical-dvd-video", "media-optical-mixed-cd", "media-optical-recordable", "media-cdrom", "gnome-dev-disc-cdr", "gnome-dev-disc-cdrw", "gnome-dev-disc-dvdram", "gnome-dev-disc-dvdrom", "gnome-dev-disc-dvdr", "gnome-dev-disc-dvdr-plus", "gnome-dev-disc-dvdrw"]},
+  {"shape": "sdcard", "names": ["media-flash", "media-flash-sd-mmc", "media-flash-smart-media", "media-memory-sd", "media-memory", "gnome-dev-media-sdmmc", "gnome-dev-media-cf", "gnome-dev-media-ms", "gnome-dev-media-sm"]},
+  {"shape": "computer", "names": ["computer", "gnome-dev-computer", "system", "display", "video-display", "blueman-desktop"]},
+  {"shape": "laptop", "names": ["computer-laptop", "laptop", "blueman-laptop"]},
+  {"shape": "phone", "names": ["phone", "smartphone", "stock_cell-phone", "pda", "blueman-smart-phone", "blueman-handheld", "multimedia-player", "gnome-dev-ipod", "tablet"]},
+  {"shape": "printer", "names": ["printer", "printer-network", "i-network-printer", "gnome-dev-printer", "gnome-dev-printer-new"]},
+  {"shape": "camera", "names": ["camera-photo", "camera", "blueman-camera"]},
+  {"shape": "headphones", "names": ["audio-headphones", "headphones", "audio-headset", "blueman-headset", "blueman-handsfree"]},
+  {"shape": "mouse", "names": ["input-mouse", "gnome-dev-mouse-optical", "gnome-dev-mouse-ball", "blueman-mouse", "blueman-pointing"]}
+ ]
+}

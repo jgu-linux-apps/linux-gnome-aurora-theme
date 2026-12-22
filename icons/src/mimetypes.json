@@ -1,0 +1,524 @@
+{
+ "_comment": "File types: a paper page with a folded corner, an emblem (glyph) and a band in a family colour. names: generic names; match: regexes over the installed Papirus mimetype names, tried in this order (first match wins).",
+ "types": [
+  {
+   "key": "pdf",
+   "glyph": "pdf",
+   "family": "rose",
+   "names": [
+    "application-pdf",
+    "application-x-pdf"
+   ],
+   "match": [
+    "pdf",
+    "postscript",
+    "x-dvi",
+    "djvu",
+    "xps"
+   ]
+  },
+  {
+   "key": "spreadsheet",
+   "glyph": "table",
+   "family": "mint",
+   "names": [
+    "x-office-spreadsheet",
+    "application-vnd.oasis.opendocument.spreadsheet"
+   ],
+   "match": [
+    "spreadsheet",
+    "ms-excel",
+    "x-gnumeric",
+    "csv",
+    "x-kspread",
+    "wps-office-(et|xls)",
+    "numbers",
+    "excel",
+    "quattropro",
+    "x-lotus"
+   ]
+  },
+  {
+   "key": "presentation",
+   "glyph": "pie",
+   "family": "ember",
+   "names": [
+    "x-office-presentation",
+    "application-vnd.oasis.opendocument.presentation"
+   ],
+   "match": [
+    "presentation",
+    "ms-powerpoint",
+    "x-kpresenter",
+    "wps-office-(dps|ppt)",
+    "keynote",
+    "powerpoint"
+   ]
+  },
+  {
+   "key": "document",
+   "glyph": "lines",
+   "family": "ocean",
+   "names": [
+    "x-office-document",
+    "application-vnd.oasis.opendocument.text",
+    "application-msword"
+   ],
+   "match": [
+    "opendocument.text",
+    "msword",
+    "wordprocessing",
+    "rtf",
+    "abiword",
+    "x-kword",
+    "wps-office-(wps|doc)",
+    "pages",
+    "x-office-document",
+    "mswrite",
+    "openoffice4-text",
+    "wps-office\\.doc",
+    "x-mswrite"
+   ]
+  },
+  {
+   "key": "ebook",
+   "glyph": "book",
+   "family": "mint",
+   "names": [
+    "application-epub+zip",
+    "x-office-book"
+   ],
+   "match": [
+    "epub",
+    "mobipocket",
+    "fictionbook",
+    "x-cbr",
+    "x-cbz",
+    "comicbook",
+    "x-ibooks"
+   ]
+  },
+  {
+   "key": "font",
+   "glyph": "font",
+   "family": "dusk",
+   "names": [
+    "font-x-generic"
+   ],
+   "match": [
+    "^font-",
+    "x-font",
+    "truetype",
+    "opentype",
+    "woff"
+   ]
+  },
+  {
+   "key": "vector",
+   "glyph": "shapes",
+   "family": "dusk",
+   "names": [
+    "image-svg+xml"
+   ],
+   "match": [
+    "svg",
+    "x-xcf",
+    "x-krita",
+    "illustrator",
+    "x-inkscape",
+    "vnd.adobe.photoshop",
+    "x-eps",
+    "x-wmf",
+    "x-emf",
+    "opendocument.graphics",
+    "x-drawing",
+    "vnd.visio"
+   ]
+  },
+  {
+   "key": "image",
+   "glyph": "picture",
+   "family": "dusk",
+   "names": [
+    "image-x-generic"
+   ],
+   "match": [
+    "^image-"
+   ]
+  },
+  {
+   "key": "audio",
+   "glyph": "note",
+   "family": "rose",
+   "names": [
+    "audio-x-generic"
+   ],
+   "match": [
+    "^audio-",
+    "x-ogg",
+    "flac",
+    "x-mod",
+    "mpegurl",
+    "x-musepack",
+    "x-ape",
+    "x-wavpack"
+   ]
+  },
+  {
+   "key": "video",
+   "glyph": "play",
+   "family": "ember",
+   "names": [
+    "video-x-generic"
+   ],
+   "match": [
+    "^video-",
+    "x-matroska",
+    "x-shockwave-flash",
+    "vnd.rn-realmedia",
+    "x-flash-video",
+    "x-mpegurl"
+   ]
+  },
+  {
+   "key": "package",
+   "glyph": "package",
+   "family": "teal",
+   "names": [
+    "package-x-generic",
+    "application-x-deb",
+    "application-x-rpm"
+   ],
+   "match": [
+    "x-deb",
+    "x-rpm",
+    "debian",
+    "redhat",
+    "flatpak",
+    "x-snap",
+    "appimage",
+    "x-apk",
+    "android-package",
+    "x-msi",
+    "ms-cab",
+    "x-xpinstall"
+   ]
+  },
+  {
+   "key": "disc",
+   "glyph": "disc",
+   "family": "ocean",
+   "names": [
+    "application-x-cd-image",
+    "application-x-iso9660-image"
+   ],
+   "match": [
+    "cd-image",
+    "iso9660",
+    "raw-disk-image",
+    "x-apple-diskimage",
+    "x-vhd",
+    "x-qemu-disk",
+    "vmdk",
+    "x-ova",
+    "x-img"
+   ]
+  },
+  {
+   "key": "archive",
+   "glyph": "zipper",
+   "family": "gold",
+   "names": [
+    "application-zip",
+    "application-x-tar",
+    "application-x-7z-compressed",
+    "application-x-rar"
+   ],
+   "match": [
+    "zip",
+    "x-tar",
+    "compressed",
+    "x-7z",
+    "rar",
+    "gzip",
+    "x-bzip",
+    "x-xz",
+    "lzma",
+    "lzip",
+    "x-lz",
+    "zstd",
+    "x-ace",
+    "x-arj",
+    "x-cpio",
+    "x-archive",
+    "x-lha",
+    "x-stuffit",
+    "x-zoo",
+    "x-gtar",
+    "x-ar$",
+    "x-java-archive",
+    "x-jar",
+    "x-war",
+    "^tar$",
+    "x-shar"
+   ]
+  },
+  {
+   "key": "html",
+   "glyph": "globe",
+   "family": "ocean",
+   "names": [
+    "text-html",
+    "application-xhtml+xml"
+   ],
+   "match": [
+    "html",
+    "x-mswinurl",
+    "x-desktop-link",
+    "internet-shortcut"
+   ]
+  },
+  {
+   "key": "markdown",
+   "glyph": "nib",
+   "family": "violet",
+   "names": [
+    "text-markdown",
+    "text-x-markdown"
+   ],
+   "match": [
+    "markdown",
+    "x-rst",
+    "asciidoc",
+    "x-tex",
+    "x-latex",
+    "bibtex",
+    "x-texinfo",
+    "org$"
+   ]
+  },
+  {
+   "key": "script",
+   "glyph": "terminal",
+   "family": "slate",
+   "names": [
+    "text-x-script",
+    "application-x-shellscript"
+   ],
+   "match": [
+    "shellscript",
+    "x-sh$",
+    "x-csh$",
+    "x-zsh",
+    "x-fish",
+    "x-script",
+    "x-bat",
+    "x-powershell",
+    "x-perl",
+    "x-ruby",
+    "x-tcl",
+    "x-awk"
+   ]
+  },
+  {
+   "key": "code",
+   "glyph": "code-brackets",
+   "family": "aurora",
+   "names": [
+    "text-x-csrc",
+    "text-x-python",
+    "application-json",
+    "text-x-makefile"
+   ],
+   "match": [
+    "^text-x-",
+    "javascript",
+    "json",
+    "xml",
+    "yaml",
+    "toml",
+    "x-php",
+    "x-python",
+    "x-java",
+    "x-rust",
+    "x-go",
+    "typescript",
+    "x-kotlin",
+    "x-swift",
+    "x-lua",
+    "x-sql",
+    "x-qml",
+    "x-ipynb",
+    "x-sharedlib-la",
+    "css",
+    "x-cmake",
+    "x-patch",
+    "x-diff",
+    "x-dart",
+    "x-ocaml",
+    "x-haskell",
+    "x-scala",
+    "x-erlang",
+    "x-elixir",
+    "x-julia",
+    "wasm",
+    "x-meson",
+    "x-ninja",
+    "x-dockerfile",
+    "x-gettext",
+    "x-glade",
+    "x-ui",
+    "x-designer",
+    "x-object",
+    "x-asm",
+    "x-vala",
+    "x-zig",
+    "x-nim",
+    "x-r$",
+    "x-matlab",
+    "x-fortran",
+    "x-pascal",
+    "x-ada",
+    "x-csharp",
+    "x-cobol"
+   ]
+  },
+  {
+   "key": "calendar",
+   "glyph": "calendar",
+   "family": "rose",
+   "names": [
+    "text-calendar",
+    "x-office-calendar"
+   ],
+   "match": [
+    "calendar",
+    "vcalendar",
+    "x-ics",
+    "text-ics"
+   ]
+  },
+  {
+   "key": "contact",
+   "glyph": "person",
+   "family": "mint",
+   "names": [
+    "text-x-vcard",
+    "x-office-address-book",
+    "text-vcard"
+   ],
+   "match": [
+    "vcard",
+    "x-vcard",
+    "address-book",
+    "ldif"
+   ]
+  },
+  {
+   "key": "database",
+   "glyph": "database",
+   "family": "teal",
+   "names": [
+    "application-x-sqlite3",
+    "application-vnd.sqlite3"
+   ],
+   "match": [
+    "sqlite",
+    "x-sql",
+    "database",
+    "x-mdb",
+    "x-dbf",
+    "x-msaccess",
+    "base$",
+    "opendocument.database"
+   ]
+  },
+  {
+   "key": "key",
+   "glyph": "key",
+   "family": "gold",
+   "names": [
+    "application-pgp-keys",
+    "application-x-x509-ca-cert"
+   ],
+   "match": [
+    "pgp",
+    "x509",
+    "pkcs",
+    "x-pem",
+    "x-keepass",
+    "x-gnupg",
+    "certificate",
+    "x-java-keystore",
+    "x-ssh",
+    "x-openvpn"
+   ]
+  },
+  {
+   "key": "torrent",
+   "glyph": "download",
+   "family": "teal",
+   "names": [
+    "application-x-bittorrent"
+   ],
+   "match": [
+    "torrent",
+    "magnet"
+   ]
+  },
+  {
+   "key": "executable",
+   "glyph": "gear",
+   "family": "slate",
+   "names": [
+    "application-x-executable",
+    "application-x-sharedlib"
+   ],
+   "match": [
+    "x-executable",
+    "x-sharedlib",
+    "x-ms-dos-executable",
+    "x-msdownload",
+    "x-object",
+    "x-elf",
+    "x-mach",
+    "x-dosexec",
+    "x-ms-shortcut",
+    "x-desktop$",
+    "x-java$",
+    "x-xbel",
+    "x-addon",
+    "x-plugin"
+   ]
+  },
+  {
+   "key": "text",
+   "glyph": "lines",
+   "family": "slate",
+   "names": [
+    "text-x-generic",
+    "text-plain"
+   ],
+   "match": [
+    "^text-",
+    "x-log",
+    "x-readme",
+    "x-nfo",
+    "x-subrip",
+    "x-ass"
+   ]
+  },
+  {
+   "key": "generic",
+   "glyph": null,
+   "family": "slate",
+   "names": [
+    "application-x-generic",
+    "unknown",
+    "application-octet-stream",
+    "empty"
+   ],
+   "match": []
+  }
+ ]
+}
