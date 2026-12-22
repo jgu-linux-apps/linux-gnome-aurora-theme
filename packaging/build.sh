@@ -13,9 +13,21 @@ install -m644 "$ROOT"/extension/schemas/{*.xml,gschemas.compiled} "$EXT/schemas/
 install -m644 "$ROOT"/extension/gtk/*.css "$EXT/gtk/"
 install -m644 "$ROOT"/extension/lib/*.js "$EXT/lib/"
 install -m755 "$ROOT/packaging/gnome-aurora-theme-login" "$STAGE/usr/sbin/"
+# Aurora-Light and Aurora-Dark in Tweaks' Shell theme list (User Themes): the extension sees the name and holds the Shell
+# in that variant; the stylesheet itself is GNOME's own, for when the extension is off
+for v in Light Dark; do
+    mkdir -p "$STAGE/usr/share/themes/Aurora-$v/gnome-shell"
+    printf '/* Aurora %s: the Aurora Theme extension draws the Shell; without it this is GNOME'"'"'s own look */\n@import url("resource:///org/gnome/shell/theme/gnome-shell-%s.css");\n' \
+        "$v" "$(echo $v | tr A-Z a-z)" > "$STAGE/usr/share/themes/Aurora-$v/gnome-shell/gnome-shell.css"
+    chmod 644 "$STAGE/usr/share/themes/Aurora-$v/gnome-shell/gnome-shell.css"
+done
 install -m644 "$ROOT/README.md" "$DOC/"; install -m644 "$ROOT/LICENSE" "$DOC/copyright"
 # the Aurora icon themes, built from icons/ (alias names come from the Papirus installed on the build machine)
+# the full set (every Papirus app name) needs Papirus here: without it the long tail would be silently missing
+[ -d /usr/share/icons/Papirus/64x64/apps ] || { echo "papirus-icon-theme is needed to build the icons" >&2; exit 1; }
 python3 "$ROOT/icons/tools/build.py" --out "$STAGE/.icons" >/dev/null
+names=$(find "$STAGE/.icons/Aurora-Icons-Dark/scalable" -name '*.svg' | wc -l)
+[ "$names" -ge 9000 ] || { echo "only $names icon names built, expected the full set" >&2; exit 1; }
 mkdir -p "$STAGE/usr/share/icons"
 cp -a "$STAGE/.icons/Aurora-Icons-Dark" "$STAGE/.icons/Aurora-Icons-Light" "$STAGE/usr/share/icons/"
 find "$STAGE/usr/share/icons" -type f -exec chmod 644 {} +

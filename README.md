@@ -26,7 +26,7 @@ Requires GNOME Shell 51 (Ubuntu 26.10).
 
 ## Install
 
-    sudo apt install ./linux-gnome-aurora-theme_0.4.1_all.deb
+    sudo apt install ./linux-gnome-aurora-theme_0.4.3_all.deb
 
 Log out and in, then turn on **Aurora Theme** in the Extensions app.
 
@@ -73,3 +73,9 @@ sudo gnome-aurora-theme-login disable
 package take it away. If the login screen ever misbehaves, switch to a text console (Ctrl+Alt+F3), log in there and run
 the `disable` command. Logging in itself stays GNOME's own: only the look changes, and any error brings back the stock
 login screen.
+
+## Light or dark only
+
+The Shell follows the system's light/dark style. To keep the top bar, menus and the dock in one variant, pick
+**Aurora-Light** or **Aurora-Dark** as the Shell theme in Tweaks (needs the User Themes extension). Apps and icons
+still follow the system style, as GTK apps do. Pick the default (Adwaita) to follow the system style again.

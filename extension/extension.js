@@ -13,6 +13,7 @@ import {applyIcons, forgetIcons, isAuroraIcons, restoreIcons} from './lib/icons.
 import {Blur} from './lib/blur.js';
 import {glassCss} from './lib/glass.js';
 import {LockScreen} from './lib/lockscreen.js';
+import {ShellThemeChoice} from './lib/shelltheme.js';
 import {LegacyTray} from './lib/tray.js';
 import {LoginScreen, LoginShare, readLoginData} from './lib/login.js';
 import {PALETTES} from './lib/palette.js';
@@ -34,6 +35,8 @@ export default class AuroraTheme extends Extension {
             'changed::icons', () => this._icons(), this);
         this._previousTheme = Main.getThemeStylesheet()?.get_path() ?? null;
         this._tray = new LegacyTray();
+        this._shellChoice = new ShellThemeChoice();      // Aurora-Light / Aurora-Dark picked in Tweaks
+        this._guard(() => this._shellChoice.enable(() => this._applyTheme()));
         this._applyTheme();
         this._guard(() => this._tray.enable());
         St.Settings.get().connectObject('notify::color-scheme', () => this._applyTheme(),
@@ -99,19 +102,19 @@ export default class AuroraTheme extends Extension {
 
     _keepApps() {
         const now = this._interface.get_string('gtk-theme');
-        if (!this._variant || now.startsWith('Aurora') || !this._settings.get_boolean('apps'))
+        if (!this._appVariant || now.startsWith('Aurora') || !this._settings.get_boolean('apps'))
             return;
         const time = GLib.get_monotonic_time();
         this._takeBacks = (this._takeBacks ?? []).filter(t => time - t < 10e6);
         if (this._takeBacks.push(time) > 3)        // someone else insists: let them have it
             return;
-        this._guard(() => applyApps(this.path, this._variant, this._blurOn));
+        this._guard(() => applyApps(this.path, this._appVariant, this._blurOn));
     }
 
     // Aurora icons on or off in the settings
     _icons() {
-        if (this._settings.get_boolean('icons') && this._variant)
-            this._guard(() => applyIcons(this._variant));
+        if (this._settings.get_boolean('icons') && this._appVariant)
+            this._guard(() => applyIcons(this._appVariant));
         else
             this._guard(() => restoreIcons());
     }
@@ -172,7 +175,9 @@ export default class AuroraTheme extends Extension {
             GLib.source_remove(this._keepId);
         this._keepId = 0;
         this._loadDockSheet(null);
-        this._variant = null;
+        this._variant = this._appVariant = null;
+        this._guard(() => this._shellChoice?.disable());
+        this._shellChoice = null;
         // locking the screen also ends here: apps and the dock must not change their look for that
         if (Main.sessionMode.currentMode !== 'unlock-dialog') {
             this._guard(() => restoreDock());
@@ -202,14 +207,16 @@ export default class AuroraTheme extends Extension {
     _applyTheme() {
         this._guard(() => {
             if (St.Settings.get().high_contrast) {      // accessibility first: leave the high contrast theme alone
-                this._file = this._variant = null;
+                this._file = this._variant = this._appVariant = null;
                 this._loadDockSheet(null);
                 Main.setThemeStylesheet(this._previousTheme);
                 Main.loadTheme();
                 return;
             }
             // the login screen takes the light/dark choice of the last person who used the computer
-            const variant = this._loginData?.variant ?? (Main.getStyleVariant() === 'light' ? 'light' : 'dark');
+            // apps follow the system style (GTK does); the Shell and the dock may be held in one variant from Tweaks
+            const system = Main.getStyleVariant() === 'light' ? 'light' : 'dark';
+            const variant = this._loginData?.variant ?? this._shellChoice?.forced ?? system;
             const dark = variant === 'dark';
             const p = this._blurOn ? PALETTES[variant] : {...PALETTES[variant], glass: PALETTES[variant].glassSolid, panel: PALETTES[variant].panelSolid};
             const css = `${recolor(this._baseCss(dark), p, dark)}\n${glassCss(p, dark)}`;
@@ -221,6 +228,7 @@ export default class AuroraTheme extends Extension {
                 return file;
             };
             this._variant = variant;
+            this._appVariant = system;
             this._file = write('gnome-shell', css);
             this._loadDockSheet(null);
             Main.setThemeStylesheet(this._file.get_path());
@@ -230,9 +238,9 @@ export default class AuroraTheme extends Extension {
             this._loadDockSheet(write('dock', dockCss(PALETTES[variant])));
             applyDock(variant);
             if (this._settings.get_boolean('apps'))
-                applyApps(this.path, variant, this._blurOn);
+                applyApps(this.path, system, this._blurOn);
             if (this._settings.get_boolean('icons'))
-                applyIcons(variant);
+                applyIcons(system);
             this._tray?.schedule();
             this._loginShare?.sync();
         });

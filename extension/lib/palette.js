@@ -41,7 +41,7 @@ export const PALETTES = {
     // muted on purpose: a lavender that does not glare, with dark text
     light: {
         text: '#1f1a3a',
-        dotOverview: 'rgba(31, 26, 58, 0.55)',
+        dotOverview: '#1f1a3a',
         text2: 'rgba(31, 26, 58, 0.74)',
         text3: 'rgba(31, 26, 58, 0.60)',
         glass: 'rgba(218, 210, 243, 0.76)',

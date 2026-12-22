@@ -162,11 +162,12 @@ Zrobione:
 - [x] Etap 3: przełączanie ikon z trybem w rozszerzeniu (opcja „Ikony Aurora”) i ikony w paczce `.deb`. Działanie na żywo sprawdzimy po instalacji paczki 0.4.1.
 - [x] Etapy 2c i 2d: 41 marek, cały długi ogon Papirusa (3355 ikon: kategorie i monogramy). Żadna ikona aplikacji nie pochodzi już z Papirusa.
 - [x] Etap 5 przygotowany: README z podglądami, licencja.
+- [x] Pełny komplet w paczce `.deb` (od 0.4.3): 9191 nazw w każdym motywie, paczka ~420 kB. `build.sh` przerywa budowę bez Papirusa albo przy niepełnym komplecie.
 - [x] Prywatne repo `jgu-linux-apps/linux-gnome-aurora-theme`, ikony w `icons/`.
 
 Do zrobienia:
 - [ ] **Upublicznienie repo** (`gh repo edit --visibility public`): tylko na Twoją decyzję.
-- [ ] Potwierdzić na żywo przełączanie ikon z trybem po zainstalowaniu paczki 0.4.1 i ponownym zalogowaniu.
+- [ ] Potwierdzić na żywo przełączanie ikon z trybem po zainstalowaniu paczki 0.4.3 i ponownym zalogowaniu.
 
 ## 4. Etapy
 

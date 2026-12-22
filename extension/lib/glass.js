@@ -21,6 +21,10 @@ export function glassCss(p, dark) {
   { box-shadow: inset 0 0 0 100px rgba(${on}, 0.20); }
 #panel .panel-button#panelActivities .workspace-dot { background-color: ${p.text} !important; }
 #panel:overview .panel-button#panelActivities .workspace-dot { background-color: ${p.dotOverview} !important; }
+/* in the overview Yaru marks the Activities button with a white wash, which the recolouring turns into a grey pill */
+#panel:overview .panel-button:focus, #panel:overview .panel-button:hover { box-shadow: inset 0 0 0 100px rgba(${on}, 0.13); }
+#panel:overview .panel-button:active, #panel:overview .panel-button:checked { box-shadow: inset 0 0 0 100px rgba(${on}, 0.20); }
+#panel:overview .panel-button:active:hover, #panel:overview .panel-button:checked:hover { box-shadow: inset 0 0 0 100px rgba(${on}, 0.24); }
 #panel .clock-display .clock { font-weight: 600; }
 /* on the lock screen the bar is only white icons on the wallpaper */
 #panel.unlock-screen, #panel.login-screen { background-color: transparent !important; border-bottom-color: transparent; }
