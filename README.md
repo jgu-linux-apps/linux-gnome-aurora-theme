@@ -19,6 +19,8 @@ mode, muted lavender glass in light mode.
   your wallpaper smoked behind them and blurred behind the password field
 - Aurora icons (Aurora-Icons-Dark and Aurora-Icons-Light, in the package): app, folder, device and file type icons
   without rims, switched together with light/dark; icons not drawn yet come from Papirus (see `icons/`)
+- Five Aurora wallpapers (Aurora, Waves, Fjord, Silk, Mist), each a light and a dark version, in Settings →
+  Appearance; the picture switches together with light/dark (see below)
 - Not changed: older GTK 3 apps get the colours only partly (libhandy apps such as
   Disks keep their own)
 
@@ -26,7 +28,7 @@ Requires GNOME Shell 51 (Ubuntu 26.10).
 
 ## Install
 
-    sudo apt install ./linux-gnome-aurora-theme_0.4.3_all.deb
+    sudo apt install ./linux-gnome-aurora-theme_0.4.7_all.deb
 
 Log out and in, then turn on **Aurora Theme** in the Extensions app.
 
@@ -50,6 +52,16 @@ The icon theme is set to Aurora-Icons-Dark or -Light to match the mode; the one 
 `~/.config/gnome-aurora-theme/icon-theme-before` and comes back when the extension or the icons switch is turned off.
 Picking another icon theme yourself turns the switch off and keeps your choice.
 
+## Wallpapers
+
+Five wallpapers in the theme's colours, 3840×2160, drawn from code (no photos, so no third-party licences):
+Aurora, Aurora Waves, Aurora Fjord, Aurora Silk and Aurora Mist. They are installed in
+`/usr/share/backgrounds/aurora-theme` and listed in Settings → Appearance; each entry holds a light and a dark
+picture and GNOME shows the one that matches the system style. The package never sets a wallpaper by itself.
+
+`python3 tools/wallpapers/make_wallpapers.py` draws them again into `wallpapers/` (numpy, scipy and Pillow;
+`--width 960 --sheet --out DIR` for a quick preview sheet).
+
 ## Development
 
 `tools/nested/run.sh OUTDIR WALLPAPER` opens every surface in an isolated headless GNOME Shell and takes screenshots
@@ -62,20 +74,23 @@ session leaves a copy of your wallpaper and your light/dark choice in `/var/lib/
 package makes: anyone can add their own files there, nobody can list or change someone else's). The login screen shows
 the newest copy, and only files owned by the person they are named after.
 
-Turn it on or off (it takes effect the next time the login screen starts, e.g. after logging out):
+The package turns the Aurora login screen on by itself when it is installed or updated (it takes effect the next time
+the login screen starts, e.g. after logging out). Turn it off or on again with:
 
 ```bash
-sudo gnome-aurora-theme-login enable
 sudo gnome-aurora-theme-login disable
+sudo gnome-aurora-theme-login enable
 ```
 
 `enable` adds one settings file for GDM (`/usr/share/gdm/dconf/95-gnome-aurora-theme`); `disable` and removing the
-package take it away. If the login screen ever misbehaves, switch to a text console (Ctrl+Alt+F3), log in there and run
-the `disable` command. Logging in itself stays GNOME's own: only the look changes, and any error brings back the stock
+package take it away. `disable` is remembered (`/var/lib/gnome-aurora-theme/login-off`), so updates do not turn it
+back on. If the login screen ever misbehaves, switch to a text console (Ctrl+Alt+F3), log in there and run the
+`disable` command. Logging in itself stays GNOME's own: only the look changes, and any error brings back the stock
 login screen.
 
-## Light or dark only
+## Light and dark
 
-The Shell follows the system's light/dark style. To keep the top bar, menus and the dock in one variant, pick
-**Aurora-Light** or **Aurora-Dark** as the Shell theme in Tweaks (needs the User Themes extension). Apps and icons
-still follow the system style, as GTK apps do. Pick the default (Adwaita) to follow the system style again.
+The Shell, the dock, apps, icons and the wallpaper always follow the system's light/dark style together. Picking
+**Aurora-Light** or **Aurora-Dark** as the Shell theme in Tweaks (needs the User Themes extension) is a shortcut that
+switches the system style to light or dark; after that everything follows the system style again, also when it is
+switched elsewhere (Quick Settings, Settings, a night switcher).

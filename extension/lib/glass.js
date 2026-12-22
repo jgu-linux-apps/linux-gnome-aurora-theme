@@ -46,8 +46,9 @@ export function glassCss(p, dark) {
 .aurora-lock .login-dialog-prompt-entry { width: 290px; border-radius: 21px; padding: 10px 18px; background-color: ${p.lockEntry}; border: 1px solid ${p.rim}; color: ${p.text}; box-shadow: 0 4px 14px ${p.shadow}; caret-color: ${p.text}; selection-background-color: ${p.select}; selected-color: ${p.text}; }
 .aurora-lock .login-dialog-prompt-entry:focus, .aurora-lock .login-dialog-prompt-entry:hover { border-color: ${p.selectRim}; background-color: ${p.lockEntry}; box-shadow: 0 4px 14px ${p.shadow} !important; }
 .aurora-lock .login-dialog-prompt-entry StLabel.hint-text { color: ${p.text2}; }
-.aurora-lock .login-dialog-button.next-button { border-radius: 999px; border: none; color: #ffffff; background-color: ${p.accent}; ${across(p.accent, p.accent2)} }
-.aurora-lock .login-dialog-button.next-button:hover, .aurora-lock .login-dialog-button.next-button:focus { ${across(p.accentHover, p.accent2Hover)} }
+.aurora-lock .login-dialog-button.next-button StIcon { margin: 0; }   /* the Shell's '.login-dialog-default-button-well :ltr' margin also hits the arrow and squeezes it */
+.aurora-lock .login-dialog-button.next-button { width: 16px; height: 16px; padding: 5px; border-radius: 999px; border: none; color: #ffffff; ${across(p.accent, p.accent2)} background-gradient-start: ${p.accent} !important; }   /* the Shell's own 'background-color: transparent !important' is the gradient's start in St */
+.aurora-lock .login-dialog-button.next-button:hover, .aurora-lock .login-dialog-button.next-button:focus { ${across(p.accentHover, p.accent2Hover)} background-gradient-start: ${p.accentHover} !important; }
 .aurora-lock .login-dialog-button.cancel-button, .aurora-lock .login-dialog-button.switch-user-button, .aurora-lock .login-dialog-button.login-dialog-auth-menu-button { border-radius: 999px; background-color: ${p.lockEntry}; border: 1px solid ${p.rim}; color: ${p.text}; }
 .aurora-lock .login-dialog-message, .aurora-lock .login-dialog-message-hint { color: #ffffff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.40); }
 .aurora-lock .login-dialog-message-warning { color: #ffd2dc; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.40); }
@@ -68,7 +69,7 @@ export function glassCss(p, dark) {
 .aurora-login .login-dialog-logo-bin { opacity: 0; }
 .aurora-login-fallback { background-color: #241a52; background-gradient-direction: vertical; background-gradient-start: #2b1f66; background-gradient-end: #0e3a5a; }
 .aurora-lock .unlock-dialog-notifications-container .unlock-dialog-notification-source, .aurora-lock .unlock-dialog-notifications-container .message
-  { background-color: ${p.lockCard}; border: 1px solid ${p.rim}; border-radius: 20px; color: ${p.text}; box-shadow: 0 4px 14px ${p.shadow}; }
+  { background-color: ${p.lockCard}; border: 1px solid ${p.rim}; border-radius: 20px; color: ${p.text}; box-shadow: none; }   /* a shadow here is drawn square and cut by the scroll view */
 .aurora-lock .unlock-dialog-notification-label, .aurora-lock .unlock-dialog-notification-count-text, .aurora-lock .unlock-dialog-notifications-container .message-title,
 .aurora-lock .unlock-dialog-notifications-container .message-body, .aurora-lock .unlock-dialog-notifications-container .message-source-title { color: ${p.text}; }
 

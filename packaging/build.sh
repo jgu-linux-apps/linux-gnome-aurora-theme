@@ -22,6 +22,32 @@ for v in Light Dark; do
     chmod 644 "$STAGE/usr/share/themes/Aurora-$v/gnome-shell/gnome-shell.css"
 done
 install -m644 "$ROOT/README.md" "$DOC/"; install -m644 "$ROOT/LICENSE" "$DOC/copyright"
+# the Aurora wallpapers (made by tools/wallpapers/make_wallpapers.py): each light/dark pair is one entry in
+# Settings > Appearance, which switches between the two with the system style
+BG="$STAGE/usr/share/backgrounds/aurora-theme"; BGP="$STAGE/usr/share/gnome-background-properties"
+mkdir -p "$BG" "$BGP"
+install -m644 "$ROOT"/wallpapers/aurora-*-{light,dark}.jpg "$BG/"
+{
+    echo '<?xml version="1.0" encoding="UTF-8"?>'
+    echo '<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">'
+    echo '<wallpapers>'
+    for w in aurora:Aurora waves:"Aurora Waves" fjord:"Aurora Fjord" silk:"Aurora Silk" mist:"Aurora Mist"; do
+        [ -f "$BG/aurora-${w%%:*}-light.jpg" ] && [ -f "$BG/aurora-${w%%:*}-dark.jpg" ] || { echo "missing wallpaper ${w%%:*}" >&2; exit 1; }
+        cat <<XML
+  <wallpaper deleted="false">
+    <name>${w#*:}</name>
+    <filename>/usr/share/backgrounds/aurora-theme/aurora-${w%%:*}-light.jpg</filename>
+    <filename-dark>/usr/share/backgrounds/aurora-theme/aurora-${w%%:*}-dark.jpg</filename-dark>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#1b1636</pcolor>
+    <scolor>#ecebff</scolor>
+  </wallpaper>
+XML
+    done
+    echo '</wallpapers>'
+} > "$BGP/aurora-theme.xml"
+chmod 644 "$BGP/aurora-theme.xml"
 # the Aurora icon themes, built from icons/ (alias names come from the Papirus installed on the build machine)
 # the full set (every Papirus app name) needs Papirus here: without it the long tail would be silently missing
 [ -d /usr/share/icons/Papirus/64x64/apps ] || { echo "papirus-icon-theme is needed to build the icons" >&2; exit 1; }
@@ -48,6 +74,7 @@ Description: Aurora look for the whole GNOME Shell
  screen and, when turned on with gnome-aurora-theme-login, the login screen.
  Also the Aurora icon themes (Aurora-Icons-Dark and Aurora-Icons-Light), which
  follow light and dark; icons not drawn yet come from Papirus.
+ And five Aurora wallpapers, each a light/dark pair, in Settings > Appearance.
  Turn it on in the Extensions app after logging in again.
 CTL
 # the folder where each person's session leaves the wallpaper and light/dark choice for the login screen: anyone may
@@ -61,6 +88,8 @@ if [ "$1" = configure ]; then
     for t in Aurora-Icons-Dark Aurora-Icons-Light; do
         gtk-update-icon-cache -q -f /usr/share/icons/$t 2>/dev/null || true
     done
+    # the Aurora login screen comes on by itself, unless someone turned it off with "gnome-aurora-theme-login disable"
+    /usr/sbin/gnome-aurora-theme-login auto || true
 fi
 SH
 # removing the package also takes the login screen back to GNOME's own

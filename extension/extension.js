@@ -35,8 +35,8 @@ export default class AuroraTheme extends Extension {
             'changed::icons', () => this._icons(), this);
         this._previousTheme = Main.getThemeStylesheet()?.get_path() ?? null;
         this._tray = new LegacyTray();
-        this._shellChoice = new ShellThemeChoice();      // Aurora-Light / Aurora-Dark picked in Tweaks
-        this._guard(() => this._shellChoice.enable(() => this._applyTheme()));
+        this._shellChoice = new ShellThemeChoice();      // Aurora-Light / Aurora-Dark picked in Tweaks switch the system style
+        this._guard(() => this._shellChoice.enable());
         this._applyTheme();
         this._guard(() => this._tray.enable());
         St.Settings.get().connectObject('notify::color-scheme', () => this._applyTheme(),
@@ -214,9 +214,9 @@ export default class AuroraTheme extends Extension {
                 return;
             }
             // the login screen takes the light/dark choice of the last person who used the computer
-            // apps follow the system style (GTK does); the Shell and the dock may be held in one variant from Tweaks
+            // everything else follows the system style, the Shell and the dock as the apps (GTK does)
             const system = Main.getStyleVariant() === 'light' ? 'light' : 'dark';
-            const variant = this._loginData?.variant ?? this._shellChoice?.forced ?? system;
+            const variant = this._loginData?.variant ?? system;
             const dark = variant === 'dark';
             const p = this._blurOn ? PALETTES[variant] : {...PALETTES[variant], glass: PALETTES[variant].glassSolid, panel: PALETTES[variant].panelSolid};
             const css = `${recolor(this._baseCss(dark), p, dark)}\n${glassCss(p, dark)}`;

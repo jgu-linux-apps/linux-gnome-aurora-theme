@@ -118,7 +118,9 @@ export const Blur = GObject.registerClass({
             return;
         const inOverview = Main.layoutManager.overviewGroup.visible;
         // nothing from behind the lock screen may show through
-        if (!target.mapped || !target.has_allocation() || (this._panel && inOverview) || Main.sessionMode.isLocked) {
+        // a surface waiting for a new layout (Quick Settings while it opens) still has its last place: keep the blur on
+        // it instead of hiding it, which showed the bare glass for a frame or two
+        if (!target.mapped || (this._panel && inOverview) || Main.sessionMode.isLocked) {
             this.visible = false;
             return;
         }

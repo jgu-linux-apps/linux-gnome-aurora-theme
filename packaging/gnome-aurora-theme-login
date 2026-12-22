@@ -2,10 +2,12 @@
 # Turns the Aurora look of the login screen (GDM) on or off. Run as root:
 #   gnome-aurora-theme-login enable | disable | status
 # It only adds or removes one settings file for the "gdm" user and lets GDM compile its settings again; the login
-# screen picks it up the next time it starts (log out, or restart).
+# screen picks it up the next time it starts (log out, or restart). The package turns it on by itself when installed
+# or updated ("auto"), unless it was turned off with "disable": that choice is kept in OFF and updates respect it.
 set -eu
 FILE=/usr/share/gdm/dconf/95-gnome-aurora-theme
 COMPILE=/usr/share/gdm/generate-config
+OFF=/var/lib/gnome-aurora-theme/login-off
 
 need_root() {
     [ "$(id -u)" -eq 0 ] || { echo "Run it with sudo: sudo $0 $1" >&2; exit 1; }
@@ -15,16 +17,21 @@ compile() {
     if [ -x "$COMPILE" ]; then "$COMPILE"; else echo "Note: $COMPILE not found; GDM reads the change when it starts." >&2; fi
 }
 
-case "${1:-status}" in
-enable)
-    need_root enable
-    [ -d "$(dirname "$FILE")" ] || { echo "GDM's settings folder $(dirname "$FILE") is missing: is GDM the login screen here?" >&2; exit 1; }
+write() {
     cat > "$FILE" <<'CONF'
 # made by gnome-aurora-theme-login: the Aurora look on the login screen; remove with: sudo gnome-aurora-theme-login disable
 [org/gnome/shell]
 enabled-extensions=['gnome-aurora-theme@jgu']
 CONF
     chmod 644 "$FILE"
+}
+
+case "${1:-status}" in
+enable)
+    need_root enable
+    [ -d "$(dirname "$FILE")" ] || { echo "GDM's settings folder $(dirname "$FILE") is missing: is GDM the login screen here?" >&2; exit 1; }
+    write
+    rm -f "$OFF"
     compile
     echo "On: the login screen has the Aurora look from its next start (log out to see it)."
     echo "Way back, also from a text console (Ctrl+Alt+F3): sudo gnome-aurora-theme-login disable"
@@ -32,8 +39,15 @@ CONF
 disable)
     need_root disable
     rm -f "$FILE"
+    mkdir -p "$(dirname "$OFF")"; touch "$OFF"
     compile
     echo "Off: the login screen is GNOME's own again from its next start."
+    ;;
+auto)        # from the package's postinst: on, unless turned off before or GDM is not here
+    need_root auto
+    if [ -e "$OFF" ] || [ ! -d "$(dirname "$FILE")" ] || [ -f "$FILE" ]; then exit 0; fi
+    write
+    compile >/dev/null 2>&1 || true
     ;;
 status)
     if [ -f "$FILE" ]; then echo "on"; else echo "off"; fi
