@@ -3054,6 +3054,334 @@
     "re.sonny.Tangram",
     "tangram"
    ]
+  },
+  {
+   "glyph": "moonlight",
+   "family": "violet",
+   "names": [
+    "com.moonlight_stream.Moonlight",
+    "moonlight"
+   ]
+  },
+  {
+   "glyph": "dots9",
+   "family": "slate",
+   "names": [
+    "tailscale"
+   ]
+  },
+  {
+   "glyph": "logseq",
+   "family": "mint",
+   "names": [
+    "com.logseq.Logseq",
+    "logseq"
+   ]
+  },
+  {
+   "glyph": "flag",
+   "family": "gold",
+   "names": [
+    "net.supertuxkart.SuperTuxKart",
+    "supertuxkart"
+   ]
+  },
+  {
+   "glyph": "train",
+   "family": "ember",
+   "names": [
+    "org.openttd.OpenTTD",
+    "openttd",
+    "openttd-jgrpp"
+   ]
+  },
+  {
+   "glyph": "citrus",
+   "family": "ember",
+   "names": [
+    "clementine",
+    "org.clementine_player.Clementine"
+   ]
+  },
+  {
+   "glyph": "guitar",
+   "family": "rose",
+   "names": [
+    "tuxguitar"
+   ]
+  },
+  {
+   "glyph": "wps",
+   "family": "ember",
+   "names": [
+    "wps-office2019-kprometheus",
+    "wps-office-wpsmain",
+    "wps-office2019-wpsmain"
+   ]
+  },
+  {
+   "glyph": "page-lines",
+   "family": "ocean",
+   "names": [
+    "wps-office-wpsmain-doc"
+   ]
+  },
+  {
+   "glyph": "table",
+   "family": "mint",
+   "names": [
+    "wps-office-etmain",
+    "wps-office2019-etmain"
+   ]
+  },
+  {
+   "glyph": "page-chart",
+   "family": "ember",
+   "names": [
+    "wps-office-wppmain",
+    "wps-office2019-wppmain"
+   ]
+  },
+  {
+   "glyph": "pdf",
+   "family": "rose",
+   "names": [
+    "wps-office-pdfmain",
+    "wps-office2019-pdfmain"
+   ]
+  },
+  {
+   "glyph": "mega",
+   "family": "rose",
+   "names": [
+    "mega",
+    "megasync",
+    "nz.mega.MEGAsync"
+   ]
+  },
+  {
+   "glyph": "handheld",
+   "family": "rose",
+   "names": [
+    "org.ryujinx.Ryujinx",
+    "ryujinx"
+   ]
+  },
+  {
+   "glyph": "gamepad",
+   "family": "ocean",
+   "names": [
+    "info.cemu.Cemu",
+    "cemu",
+    "Cemu"
+   ]
+  },
+  {
+   "glyph": "android",
+   "family": "teal",
+   "names": [
+    "waydroid",
+    "id.waydro.waydroid"
+   ]
+  },
+  {
+   "glyph": "atom",
+   "family": "violet",
+   "names": [
+    "net.davidotek.pupgui2",
+    "protonup-qt",
+    "protonplus"
+   ]
+  },
+  {
+   "glyph": "transfer",
+   "family": "teal",
+   "names": [
+    "org.localsend.localsend_app",
+    "localsend",
+    "localsend_app"
+   ]
+  },
+  {
+   "glyph": "vault",
+   "family": "violet",
+   "names": [
+    "proton-pass",
+    "me.proton.Pass"
+   ]
+  },
+  {
+   "glyph": "notebook",
+   "family": "ocean",
+   "names": [
+    "org.standardnotes.standardnotes",
+    "standard-notes"
+   ]
+  },
+  {
+   "glyph": "z-letter",
+   "family": "teal",
+   "names": [
+    "com.zettlr.Zettlr",
+    "zettlr",
+    "Zettlr"
+   ]
+  },
+  {
+   "glyph": "envelope",
+   "family": "gold",
+   "names": [
+    "eu.betterbird.Betterbird",
+    "betterbird"
+   ]
+  },
+  {
+   "glyph": "cube",
+   "family": "mint",
+   "names": [
+    "net.minetest.Minetest",
+    "minetest",
+    "minetest-icon"
+   ]
+  },
+  {
+   "glyph": "sword",
+   "family": "gold",
+   "names": [
+    "com.play0ad.zeroad",
+    "0ad"
+   ]
+  },
+  {
+   "glyph": "shield",
+   "family": "ember",
+   "names": [
+    "org.wesnoth.Wesnoth",
+    "wesnoth"
+   ]
+  },
+  {
+   "glyph": "remote",
+   "family": "ocean",
+   "names": [
+    "remmina"
+   ]
+  },
+  {
+   "glyph": "chat",
+   "family": "violet",
+   "names": [
+    "io.github.NhekoReborn.Nheko",
+    "nheko"
+   ]
+  },
+  {
+   "glyph": "globe",
+   "family": "gold",
+   "names": [
+    "mullvad-browser"
+   ]
+  },
+  {
+   "glyph": "screen-rec",
+   "family": "rose",
+   "names": [
+    "kazam",
+    "gpu-screen-recorder",
+    "com.dec05eba.gpu_screen_recorder"
+   ]
+  },
+  {
+   "glyph": "clapper",
+   "family": "ocean",
+   "names": [
+    "openshot",
+    "openshot-qt"
+   ]
+  },
+  {
+   "glyph": "film",
+   "family": "ember",
+   "names": [
+    "org.pitivi.Pitivi",
+    "pitivi"
+   ]
+  },
+  {
+   "glyph": "ghost",
+   "family": "ocean",
+   "names": [
+    "ghostwriter",
+    "org.kde.ghostwriter"
+   ]
+  },
+  {
+   "glyph": "nib",
+   "family": "slate",
+   "names": [
+    "io.typora.Typora",
+    "typora"
+   ]
+  },
+  {
+   "glyph": "mail-open",
+   "family": "aurora",
+   "names": [
+    "com.getmailspring.Mailspring",
+    "mailspring"
+   ]
+  },
+  {
+   "glyph": "envelope",
+   "family": "teal",
+   "names": [
+    "org.kde.kmail2",
+    "kmail"
+   ]
+  },
+  {
+   "glyph": "envelope",
+   "family": "ember",
+   "names": [
+    "claws-mail"
+   ]
+  },
+  {
+   "glyph": "steam",
+   "family": "violet",
+   "names": [
+    "com.valvesoftware.SteamLink",
+    "steamlink"
+   ]
+  },
+  {
+   "glyph": "remote",
+   "family": "ember",
+   "names": [
+    "parsec",
+    "com.parsecgaming.parsec"
+   ]
+  },
+  {
+   "glyph": "play-circle",
+   "family": "violet",
+   "names": [
+    "celluloid"
+   ]
+  },
+  {
+   "glyph": "phone-bubble",
+   "family": "mint",
+   "names": [
+    "whatsapp-for-linux"
+   ]
+  },
+  {
+   "glyph": "bottle",
+   "family": "rose",
+   "names": [
+    "bottles"
+   ]
   }
  ]
 }

@@ -1,3 +1,4 @@
 dist/
 mockups/*.png
 icons/build/
+__pycache__/

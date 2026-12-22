@@ -24,6 +24,7 @@ PAPIRUS_APPS = Path('/usr/share/icons/Papirus/64x64/apps')
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from places import load_places, folder, trash, device, document, load_json  # noqa: E402
+import longtail  # noqa: E402
 
 THEMES = {
     'dark': ('Aurora-Icons-Dark', 'Aurora icons for the dark Aurora theme'),
@@ -179,8 +180,26 @@ def build(out, use_papirus):
         stats['places'] = write_places(theme / 'scalable' / 'places', variant, glyphs, taken)
         stats['devices'] = write_devices(theme / 'scalable' / 'devices', variant, taken)
         stats['mimetypes'], stats['mime_names'] = write_mimetypes(theme / 'scalable' / 'mimetypes', variant, palette, glyphs, taken, use_papirus)
+        stats['longtail'], stats['letters'] = write_longtail(apps, variant, palette, glyphs, taken) if use_papirus else (0, 0)
         stats['names'] = len(taken)
     return stats
+
+
+def write_longtail(apps, variant, palette, glyphs, taken):
+    """Every Papirus app icon still missing: a category glyph or an Aurora monogram (see tools/longtail.py)."""
+    letters = longtail.load_letters()
+    count = mono = 0
+    for names, kind, value, family in longtail.plan(PAPIRUS_APPS, taken):
+        glyph = glyphs[value] if kind == 'glyph' else longtail.letter_glyph(value, letters)
+        inner = compose(glyph, palette['families'][family], variant, palette)
+        names = [n for n in names if n not in taken]
+        (apps / f'{names[0]}.svg').write_text(svg(inner))
+        for n in names[1:]:
+            (apps / f'{n}.svg').symlink_to(f'{names[0]}.svg')
+        taken.update(names)
+        count += 1
+        mono += kind == 'letter'
+    return count, mono
 
 
 def write_group(where, items, taken):
@@ -332,7 +351,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     stats = build(args.out, not args.no_papirus)
     preview(args.out)
-    print(f"{stats['icons']} app icons, {stats['places']} places, {stats['devices']} devices, "
+    print(f"{stats['icons']} app icons, {stats['longtail']} long-tail app icons ({stats['letters']} monograms), {stats['places']} places, {stats['devices']} devices, "
           f"{stats['mimetypes']} file types ({stats['mime_names']} names), {stats['names']} names per theme -> {args.out}")
 
 

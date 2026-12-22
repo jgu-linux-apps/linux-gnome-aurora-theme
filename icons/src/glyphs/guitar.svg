@@ -1,0 +1,4 @@
+<path d="M176 44l36 36-20 6-50 50-22-22 50-50Z" fill="#ALT" stroke="#ALT" stroke-width="6" stroke-linejoin="round"/>
+<path d="M118 112c-16-10-40-8-54 6-12 12-12 26-6 36-18 4-26 22-14 40l20 20c18 12 36 4 40-14 10 6 24 6 36-6 14-14 16-38 6-54Z" fill="#MAIN"/>
+<circle cx="104" cy="152" r="14" fill="#CUT"/>
+<path d="M80 176l20 20" stroke="#CUT" stroke-width="8" stroke-linecap="round"/>

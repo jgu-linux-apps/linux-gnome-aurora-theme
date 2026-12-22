@@ -131,6 +131,25 @@ Foldery z Papirusa (niebieskie) zastąpione folderami Aurora w obu wariantach: 3
 - **Niesprawdzone na żywo:** rozszerzenie z tą zmianą zadziała po instalacji nowej paczki i ponownym zalogowaniu. Ikony są już u Ciebie włączone ręcznie (Aurora-Icons-Light), więc rozszerzenie nie zapisze żadnej „poprzedniej” wartości. Twój pierwotny motyw (Yaru-blue-dark) jest w `~/.local/share/aurora-icons-backup/`.
 - Zmiany w `extension.js`, `prefs.js`, schemacie i `build.sh` leżą obok niezacommitowanej pracy sesji motywu (ekran logowania 0.4.1), więc trzeba je zacommitować razem albo w uzgodnionej kolejności.
 
+### Etapy 2c i 2d — marki i cały długi ogon, gotowe (2026-12-22)
+
+Każda ikona aplikacji z listy Papirusa (8321 nazw, 3790 rysunków) ma teraz ikonę Aurora. Razem 9191 nazw w każdym motywie.
+
+- **2c, marki:** 41 nowych wpisów w katalogu, razem 432. Nowe glify: `moonlight`, `dots9` (Tailscale), `logseq`, `flag` (SuperTuxKart), `train` (OpenTTD), `citrus` (Clementine), `guitar` (TuxGuitar), `wps`, `mega`, `search`. Pozostałe marki (Ryujinx, Cemu, Waydroid, ProtonUp, LocalSend, Proton Pass, Standard Notes, Zettlr, Betterbird, Minetest, 0 A.D., Wesnoth, Remmina, Nheko, Mullvad, Kazam, OpenShot, Pitivi, ghostwriter, Typora, Mailspring, KMail, Claws, Steam Link, Parsec, Celluloid, WhatsApp, Bottles, pakiet WPS) dostały istniejące glify w swoich kolorach.
+- **2d, długi ogon** (`tools/longtail.py`, `src/longtail.json`), dla każdej grupy nazw Papirusa bez ikony:
+  1. nazwy kategorii menu (`applications-*`, `preferences-*`) mają przypisane glify;
+  2. gry Steam/Lutris dostają monogram w kolorze gier (rose), żeby każda była rozpoznawalna;
+  3. słowa w nazwie (np. `editor`, `player`, `settings`, `terminal`) wybierają glif kategorii, około 530 ikon;
+  4. wszystko inne dostaje **monogram Aurora**: pierwszą literę nazwy (Ubuntu Sans Bold, zamienione na ścieżki przez `tools/letters.py` do `src/letters.json`) w kolorze rodziny wybranym z nazwy. To około 2800 ikon.
+- Papirus zostaje w `Inherits` tylko dla małych ikon symbolicznych, akcji i statusu (paski narzędzi, panel). To nie są ikony aplikacji.
+- Arkusz próbki: `tools/sheet.py --longtail 60`. Rozmiar motywów: 2,8 MB po kompresji (paczka `.deb` urośnie do około 3 MB).
+
+### Etap 5 — publikacja, przygotowane (2026-12-22)
+
+- README ikon ma podglądy (`docs/preview-*.png`), wygenerowane z arkuszy, bez zrzutów pulpitu, więc bez nazwy Wi-Fi.
+- Licencja: ikony są objęte licencją repozytorium (`LICENSE`, JGu Freeware No Modifications 1.0), tak jak cały motyw. Z Papirusa bierzemy tylko listę nazw, nie grafikę. Monogramy są rysunkami liter Ubuntu Sans (Ubuntu Font Licence pozwala na takie użycie, nie rozpowszechniamy samego fontu).
+- Zostało: przełączenie repozytorium na publiczne. To robisz Ty albo na Twoje wyraźne „tak”.
+
 ### Stan i co dalej
 
 Zrobione:
@@ -141,12 +160,13 @@ Zrobione:
 - [x] Etap 4a: foldery i kosz (34 ikony miejsc, 109 nazw).
 - [x] Etap 4b: urządzenia (12) i typy plików (25 kategorii, 565 nazw).
 - [x] Etap 3: przełączanie ikon z trybem w rozszerzeniu (opcja „Ikony Aurora”) i ikony w paczce `.deb`. Działanie na żywo sprawdzimy po instalacji paczki 0.4.1.
+- [x] Etapy 2c i 2d: 41 marek, cały długi ogon Papirusa (3355 ikon: kategorie i monogramy). Żadna ikona aplikacji nie pochodzi już z Papirusa.
+- [x] Etap 5 przygotowany: README z podglądami, licencja.
 - [x] Prywatne repo `jgu-linux-apps/linux-gnome-aurora-theme`, ikony w `icons/`.
 
 Do zrobienia:
-- [ ] **2c, dalsze marki:** WPS Office, OnlyOffice, Microsoft 365 i Teams, Moonlight, Parsec, Steam Link, Heroic, Ryujinx, Cemu, Waydroid, Proton/Wine (ProtonUp, Protontricks), LocalSend, Tailscale, Proton Pass, Standard Notes, Logseq, Zettlr, Betterbird, Lunar Client, gry popularne na Linuksie (Minetest, SuperTuxKart, 0 A.D., OpenTTD, Wesnoth).
-- [ ] **2d, długi ogon przez podobieństwo:** ogólne narzędzia (edytory, odtwarzacze, terminale, kalkulatory) dostają wspólne glify z listy Papirusa. Marki zostają przy oryginale z Papirusa.
-- [ ] **Etap 5, publikacja:** licencja GPL-3.0, README ze zrzutami (bez nazwy Wi-Fi), upublicznienie repo. Tylko na Twoją decyzję.
+- [ ] **Upublicznienie repo** (`gh repo edit --visibility public`): tylko na Twoją decyzję.
+- [ ] Potwierdzić na żywo przełączanie ikon z trybem po zainstalowaniu paczki 0.4.1 i ponownym zalogowaniu.
 
 ## 4. Etapy
 

@@ -1,0 +1,5 @@
+<circle cx="128" cy="138" r="78" fill="#MAIN"/>
+<circle cx="128" cy="138" r="62" fill="#CUT"/>
+<g stroke="#TOP" stroke-width="9" stroke-linecap="round"><path d="M128 138V90M128 138l34-34M128 138h48M128 138l34 34M128 138v48M128 138l-34 34M128 138H80M128 138 94 104"/></g>
+<circle cx="128" cy="138" r="10" fill="#TOP"/>
+<path d="M128 60c4-18 22-30 44-28-4 20-22 30-44 28Z" fill="#ALT"/>

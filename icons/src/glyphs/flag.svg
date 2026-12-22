@@ -1,0 +1,3 @@
+<path d="M70 44v172" stroke="#MAIN" stroke-width="16" stroke-linecap="round"/>
+<path d="M78 52c40-14 70 14 112 0v96c-42 14-72-14-112 0Z" fill="#MAIN"/>
+<g fill="#CUT"><rect x="100" y="56" width="22" height="22"/><rect x="144" y="56" width="22" height="22"/><rect x="122" y="78" width="22" height="22"/><rect x="166" y="78" width="22" height="22"/><rect x="100" y="100" width="22" height="22"/><rect x="144" y="100" width="22" height="22"/><rect x="78" y="78" width="22" height="22"/><rect x="122" y="122" width="22" height="20"/><rect x="78" y="122" width="22" height="20"/><rect x="166" y="122" width="22" height="20"/></g>

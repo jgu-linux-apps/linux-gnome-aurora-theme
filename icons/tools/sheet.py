@@ -23,9 +23,24 @@ def main():
     ap.add_argument('--from', dest='start', type=int, default=0, help='first catalog index')
     ap.add_argument('--to', dest='end', type=int, default=None, help='one past the last index')
     ap.add_argument('--out', type=Path, default=ROOT / 'build' / 'batch.png')
+    ap.add_argument('--longtail', type=int, default=0, metavar='N',
+                    help='instead of the catalog: N long-tail icons (monograms and category glyphs), picked at random')
     args = ap.parse_args()
     palette, catalog, glyphs = load()
     icons = catalog[args.start:args.end]
+    if args.longtail:
+        import random
+        import longtail
+        from build import PAPIRUS_APPS
+        letters = longtail.load_letters()
+        taken = {n for ic in catalog for n in ic['names']}
+        items = longtail.plan(PAPIRUS_APPS, taken)
+        random.seed(7)
+        icons = []
+        for names, kind, value, family in random.sample(items, min(args.longtail, len(items))):
+            key = value if kind == 'glyph' else f'letter-{value}'
+            glyphs.setdefault(key, longtail.letter_glyph(value, letters) if kind == 'letter' else glyphs[value])
+            icons.append({'glyph': key, 'family': family, 'names': names})
     rows = (len(icons) + COLS - 1) // COLS
     block = rows * CELL_H + 20
     parts = []

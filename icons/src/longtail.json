@@ -1,0 +1,902 @@
+{
+ "_comment": "Every Papirus app icon that has no Aurora icon in catalog.json. A group of names whose words match a rule (first match wins) gets that rule's glyph; any other gets an Aurora monogram, the first letter of its name. Games (Steam, Lutris) keep a monogram in the games colour, so each one stays recognisable.",
+ "games": {
+  "prefixes": [
+   "steam_icon_",
+   "lutris_",
+   "itch-",
+   "heroic_"
+  ],
+  "family": "rose"
+ },
+ "rules": [
+  {
+   "glyph": "gear",
+   "family": "slate",
+   "words": [
+    "preferences",
+    "settings",
+    "config",
+    "configurator",
+    "configuration",
+    "tweak",
+    "tweaks",
+    "control",
+    "properties",
+    "setup",
+    "systemsettings"
+   ]
+  },
+  {
+   "glyph": "terminal",
+   "family": "slate",
+   "words": [
+    "terminal",
+    "term",
+    "console",
+    "xterm",
+    "konsole",
+    "terminator",
+    "tty"
+   ]
+  },
+  {
+   "glyph": "calculator",
+   "family": "gold",
+   "words": [
+    "calculator",
+    "calc",
+    "kcalc",
+    "galculator",
+    "qalculate"
+   ]
+  },
+  {
+   "glyph": "calendar",
+   "family": "rose",
+   "words": [
+    "calendar",
+    "agenda",
+    "korganizer"
+   ]
+  },
+  {
+   "glyph": "clock",
+   "family": "gold",
+   "words": [
+    "clock",
+    "timer",
+    "alarm",
+    "stopwatch",
+    "pomodoro",
+    "timetracker"
+   ]
+  },
+  {
+   "glyph": "weather",
+   "family": "ocean",
+   "words": [
+    "weather",
+    "forecast"
+   ]
+  },
+  {
+   "glyph": "envelope",
+   "family": "ocean",
+   "words": [
+    "mail",
+    "email",
+    "mailer",
+    "mailnag"
+   ]
+  },
+  {
+   "glyph": "chat",
+   "family": "mint",
+   "words": [
+    "chat",
+    "messenger",
+    "irc",
+    "xmpp",
+    "jabber",
+    "matrix",
+    "talk",
+    "hexchat",
+    "pidgin"
+   ]
+  },
+  {
+   "glyph": "globe",
+   "family": "ocean",
+   "words": [
+    "browser",
+    "web",
+    "www",
+    "internet"
+   ]
+  },
+  {
+   "glyph": "sliders",
+   "family": "rose",
+   "words": [
+    "mixer",
+    "volume",
+    "pulseaudio",
+    "pavucontrol",
+    "equalizer",
+    "pipewire",
+    "jack",
+    "alsa"
+   ]
+  },
+  {
+   "glyph": "radio",
+   "family": "rose",
+   "words": [
+    "radio",
+    "tuner"
+   ]
+  },
+  {
+   "glyph": "podcast",
+   "family": "violet",
+   "words": [
+    "podcast",
+    "podcasts"
+   ]
+  },
+  {
+   "glyph": "note",
+   "family": "rose",
+   "words": [
+    "music",
+    "audio",
+    "sound",
+    "mp3",
+    "song",
+    "songs",
+    "tracker",
+    "synth",
+    "midi",
+    "playlist"
+   ]
+  },
+  {
+   "glyph": "screen-rec",
+   "family": "violet",
+   "words": [
+    "screenshot",
+    "screencast",
+    "screenrecorder",
+    "recorder",
+    "capture",
+    "grabber"
+   ]
+  },
+  {
+   "glyph": "videocam",
+   "family": "violet",
+   "words": [
+    "webcam",
+    "camera",
+    "cam"
+   ]
+  },
+  {
+   "glyph": "play-circle",
+   "family": "violet",
+   "words": [
+    "video",
+    "videos",
+    "movie",
+    "movies",
+    "player",
+    "tv",
+    "iptv",
+    "stream",
+    "mplayer",
+    "smplayer"
+   ]
+  },
+  {
+   "glyph": "picture",
+   "family": "violet",
+   "words": [
+    "photo",
+    "photos",
+    "image",
+    "images",
+    "picture",
+    "pictures",
+    "viewer",
+    "gallery",
+    "wallpaper",
+    "wallpapers"
+   ]
+  },
+  {
+   "glyph": "brush",
+   "family": "dusk",
+   "words": [
+    "paint",
+    "draw",
+    "drawing",
+    "sketch",
+    "pixel"
+   ]
+  },
+  {
+   "glyph": "font",
+   "family": "slate",
+   "words": [
+    "font",
+    "fonts",
+    "charmap",
+    "characters"
+   ]
+  },
+  {
+   "glyph": "table",
+   "family": "mint",
+   "words": [
+    "spreadsheet",
+    "sheet",
+    "sheets"
+   ]
+  },
+  {
+   "glyph": "page-chart",
+   "family": "ember",
+   "words": [
+    "presentation",
+    "slides",
+    "impress"
+   ]
+  },
+  {
+   "glyph": "book",
+   "family": "ember",
+   "words": [
+    "pdf",
+    "reader",
+    "ebook",
+    "book",
+    "books",
+    "comic",
+    "comics",
+    "library",
+    "bible"
+   ]
+  },
+  {
+   "glyph": "sticky",
+   "family": "gold",
+   "words": [
+    "note",
+    "notes",
+    "notebook",
+    "sticky",
+    "memo",
+    "jot"
+   ]
+  },
+  {
+   "glyph": "checklist",
+   "family": "mint",
+   "words": [
+    "todo",
+    "task",
+    "tasks",
+    "gtd",
+    "planner"
+   ]
+  },
+  {
+   "glyph": "page-lines",
+   "family": "ocean",
+   "words": [
+    "editor",
+    "edit",
+    "notepad",
+    "write",
+    "writer",
+    "markdown",
+    "document",
+    "documents",
+    "office"
+   ]
+  },
+  {
+   "glyph": "translate",
+   "family": "teal",
+   "words": [
+    "translate",
+    "translator",
+    "dictionary",
+    "dict",
+    "language"
+   ]
+  },
+  {
+   "glyph": "map",
+   "family": "mint",
+   "words": [
+    "map",
+    "maps",
+    "gps",
+    "navigation",
+    "navit",
+    "atlas",
+    "globe"
+   ]
+  },
+  {
+   "glyph": "download",
+   "family": "ocean",
+   "words": [
+    "download",
+    "downloader",
+    "downloads",
+    "torrent",
+    "bittorrent",
+    "aria2",
+    "wget",
+    "youtube"
+   ]
+  },
+  {
+   "glyph": "network",
+   "family": "ocean",
+   "words": [
+    "network",
+    "networking",
+    "wifi",
+    "wireless",
+    "vpn",
+    "ssh",
+    "remote",
+    "rdp",
+    "vnc",
+    "ftp",
+    "lan",
+    "ethernet",
+    "nm"
+   ]
+  },
+  {
+   "glyph": "transfer",
+   "family": "teal",
+   "words": [
+    "sync",
+    "backup",
+    "share",
+    "sharing",
+    "transfer",
+    "cloud",
+    "rsync"
+   ]
+  },
+  {
+   "glyph": "disk",
+   "family": "slate",
+   "words": [
+    "disk",
+    "disks",
+    "partition",
+    "usb",
+    "drive",
+    "burn",
+    "burner",
+    "iso",
+    "cd",
+    "dvd",
+    "mount",
+    "imagewriter"
+   ]
+  },
+  {
+   "glyph": "archive",
+   "family": "gold",
+   "words": [
+    "archive",
+    "archiver",
+    "zip",
+    "rar",
+    "7zip",
+    "compress",
+    "extract",
+    "unpack"
+   ]
+  },
+  {
+   "glyph": "package",
+   "family": "aurora",
+   "words": [
+    "package",
+    "packages",
+    "installer",
+    "install",
+    "software",
+    "store",
+    "apt",
+    "flatpak",
+    "snap",
+    "update",
+    "updater",
+    "upgrade",
+    "appimage",
+    "synaptic"
+   ]
+  },
+  {
+   "glyph": "gauge",
+   "family": "teal",
+   "words": [
+    "monitor",
+    "system",
+    "sysinfo",
+    "hardware",
+    "cpu",
+    "htop",
+    "usage",
+    "stats",
+    "benchmark",
+    "sensors",
+    "hardinfo"
+   ]
+  },
+  {
+   "glyph": "padlock",
+   "family": "teal",
+   "words": [
+    "password",
+    "passwords",
+    "keyring",
+    "vault",
+    "encrypt",
+    "encryption",
+    "crypt",
+    "crypto",
+    "gpg",
+    "pgp",
+    "lock",
+    "seahorse",
+    "keepass"
+   ]
+  },
+  {
+   "glyph": "shield",
+   "family": "teal",
+   "words": [
+    "security",
+    "firewall",
+    "antivirus",
+    "privacy",
+    "guard",
+    "protect",
+    "clamav",
+    "gufw"
+   ]
+  },
+  {
+   "glyph": "database",
+   "family": "ocean",
+   "words": [
+    "database",
+    "sql",
+    "sqlite",
+    "mysql",
+    "postgres",
+    "db"
+   ]
+  },
+  {
+   "glyph": "code-brackets",
+   "family": "ocean",
+   "words": [
+    "code",
+    "ide",
+    "developer",
+    "devel",
+    "programming",
+    "python",
+    "java",
+    "rust",
+    "debugger",
+    "compiler",
+    "designer",
+    "git"
+   ]
+  },
+  {
+   "glyph": "scanner",
+   "family": "slate",
+   "words": [
+    "scan",
+    "scanner",
+    "scanning",
+    "ocr"
+   ]
+  },
+  {
+   "glyph": "bluetooth",
+   "family": "ocean",
+   "words": [
+    "bluetooth",
+    "blueman"
+   ]
+  },
+  {
+   "glyph": "keyboard",
+   "family": "slate",
+   "words": [
+    "keyboard",
+    "input",
+    "ibus",
+    "fcitx",
+    "typing",
+    "keys"
+   ]
+  },
+  {
+   "glyph": "battery",
+   "family": "mint",
+   "words": [
+    "battery",
+    "power",
+    "energy"
+   ]
+  },
+  {
+   "glyph": "logs",
+   "family": "slate",
+   "words": [
+    "log",
+    "logs",
+    "journal",
+    "logviewer"
+   ]
+  },
+  {
+   "glyph": "lifebuoy",
+   "family": "ocean",
+   "words": [
+    "help",
+    "manual",
+    "docs",
+    "documentation",
+    "handbook",
+    "guide"
+   ]
+  },
+  {
+   "glyph": "sigma",
+   "family": "violet",
+   "words": [
+    "math",
+    "maths",
+    "mathematics",
+    "science",
+    "plot",
+    "graph",
+    "statistics",
+    "octave",
+    "matlab",
+    "algebra"
+   ]
+  },
+  {
+   "glyph": "rocket",
+   "family": "violet",
+   "words": [
+    "astro",
+    "astronomy",
+    "space",
+    "planet",
+    "planetarium",
+    "stars",
+    "telescope"
+   ]
+  },
+  {
+   "glyph": "cube",
+   "family": "dusk",
+   "words": [
+    "3d",
+    "cad",
+    "modeling",
+    "modeller",
+    "mesh",
+    "printer3d",
+    "slicer"
+   ]
+  },
+  {
+   "glyph": "pc",
+   "family": "ocean",
+   "words": [
+    "virtual",
+    "vm",
+    "emulator",
+    "emu",
+    "qemu",
+    "wine",
+    "dosbox",
+    "virt"
+   ]
+  },
+  {
+   "glyph": "phone",
+   "family": "mint",
+   "words": [
+    "phone",
+    "android",
+    "mobile",
+    "smartphone",
+    "sms",
+    "adb"
+   ]
+  },
+  {
+   "glyph": "smiley",
+   "family": "gold",
+   "words": [
+    "emoji",
+    "emoticons",
+    "smile",
+    "smiley"
+   ]
+  },
+  {
+   "glyph": "knight",
+   "family": "slate",
+   "words": [
+    "chess"
+   ]
+  },
+  {
+   "glyph": "cards",
+   "family": "rose",
+   "words": [
+    "cards",
+    "solitaire",
+    "poker",
+    "patience",
+    "klondike",
+    "freecell"
+   ]
+  },
+  {
+   "glyph": "palette",
+   "family": "dusk",
+   "words": [
+    "color",
+    "colour",
+    "colors",
+    "colours",
+    "theme",
+    "themes",
+    "icons",
+    "appearance"
+   ]
+  },
+  {
+   "glyph": "eq",
+   "family": "rose",
+   "words": [
+    "visualizer",
+    "spectrum",
+    "waveform"
+   ]
+  },
+  {
+   "glyph": "search",
+   "family": "ocean",
+   "words": [
+    "search",
+    "find",
+    "finder",
+    "locate",
+    "catfish"
+   ]
+  }
+ ],
+ "names": {
+  "applications-accessories": [
+   "cup-brushes",
+   "gold"
+  ],
+  "applications-utilities": [
+   "cup-brushes",
+   "gold"
+  ],
+  "applications-all": [
+   "blocks",
+   "aurora"
+  ],
+  "applications-other": [
+   "blocks",
+   "slate"
+  ],
+  "applications-featured": [
+   "star4",
+   "gold"
+  ],
+  "applications-development": [
+   "code-brackets",
+   "ocean"
+  ],
+  "applications-development-web": [
+   "globe",
+   "ocean"
+  ],
+  "applications-development-translation": [
+   "translate",
+   "teal"
+  ],
+  "applications-education": [
+   "books",
+   "ember"
+  ],
+  "applications-education-language": [
+   "translate",
+   "ember"
+  ],
+  "applications-education-mathematics": [
+   "sigma",
+   "violet"
+  ],
+  "applications-electronics": [
+   "chip",
+   "teal"
+  ],
+  "applications-engineering": [
+   "cube",
+   "dusk"
+  ],
+  "applications-fonts": [
+   "font",
+   "slate"
+  ],
+  "applications-games": [
+   "gamepad",
+   "rose"
+  ],
+  "applications-graphics": [
+   "brush",
+   "dusk"
+  ],
+  "applications-interfacedesign": [
+   "shapes",
+   "dusk"
+  ],
+  "applications-internet": [
+   "globe",
+   "ocean"
+  ],
+  "applications-webbrowsers": [
+   "globe",
+   "ocean"
+  ],
+  "applications-webapps": [
+   "globe",
+   "violet"
+  ],
+  "applications-multimedia": [
+   "play-circle",
+   "violet"
+  ],
+  "applications-office": [
+   "page-lines",
+   "ocean"
+  ],
+  "applications-science": [
+   "atom",
+   "violet"
+  ],
+  "applications-system": [
+   "gauge",
+   "teal"
+  ],
+  "preferences-desktop-accessibility": [
+   "person",
+   "ocean"
+  ],
+  "preferences-desktop-color": [
+   "palette",
+   "dusk"
+  ],
+  "preferences-desktop-display": [
+   "monitor",
+   "ocean"
+  ],
+  "preferences-desktop-font": [
+   "font",
+   "slate"
+  ],
+  "preferences-desktop-keyboard": [
+   "keyboard",
+   "slate"
+  ],
+  "preferences-desktop-locale": [
+   "translate",
+   "teal"
+  ],
+  "preferences-desktop-notification": [
+   "bulb",
+   "gold"
+  ],
+  "preferences-desktop-notifications": [
+   "bulb",
+   "gold"
+  ],
+  "preferences-desktop-sound": [
+   "speaker",
+   "rose"
+  ],
+  "preferences-desktop-multimedia": [
+   "play-circle",
+   "violet"
+  ],
+  "preferences-desktop-theme": [
+   "palette",
+   "dusk"
+  ],
+  "preferences-desktop-wallpaper": [
+   "picture",
+   "violet"
+  ],
+  "preferences-desktop-user": [
+   "person",
+   "aurora"
+  ],
+  "preferences-desktop-search": [
+   "search",
+   "ocean"
+  ],
+  "preferences-desktop-gaming": [
+   "gamepad",
+   "rose"
+  ],
+  "preferences-system-bluetooth": [
+   "bluetooth",
+   "ocean"
+  ],
+  "preferences-system-firewall": [
+   "shield",
+   "teal"
+  ],
+  "preferences-system-network": [
+   "network",
+   "ocean"
+  ],
+  "preferences-system-power": [
+   "battery",
+   "mint"
+  ],
+  "preferences-system-privacy": [
+   "shield-check",
+   "teal"
+  ],
+  "preferences-system-time": [
+   "clock",
+   "gold"
+  ],
+  "preferences-system-users": [
+   "person",
+   "aurora"
+  ],
+  "preferences-system-login": [
+   "padlock",
+   "teal"
+  ],
+  "preferences-system-search": [
+   "search",
+   "ocean"
+  ],
+  "preferences-system-sharing": [
+   "transfer",
+   "teal"
+  ]
+ }
+}
