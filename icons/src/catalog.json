@@ -206,7 +206,9 @@
    "glyph": "sliders",
    "family": "aurora",
    "names": [
-    "org.gnome.tweaks"
+    "org.gnome.tweaks",
+    "gnome-tweaks",
+    "gnome-tweak-tool"
    ]
   },
   {
@@ -544,7 +546,8 @@
    "glyph": "screen-rec",
    "family": "rose",
    "names": [
-    "io.github.seadve.Kooha"
+    "io.github.seadve.Kooha",
+    "kooha"
    ]
   },
   {
@@ -646,7 +649,8 @@
    "glyph": "puzzle",
    "family": "mint",
    "names": [
-    "com.mattjakeman.ExtensionManager"
+    "com.mattjakeman.ExtensionManager",
+    "extension-manager"
    ]
   },
   {
@@ -1096,13 +1100,6 @@
    ]
   },
   {
-   "glyph": "glass",
-   "family": "ember",
-   "names": [
-    "fr.handbrake.ghb"
-   ]
-  },
-  {
    "glyph": "film",
    "family": "ocean",
    "names": [
@@ -1199,13 +1196,6 @@
    ]
   },
   {
-   "glyph": "code-brackets",
-   "family": "mint",
-   "names": [
-    "pycharm"
-   ]
-  },
-  {
    "glyph": "android",
    "family": "mint",
    "names": [
@@ -1273,7 +1263,8 @@
    "glyph": "terminal",
    "family": "dusk",
    "names": [
-    "org.wezfurlong.wezterm"
+    "org.wezfurlong.wezterm",
+    "wezterm"
    ]
   },
   {
@@ -1331,13 +1322,6 @@
    "family": "ocean",
    "names": [
     "joplin"
-   ]
-  },
-  {
-   "glyph": "n-letter",
-   "family": "slate",
-   "names": [
-    "notion"
    ]
   },
   {
@@ -1598,6 +1582,698 @@
    "family": "mint",
    "names": [
     "google-sheets"
+   ]
+  },
+  {
+   "glyph": "pineapple",
+   "family": "ember",
+   "names": [
+    "fr.handbrake.ghb",
+    "handbrake",
+    "ghb"
+   ]
+  },
+  {
+   "glyph": "notion",
+   "family": "slate",
+   "names": [
+    "notion",
+    "Notion",
+    "notion-app",
+    "notion-app-enhanced"
+   ]
+  },
+  {
+   "glyph": "prism",
+   "family": "mint",
+   "names": [
+    "org.prismlauncher.PrismLauncher",
+    "prismlauncher",
+    "polymc"
+   ]
+  },
+  {
+   "glyph": "anki",
+   "family": "ocean",
+   "names": [
+    "anki",
+    "net.ankiweb.Anki"
+   ]
+  },
+  {
+   "glyph": "dolphin",
+   "family": "ocean",
+   "names": [
+    "dolphin-emu",
+    "org.DolphinEmu.dolphin-emu"
+   ]
+  },
+  {
+   "glyph": "handheld",
+   "family": "dusk",
+   "names": [
+    "ppsspp",
+    "org.ppsspp.PPSSPP"
+   ]
+  },
+  {
+   "glyph": "insomnia",
+   "family": "violet",
+   "names": [
+    "insomnia",
+    "rest.insomnia.Insomnia"
+   ]
+  },
+  {
+   "glyph": "ij",
+   "family": "dusk",
+   "names": [
+    "intellij-idea-ce",
+    "com.jetbrains.IntelliJ-IDEA-Community",
+    "idea-community",
+    "intellij-idea-ultimate",
+    "idea"
+   ]
+  },
+  {
+   "glyph": "pc",
+   "family": "mint",
+   "names": [
+    "pycharm",
+    "pycharm-community",
+    "com.jetbrains.PyCharm-Community",
+    "pycharm-professional"
+   ]
+  },
+  {
+   "glyph": "neovim",
+   "family": "mint",
+   "names": [
+    "nvim",
+    "io.neovim.nvim",
+    "neovim",
+    "nvim-qt"
+   ]
+  },
+  {
+   "glyph": "emacs",
+   "family": "violet",
+   "names": [
+    "emacs",
+    "org.gnu.emacs"
+   ]
+  },
+  {
+   "glyph": "mattermost",
+   "family": "ocean",
+   "names": [
+    "mattermost-desktop",
+    "mattermost",
+    "com.mattermost.Desktop"
+   ]
+  },
+  {
+   "glyph": "radio",
+   "family": "rose",
+   "names": [
+    "de.haeckerfelix.Shortwave",
+    "shortwave",
+    "gradio"
+   ]
+  },
+  {
+   "glyph": "podcast",
+   "family": "violet",
+   "names": [
+    "gpodder",
+    "org.gpodder.gpodder"
+   ]
+  },
+  {
+   "glyph": "podcast",
+   "family": "rose",
+   "names": [
+    "pocketcasts",
+    "pocket-casts",
+    "au.com.shiftyjelly.pocketcasts"
+   ]
+  },
+  {
+   "glyph": "score",
+   "family": "ocean",
+   "names": [
+    "mscore",
+    "musescore",
+    "org.musescore.MuseScore"
+   ]
+  },
+  {
+   "glyph": "drum",
+   "family": "ember",
+   "names": [
+    "hydrogen",
+    "org.hydrogenmusic.Hydrogen"
+   ]
+  },
+  {
+   "glyph": "godot",
+   "family": "ocean",
+   "names": [
+    "godot",
+    "org.godotengine.Godot",
+    "godot4"
+   ]
+  },
+  {
+   "glyph": "bluetooth",
+   "family": "ocean",
+   "names": [
+    "blueman",
+    "blueman-manager",
+    "bluetooth",
+    "preferences-system-bluetooth"
+   ]
+  },
+  {
+   "glyph": "ghost",
+   "family": "slate",
+   "names": [
+    "com.mitchellh.ghostty",
+    "ghostty"
+   ]
+  },
+  {
+   "glyph": "alacritty",
+   "family": "ember",
+   "names": [
+    "Alacritty",
+    "com.alacritty.Alacritty",
+    "alacritty"
+   ]
+  },
+  {
+   "glyph": "rss",
+   "family": "ember",
+   "names": [
+    "com.gitlab.newsflash",
+    "io.gitlab.news_flash.NewsFlash",
+    "newsflash"
+   ]
+  },
+  {
+   "glyph": "rss",
+   "family": "gold",
+   "names": [
+    "liferea",
+    "net.sourceforge.liferea"
+   ]
+  },
+  {
+   "glyph": "rss",
+   "family": "ocean",
+   "names": [
+    "fluent-reader",
+    "me.hyliu.fluentreader"
+   ]
+  },
+  {
+   "glyph": "mastodon",
+   "family": "violet",
+   "names": [
+    "com.github.bleakgrey.tootle",
+    "tootle",
+    "dev.geopjr.Tuba",
+    "tuba",
+    "mastodon"
+   ]
+  },
+  {
+   "glyph": "plex",
+   "family": "gold",
+   "names": [
+    "plex",
+    "plex-desktop",
+    "tv.plex.PlexDesktop",
+    "plexmediaplayer"
+   ]
+  },
+  {
+   "glyph": "jellyfin",
+   "family": "dusk",
+   "names": [
+    "jellyfin",
+    "jellyfin-desktop",
+    "com.github.iwalton3.jellyfin-media-player",
+    "org.jellyfin.JellyfinServer"
+   ]
+  },
+  {
+   "glyph": "ms-word",
+   "family": "ocean",
+   "names": [
+    "ms-word",
+    "microsoft-word",
+    "solstice-microsoft-word"
+   ]
+  },
+  {
+   "glyph": "ms-excel",
+   "family": "mint",
+   "names": [
+    "ms-excel",
+    "microsoft-excel",
+    "solstice-microsoft-excel"
+   ]
+  },
+  {
+   "glyph": "ms-powerpoint",
+   "family": "ember",
+   "names": [
+    "ms-powerpoint",
+    "microsoft-powerpoint",
+    "solstice-microsoft-powerpoint"
+   ]
+  },
+  {
+   "glyph": "ms-outlook",
+   "family": "ocean",
+   "names": [
+    "ms-outlook",
+    "outlook-for-linux",
+    "solstice-microsoft-outlook"
+   ]
+  },
+  {
+   "glyph": "ms-onenote",
+   "family": "violet",
+   "names": [
+    "ms-onenote",
+    "p3x-onenote",
+    "io.gitlab.o20.onenote"
+   ]
+  },
+  {
+   "glyph": "panorama",
+   "family": "ocean",
+   "names": [
+    "hugin",
+    "net.sourceforge.Hugin"
+   ]
+  },
+  {
+   "glyph": "videocam",
+   "family": "ocean",
+   "names": [
+    "Zoom",
+    "us.zoom.Zoom",
+    "zoom",
+    "zoom-desktop",
+    "zoom-icon"
+   ]
+  },
+  {
+   "glyph": "videocam",
+   "family": "teal",
+   "names": [
+    "jitsi-meet",
+    "jitsi",
+    "jitsi-meet-desktop",
+    "org.jitsi.jitsi-meet"
+   ]
+  },
+  {
+   "glyph": "vscode",
+   "family": "slate",
+   "names": [
+    "code-oss",
+    "com.visualstudio.code.oss"
+   ]
+  },
+  {
+   "glyph": "sublime",
+   "family": "teal",
+   "names": [
+    "sublime-merge",
+    "com.sublimemerge.App"
+   ]
+  },
+  {
+   "glyph": "envelope",
+   "family": "violet",
+   "names": [
+    "proton-mail",
+    "ch.protonmail.protonmail-bridge",
+    "protonmail",
+    "me.proton.Mail"
+   ]
+  },
+  {
+   "glyph": "shield",
+   "family": "violet",
+   "names": [
+    "com.protonvpn.www",
+    "protonvpn",
+    "proton-vpn-gnome-desktop"
+   ]
+  },
+  {
+   "glyph": "shield",
+   "family": "gold",
+   "names": [
+    "mullvad-vpn",
+    "mullvad",
+    "net.mullvad.MullvadVPN"
+   ]
+  },
+  {
+   "glyph": "chat",
+   "family": "rose",
+   "names": [
+    "rocketchat-desktop",
+    "rocketchat",
+    "chat.rocket.RocketChat"
+   ]
+  },
+  {
+   "glyph": "note",
+   "family": "teal",
+   "names": [
+    "elisa",
+    "org.kde.elisa"
+   ]
+  },
+  {
+   "glyph": "note",
+   "family": "gold",
+   "names": [
+    "io.bassi.Amberol",
+    "amberol"
+   ]
+  },
+  {
+   "glyph": "eq",
+   "family": "teal",
+   "names": [
+    "com.github.wwmm.easyeffects",
+    "easyeffects",
+    "pulseeffects"
+   ]
+  },
+  {
+   "glyph": "waveform",
+   "family": "mint",
+   "names": [
+    "ardour",
+    "ardour8"
+   ]
+  },
+  {
+   "glyph": "waveform",
+   "family": "ember",
+   "names": [
+    "lmms",
+    "io.lmms.LMMS"
+   ]
+  },
+  {
+   "glyph": "waveform",
+   "family": "slate",
+   "names": [
+    "cockos-reaper",
+    "fm.reaper.Reaper",
+    "reaper"
+   ]
+  },
+  {
+   "glyph": "vinyl",
+   "family": "ember",
+   "names": [
+    "mixxx",
+    "org.mixxx.Mixxx"
+   ]
+  },
+  {
+   "glyph": "cube",
+   "family": "gold",
+   "names": [
+    "openscad",
+    "org.openscad.OpenSCAD"
+   ]
+  },
+  {
+   "glyph": "cube",
+   "family": "rose",
+   "names": [
+    "freecad",
+    "org.freecad.FreeCAD"
+   ]
+  },
+  {
+   "glyph": "chip",
+   "family": "ocean",
+   "names": [
+    "kicad",
+    "org.kicad.KiCad"
+   ]
+  },
+  {
+   "glyph": "compass",
+   "family": "rose",
+   "names": [
+    "librecad",
+    "org.librecad.librecad"
+   ]
+  },
+  {
+   "glyph": "page-lines",
+   "family": "dusk",
+   "names": [
+    "scribus",
+    "net.scribus.Scribus"
+   ]
+  },
+  {
+   "glyph": "brush",
+   "family": "ember",
+   "names": [
+    "pinta",
+    "com.github.PintaProject.Pinta"
+   ]
+  },
+  {
+   "glyph": "brush",
+   "family": "ocean",
+   "names": [
+    "com.github.maoschanz.drawing",
+    "drawing"
+   ]
+  },
+  {
+   "glyph": "brush",
+   "family": "dusk",
+   "names": [
+    "mypaint",
+    "org.mypaint.MyPaint"
+   ]
+  },
+  {
+   "glyph": "palette",
+   "family": "ocean",
+   "names": [
+    "kolourpaint",
+    "org.kde.kolourpaint"
+   ]
+  },
+  {
+   "glyph": "crop",
+   "family": "rose",
+   "names": [
+    "ksnip",
+    "org.ksnip.ksnip"
+   ]
+  },
+  {
+   "glyph": "gear",
+   "family": "slate",
+   "names": [
+    "ca.desrt.dconf-editor",
+    "dconf-editor"
+   ]
+  },
+  {
+   "glyph": "package",
+   "family": "teal",
+   "names": [
+    "synaptic"
+   ]
+  },
+  {
+   "glyph": "package",
+   "family": "rose",
+   "names": [
+    "gdebi",
+    "gdebi-gtk"
+   ]
+  },
+  {
+   "glyph": "package",
+   "family": "gold",
+   "names": [
+    "io.github.flattool.Warehouse",
+    "warehouse"
+   ]
+  },
+  {
+   "glyph": "shield-check",
+   "family": "ocean",
+   "names": [
+    "com.github.tchx84.Flatseal",
+    "flatseal"
+   ]
+  },
+  {
+   "glyph": "gauge",
+   "family": "teal",
+   "names": [
+    "io.missioncenter.MissionCenter",
+    "mission-center"
+   ]
+  },
+  {
+   "glyph": "pulse",
+   "family": "mint",
+   "names": [
+    "btop"
+   ]
+  },
+  {
+   "glyph": "server",
+   "family": "ember",
+   "names": [
+    "qemu",
+    "qemu-system-x86_64"
+   ]
+  },
+  {
+   "glyph": "remote",
+   "family": "ocean",
+   "names": [
+    "rustdesk",
+    "com.rustdesk.RustDesk"
+   ]
+  },
+  {
+   "glyph": "play-circle",
+   "family": "violet",
+   "names": [
+    "stremio",
+    "com.stremio.Stremio"
+   ]
+  },
+  {
+   "glyph": "play",
+   "family": "rose",
+   "names": [
+    "freetube",
+    "io.freetubeapp.FreeTube"
+   ]
+  },
+  {
+   "glyph": "gamepad",
+   "family": "mint",
+   "names": [
+    "geforcenow",
+    "com.nvidia.geforcenow"
+   ]
+  },
+  {
+   "glyph": "gamepad",
+   "family": "ocean",
+   "names": [
+    "chiaki",
+    "re.chiaki.Chiaki",
+    "io.github.streetpea.Chiaki4deck"
+   ]
+  },
+  {
+   "glyph": "gamepad",
+   "family": "dusk",
+   "names": [
+    "pcsx2",
+    "net.pcsx2.PCSX2"
+   ]
+  },
+  {
+   "glyph": "chat",
+   "family": "ocean",
+   "names": [
+    "org.gnome.Fractal",
+    "fractal"
+   ]
+  },
+  {
+   "glyph": "book",
+   "family": "mint",
+   "names": [
+    "com.github.johnfactotum.Foliate",
+    "foliate"
+   ]
+  },
+  {
+   "glyph": "page-lines",
+   "family": "slate",
+   "names": [
+    "org.pwmt.zathura",
+    "zathura"
+   ]
+  },
+  {
+   "glyph": "nib",
+   "family": "ocean",
+   "names": [
+    "com.github.flxzt.rnote",
+    "rnote"
+   ]
+  },
+  {
+   "glyph": "calculator",
+   "family": "ember",
+   "names": [
+    "qalculate",
+    "qalculate-gtk",
+    "io.github.Qalculate"
+   ]
+  },
+  {
+   "glyph": "calculator",
+   "family": "teal",
+   "names": [
+    "speedcrunch",
+    "org.speedcrunch.SpeedCrunch"
+   ]
+  },
+  {
+   "glyph": "terminal",
+   "family": "teal",
+   "names": [
+    "yakuake",
+    "org.kde.yakuake"
+   ]
+  },
+  {
+   "glyph": "transfer",
+   "family": "mint",
+   "names": [
+    "app.drey.Warp",
+    "warp"
+   ]
+  },
+  {
+   "glyph": "x-letter",
+   "family": "slate",
+   "names": [
+    "twitter-x",
+    "x"
    ]
   }
  ]

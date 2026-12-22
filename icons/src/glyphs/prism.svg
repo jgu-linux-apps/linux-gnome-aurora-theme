@@ -1,0 +1,4 @@
+<path d="M128 44l82 152h-82Z" fill="#ALT" stroke="#ALT" stroke-width="12" stroke-linejoin="round"/>
+<path d="M128 44 46 196h82Z" fill="#MAIN" stroke="#MAIN" stroke-width="12" stroke-linejoin="round"/>
+<path d="M128 132l-50 64h100Z" fill="#MAIN"/>
+<path d="M128 132v64" stroke="#CUT" stroke-width="6"/>

@@ -1,0 +1,3 @@
+<rect x="100" y="48" width="112" height="160" rx="16" fill="#ALT"/>
+<rect x="40" y="76" width="112" height="104" rx="16" fill="#MAIN"/>
+<circle cx="96" cy="128" r="25" fill="none" stroke="#CUT" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>

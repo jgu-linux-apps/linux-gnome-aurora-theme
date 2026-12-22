@@ -1,0 +1,3 @@
+<rect x="100" y="48" width="112" height="160" rx="16" fill="#ALT"/>
+<rect x="40" y="76" width="112" height="104" rx="16" fill="#MAIN"/>
+<path d="M80 154V102h20c22 0 22 32 0 32H80" fill="none" stroke="#CUT" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>

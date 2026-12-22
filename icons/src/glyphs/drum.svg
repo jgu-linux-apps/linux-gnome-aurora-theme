@@ -1,0 +1,5 @@
+<path d="M66 46l54 64M190 46l-54 64" stroke="#ALT" stroke-width="12" stroke-linecap="round"/>
+<path d="M50 120v52c0 20 35 36 78 36s78-16 78-36v-52Z" fill="#MAIN"/>
+<ellipse cx="128" cy="120" rx="78" ry="27" fill="#MAIN"/>
+<ellipse cx="128" cy="120" rx="64" ry="17" fill="#CUT"/>
+<path d="M62 150l30 44 36-40 36 40 30-44" fill="none" stroke="#CUT" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>

@@ -79,17 +79,44 @@ Ikony marek: Firefox to lis (rodzina ember) wokół globusa w kolorze drugiej ro
 - Viber przerysowany na wzór oryginału (dymek, słuchawka, fale sygnału) w nowej rodzinie `violet`, żeby nie przypominał Linux Google Chat.
 - Razem 216 ikon, 1049 nazw w każdym motywie. U Ciebie bez ikony Aurora zostały tylko JGu Linux Apps (zgodnie z założeniem).
 
+### Etap 2a — gotowe (2026-12-22)
+
+Druga porcja z listy Papirusa: 81 ikon, 30 nowych glifów marek, 294 ikony i 1387 nazw w każdym motywie. Projekt ikon leży teraz w repo motywu (`icons/`).
+
+- **Nowe glify marek:** HandBrake (ananas, zastąpił kieliszek), Notion, Prism Launcher, Anki, Dolphin, PPSSPP, Insomnia, IntelliJ IDEA i PyCharm (w stylu JetBrains), Neovim, Emacs, Mattermost, Shortwave, gPodder i Pocket Casts, MuseScore, Hydrogen, Godot, Blueman, Ghostty, Alacritty, czytniki RSS (NewsFlash, Liferea, Fluent Reader), Mastodon (Tootle, Tuba), Plex, Jellyfin, Microsoft Word, Excel, PowerPoint, Outlook i OneNote, Hugin.
+- **Istniejące glify w nowych kolorach:** Zoom, Jitsi Meet, Code OSS, Sublime Merge, Proton Mail i Proton VPN, Mullvad, Rocket.Chat, Elisa, Amberol, EasyEffects, Ardour, LMMS, REAPER, Mixxx, OpenSCAD, FreeCAD, KiCad, LibreCAD, Scribus, Pinta, Drawing, MyPaint, KolourPaint, ksnip, dconf Editor, Synaptic, GDebi, Warehouse, Flatseal, Mission Center, btop, QEMU, RustDesk, Stremio, FreeTube, GeForce NOW, Chiaki, PCSX2, Fractal, Foliate, Zathura, Rnote, Qalculate, SpeedCrunch, Yakuake, Warp, X.
+- Do istniejących wpisów doszły nazwy z flatpaków i snapów (Kooha, GNOME Tweaks, Extension Manager, WezTerm). Każda aplikacja ma jedną ikonę.
+- Nowe narzędzie `tools/sheet.py --from N` renderuje arkusz przeglądowy samej porcji (96/48/24 px na ciemnym i jasnym panelu Aurory). Arkusze tej porcji: `build/batch2a-1.png`, `build/batch2a-2.png`.
+- Glif `glass` (kieliszek) nie jest już używany. Został na zapas.
+
+### Stan i co dalej
+
+Zrobione:
+- [x] Etap 0: język wizualny, generator, raport pokrycia.
+- [x] Etap 1: GNOME, Ubuntu i wszystkie Twoje aplikacje (bez ikony Aurora zostały tylko JGu Linux Apps, zgodnie z założeniem).
+- [x] Pierwsza porcja z Papirusa (122 ikony) i etap 2a (81 ikon).
+- [x] Prywatne repo `jgu-linux-apps/linux-gnome-aurora-theme`, ikony w `icons/`.
+
+Do zrobienia:
+- [ ] **2b, pełny GNOME:** wszystkie aplikacje `org.gnome.*` i GNOME Circle, których jeszcze nie ma (gry GNOME, Decibels, Showtime, Papers, Secrets, Authenticator, Health, Komikku, Pika Backup, Metadata Cleaner i inne).
+- [ ] **2c, dalsze marki:** WPS Office, OnlyOffice, Microsoft 365 i Teams, Moonlight, Parsec, Steam Link, Heroic, Ryujinx, Cemu, Waydroid, Proton/Wine (ProtonUp, Protontricks), LocalSend, KDE Connect, Bitwarden, KeePassXC, Tailscale, gry popularne na Linuksie (Minetest, SuperTuxKart, 0 A.D., OpenTTD, Wesnoth).
+- [ ] **2d, długi ogon przez podobieństwo:** ogólne narzędzia (edytory, odtwarzacze, terminale, kalkulatory) dostają wspólne glify z listy Papirusa. Marki zostają przy oryginale z Papirusa.
+- [ ] **Etap 3, połączenie z motywem** (pliki motywu, poza `icons/`): przełączanie Aurora-Icons-Dark/Light razem z trybem ciemnym/jasnym, ikony w paczce `.deb` i w `jgu-apt`.
+- [ ] **Etap 4, foldery i typy plików:** `places` i `mimetypes` w stylu Aurora.
+- [ ] **Etap 5, publikacja:** licencja GPL-3.0, README ze zrzutami (bez nazwy Wi-Fi), upublicznienie repo. Tylko na Twoją decyzję.
+
 ## 4. Etapy
 
 | Etap | Zakres | Glify | Nazw (z aliasami) |
 |---|---|---|---|
 | 0 — gotowe | język wizualny, generator, raport pokrycia, 31 próbek | 31 | 281 |
 | 1 — **gotowe** (2026-12-22) | GNOME 51 i Ubuntu 26.10 + wszystkie Twoje aplikacje spoza serii `linux-*`, narzędzie do snapów | 87 glifów, 93 ikony | 607 |
-| 2 — następna wersja | **lista aplikacji z Papirusa, także tych, których nie masz** (decyzja z 2026-12-22): cele wybierane z ~3800 prawdziwych ikon Papirusa, od najpopularniejszych (przeglądarki, komunikatory, IDE, gry, grafika, audio, narzędzia KDE/XFCE) | ~400 najpierw, potem dalej | ~2500+ |
+| 2 — w toku (pierwsza porcja i 2a gotowe, 294 ikony) | **lista aplikacji z Papirusa, także tych, których nie masz** (decyzja z 2026-12-22): cele wybierane z ~3800 prawdziwych ikon Papirusa, od najpopularniejszych (przeglądarki, komunikatory, IDE, gry, grafika, audio, narzędzia KDE/XFCE) | ~400 najpierw, potem dalej | ~2500+ |
 | 3 — długi ogon | ikony folderów (`places`) i typów plików (`mimetypes`) w stylu Aurora; opcjonalnie „owijanie” obcej ikony w kafel Aurora dla aplikacji bez glifu (generowane lokalnie) | +~150 | — |
 | 4 — wydanie | paczka `.deb` w `jgu-apt`, przełączanie Dark/Light w Aurora Theme, README, zrzuty | — | — |
 
-Rodzina `slate` (grafit: jasny glif na granacie, grafitowy kafel w jasnym) doszła w etapie 1 dla marek czarno-białych i narzędzi niskiego poziomu (Terminal, X, Aparat, FreeRDP, LibreOffice Math).\nArkusze przeglądowe: `build/stage1-dark.png`, `build/stage1-light.png`.
+Rodzina `slate` (grafit: jasny glif na granacie, grafitowy kafel w jasnym) doszła w etapie 1 dla marek czarno-białych i narzędzi niskiego poziomu (Terminal, X, Aparat, FreeRDP, LibreOffice Math).
+Arkusze przeglądowe: `build/stage1-dark.png`, `build/stage1-light.png`.
 
 ## 5. Decyzje do podjęcia
 
