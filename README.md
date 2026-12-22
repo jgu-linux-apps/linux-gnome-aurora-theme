@@ -9,20 +9,24 @@ mode, muted lavender glass in light mode.
 - Matches the [Dhruva](https://github.com/narkagni/dhruva) dock and its menus when it is in use
 - GTK 4 / libadwaita apps (Files, Calculator, Settings, Text Editor…) get the same glass, with a real blur of what
   is behind the window, and their right-click menus too; selected rows are a soft navy
-- Settings (Extensions app → Aurora Theme): blur on or off (on by default) and the look in apps on or off
+- Settings (Extensions app → Aurora Theme): blur, the look in apps and the Aurora icons, each on or off (all on by default)
 - Lock screen in the same style: a large clock at the top, notifications under it, the user and the password field at
   the bottom; the wallpaper is smoked behind the clock and blurred behind the password field (only the look changes:
   unlocking stays the Shell's own, and any error brings back the stock lock screen)
 - Old X11 tray icons (shown by the AppIndicator extension) get the panel's real colour behind them, also after a
   light/dark switch
-- Not changed: the login screen (GDM); older GTK 3 apps get the colours only partly (libhandy apps such as
+- Login screen (GDM) in the same style, when turned on (see below): a large clock, the users in a row at the bottom,
+  your wallpaper smoked behind them and blurred behind the password field
+- Aurora icons (Aurora-Icons-Dark and Aurora-Icons-Light, in the package): app, folder, device and file type icons
+  without rims, switched together with light/dark; icons not drawn yet come from Papirus (see `icons/`)
+- Not changed: older GTK 3 apps get the colours only partly (libhandy apps such as
   Disks keep their own)
 
 Requires GNOME Shell 51 (Ubuntu 26.10).
 
 ## Install
 
-    sudo apt install ./linux-gnome-aurora-theme_0.3.2_all.deb
+    sudo apt install ./linux-gnome-aurora-theme_0.4.1_all.deb
 
 Log out and in, then turn on **Aurora Theme** in the Extensions app.
 
@@ -42,7 +46,30 @@ For apps, `~/.config/gtk-4.0/gtk.css` is moved aside to `~/.config/gnome-aurora-
 that imports the stylesheets of the extension; GTK 3 apps get the `Aurora` / `Aurora-dark` theme, made in
 `~/.local/share/themes` from the installed Yaru. Both are put back when the extension is turned off.
 
+The icon theme is set to Aurora-Icons-Dark or -Light to match the mode; the one chosen before is kept in
+`~/.config/gnome-aurora-theme/icon-theme-before` and comes back when the extension or the icons switch is turned off.
+Picking another icon theme yourself turns the switch off and keeps your choice.
+
 ## Development
 
 `tools/nested/run.sh OUTDIR WALLPAPER` opens every surface in an isolated headless GNOME Shell and takes screenshots
 (`PART=a|b`, `COLOR_SCHEME=prefer-light`). `packaging/build.sh` builds the package into `dist/`.
+
+## Login screen
+
+The login screen runs as the system user `gdm`, which cannot read your home folder. So while the theme is on, your
+session leaves a copy of your wallpaper and your light/dark choice in `/var/lib/gnome-aurora-theme/login` (a folder the
+package makes: anyone can add their own files there, nobody can list or change someone else's). The login screen shows
+the newest copy, and only files owned by the person they are named after.
+
+Turn it on or off (it takes effect the next time the login screen starts, e.g. after logging out):
+
+```bash
+sudo gnome-aurora-theme-login enable
+sudo gnome-aurora-theme-login disable
+```
+
+`enable` adds one settings file for GDM (`/usr/share/gdm/dconf/95-gnome-aurora-theme`); `disable` and removing the
+package take it away. If the login screen ever misbehaves, switch to a text console (Ctrl+Alt+F3), log in there and run
+the `disable` command. Logging in itself stays GNOME's own: only the look changes, and any error brings back the stock
+login screen.

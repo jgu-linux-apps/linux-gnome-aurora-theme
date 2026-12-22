@@ -11,5 +11,10 @@
       <summary>Aurora look in apps</summary>
       <description>Give GTK apps (Files, Calculator, Settings…) the Aurora look too.</description>
     </key>
+    <key name="icons" type="b">
+      <default>true</default>
+      <summary>Aurora icons</summary>
+      <description>Use the Aurora icon themes, Aurora-Icons-Dark or Aurora-Icons-Light to match light and dark. The icon theme chosen before comes back when this is off. Nothing happens if the Aurora icons are not installed.</description>
+    </key>
   </schema>
 </schemalist>

@@ -119,6 +119,18 @@ Foldery z Papirusa (niebieskie) zastąpione folderami Aurora w obu wariantach: 3
 - **Dlaczego reguły:** GTK najpierw szuka dokładnej nazwy (np. `application-zip`) w całym łańcuchu motywów, a dopiero potem ogólnej. Gdybyśmy mieli tylko ikony ogólne, wygrałyby konkretne ikony Papirusa. Dlatego `src/mimetypes.json` ma reguły (regex), które przypisują ~565 nazw Papirusa do kategorii. Około 540 rzadkich nazw (np. dyskietki Commodore, formaty KDE) zostaje przy Papirusie.
 - Arkusz: `tools/places_sheet.py build/files.png files` → `build/files.png`.
 
+### Etap 3 — połączenie z motywem, gotowe w kodzie (2026-12-22)
+
+- **Rozszerzenie Aurora Theme przełącza motyw ikon razem z trybem:** jasny daje Aurora-Icons-Light, ciemny Aurora-Icons-Dark (`extension/lib/icons.js`, wpięte w `_applyTheme()`).
+- **Kopia poprzedniej wartości:** poprzedni motyw ikon trafia do `~/.config/gnome-aurora-theme/icon-theme-before` i wraca po wyłączeniu przełącznika albo całego rozszerzenia. Przy blokadzie ekranu nic się nie zmienia.
+- **Twój wybór wygrywa:** jeśli w trakcie wybierzesz inny motyw ikon (Tweaks, Ustawienia), przełącznik „Ikony Aurora” sam się wyłącza i nic nie zostaje nadpisane.
+- **Nic się nie dzieje,** jeśli motywy Aurora-Icons nie są zainstalowane.
+- **Nowa opcja w ustawieniach:** „Ikony Aurora” (klucz `icons`, domyślnie włączony).
+- **Paczka `.deb`:** `packaging/build.sh` buduje ikony przez `icons/tools/build.py` i instaluje oba motywy do `/usr/share/icons`. `postinst` robi `gtk-update-icon-cache`, `postrm` sprząta cache. Paczka ma `Recommends: papirus-icon-theme`, bo Papirus daje ikony jeszcze nienarysowane. Paczka testowa 0.4.1: 124 kB, 926 plików i 3994 dowiązania ikon.
+- **Sprawdzone:** schemat (`glib-compile-schemas --strict`), składnia JS, logika `icons.js` w `gjs` na ustawieniach w pamięci (ciemny, jasny, wyłączenie, własny wybór użytkownika) oraz zawartość i uprawnienia paczki.
+- **Niesprawdzone na żywo:** rozszerzenie z tą zmianą zadziała po instalacji nowej paczki i ponownym zalogowaniu. Ikony są już u Ciebie włączone ręcznie (Aurora-Icons-Light), więc rozszerzenie nie zapisze żadnej „poprzedniej” wartości. Twój pierwotny motyw (Yaru-blue-dark) jest w `~/.local/share/aurora-icons-backup/`.
+- Zmiany w `extension.js`, `prefs.js`, schemacie i `build.sh` leżą obok niezacommitowanej pracy sesji motywu (ekran logowania 0.4.1), więc trzeba je zacommitować razem albo w uzgodnionej kolejności.
+
 ### Stan i co dalej
 
 Zrobione:
@@ -128,12 +140,12 @@ Zrobione:
 - [x] Etap 2b: pełny GNOME i GNOME Circle (97 ikon).
 - [x] Etap 4a: foldery i kosz (34 ikony miejsc, 109 nazw).
 - [x] Etap 4b: urządzenia (12) i typy plików (25 kategorii, 565 nazw).
+- [x] Etap 3: przełączanie ikon z trybem w rozszerzeniu (opcja „Ikony Aurora”) i ikony w paczce `.deb`. Działanie na żywo sprawdzimy po instalacji paczki 0.4.1.
 - [x] Prywatne repo `jgu-linux-apps/linux-gnome-aurora-theme`, ikony w `icons/`.
 
 Do zrobienia:
 - [ ] **2c, dalsze marki:** WPS Office, OnlyOffice, Microsoft 365 i Teams, Moonlight, Parsec, Steam Link, Heroic, Ryujinx, Cemu, Waydroid, Proton/Wine (ProtonUp, Protontricks), LocalSend, Tailscale, Proton Pass, Standard Notes, Logseq, Zettlr, Betterbird, Lunar Client, gry popularne na Linuksie (Minetest, SuperTuxKart, 0 A.D., OpenTTD, Wesnoth).
 - [ ] **2d, długi ogon przez podobieństwo:** ogólne narzędzia (edytory, odtwarzacze, terminale, kalkulatory) dostają wspólne glify z listy Papirusa. Marki zostają przy oryginale z Papirusa.
-- [ ] **Etap 3, połączenie z motywem** (pliki motywu, poza `icons/`): przełączanie Aurora-Icons-Dark/Light razem z trybem ciemnym/jasnym, ikony w paczce `.deb` i w `jgu-apt`.
 - [ ] **Etap 5, publikacja:** licencja GPL-3.0, README ze zrzutami (bez nazwy Wi-Fi), upublicznienie repo. Tylko na Twoją decyzję.
 
 ## 4. Etapy

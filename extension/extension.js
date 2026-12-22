@@ -9,10 +9,12 @@ import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extension
 
 import {applyApps, restoreApps} from './lib/apps.js';
 import {applyDock, dockCss, restoreDock} from './lib/dock.js';
+import {applyIcons, forgetIcons, isAuroraIcons, restoreIcons} from './lib/icons.js';
 import {Blur} from './lib/blur.js';
 import {glassCss} from './lib/glass.js';
 import {LockScreen} from './lib/lockscreen.js';
 import {LegacyTray} from './lib/tray.js';
+import {LoginScreen, LoginShare, readLoginData} from './lib/login.js';
 import {PALETTES} from './lib/palette.js';
 import {recolor} from './lib/recolor.js';
 
@@ -22,9 +24,14 @@ const MAX_DEPTH = 6;
 
 export default class AuroraTheme extends Extension {
     enable() {
+        if (Main.sessionMode.isGreeter) {
+            this._enableGreeter();
+            return;
+        }
         this._blurs = new Map();
         this._settings = this.getSettings();
-        this._settings.connectObject('changed::blur', () => this._restart(), 'changed::apps', () => this._restart(), this);
+        this._settings.connectObject('changed::blur', () => this._restart(), 'changed::apps', () => this._restart(),
+            'changed::icons', () => this._icons(), this);
         this._previousTheme = Main.getThemeStylesheet()?.get_path() ?? null;
         this._tray = new LegacyTray();
         this._applyTheme();
@@ -53,7 +60,41 @@ export default class AuroraTheme extends Extension {
         this._addPanelBlur();
         // Settings or a theme switcher may pick another GTK theme while ours is on: take it as the one to come back to
         this._interface = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
-        this._interface.connectObject('changed::gtk-theme', () => this._keepApps(), this);
+        this._interface.connectObject('changed::gtk-theme', () => this._keepApps(),
+            'changed::icon-theme', () => this._keepIcons(), this);
+        // the login screen cannot see this session's wallpaper and light/dark choice: leave a copy for it
+        this._loginShare = new LoginShare(() => this._variant);
+        this._guard(() => this._loginShare.enable());
+    }
+
+    // the login screen (GDM): only the colours and the login dialog; no dock, apps, tray or panel blur there
+    _enableGreeter() {
+        this._greeter = true;
+        this._blurs = new Map();
+        this._settings = this.getSettings();
+        this._previousTheme = Main.getThemeStylesheet()?.get_path() ?? null;
+        this._loginData = null;
+        this._guard(() => (this._loginData = readLoginData()));
+        this._applyTheme();
+        this._injections = new InjectionManager();
+        this._loginScreen = new LoginScreen();
+        this._loginScreen.enable(this._injections, this._loginData)
+            .catch(e => console.error(`Aurora Theme: login screen: ${e}\n${e.stack}`));
+    }
+
+    _disableGreeter() {
+        this._guard(() => this._loginScreen?.disable());
+        this._loginScreen = null;
+        this._injections?.clear();
+        this._injections = null;
+        this._settings = null;
+        this._blurs = null;
+        this._greeter = false;
+        if (this._file && Main.getThemeStylesheet()?.equal(this._file)) {
+            Main.setThemeStylesheet(this._previousTheme);
+            Main.loadTheme();
+        }
+        this._file = this._variant = null;
     }
 
     _keepApps() {
@@ -65,6 +106,23 @@ export default class AuroraTheme extends Extension {
         if (this._takeBacks.push(time) > 3)        // someone else insists: let them have it
             return;
         this._guard(() => applyApps(this.path, this._variant, this._blurOn));
+    }
+
+    // Aurora icons on or off in the settings
+    _icons() {
+        if (this._settings.get_boolean('icons') && this._variant)
+            this._guard(() => applyIcons(this._variant));
+        else
+            this._guard(() => restoreIcons());
+    }
+
+    // another icon theme picked in Tweaks or elsewhere while ours is on: the user's choice wins, the switch goes off
+    _keepIcons() {
+        const now = this._interface.get_string('icon-theme');
+        if (isAuroraIcons(now) || !this._settings.get_boolean('icons'))
+            return;
+        this._guard(() => forgetIcons());
+        this._settings.set_boolean('icons', false);
     }
 
     get _blurOn() {
@@ -87,6 +145,12 @@ export default class AuroraTheme extends Extension {
     }
 
     disable() {
+        if (this._greeter) {
+            this._disableGreeter();
+            return;
+        }
+        this._guard(() => this._loginShare?.disable());
+        this._loginShare = null;
         this._guard(() => this._lockScreen?.disable());
         this._lockScreen = null;
         this._injections?.clear();
@@ -113,6 +177,7 @@ export default class AuroraTheme extends Extension {
         if (Main.sessionMode.currentMode !== 'unlock-dialog') {
             this._guard(() => restoreDock());
             this._guard(() => restoreApps());
+            this._guard(() => restoreIcons());
         }
         // someone else's theme set in the meantime stays
         if (this._file && Main.getThemeStylesheet()?.equal(this._file)) {
@@ -143,7 +208,8 @@ export default class AuroraTheme extends Extension {
                 Main.loadTheme();
                 return;
             }
-            const variant = Main.getStyleVariant() === 'light' ? 'light' : 'dark';
+            // the login screen takes the light/dark choice of the last person who used the computer
+            const variant = this._loginData?.variant ?? (Main.getStyleVariant() === 'light' ? 'light' : 'dark');
             const dark = variant === 'dark';
             const p = this._blurOn ? PALETTES[variant] : {...PALETTES[variant], glass: PALETTES[variant].glassSolid, panel: PALETTES[variant].panelSolid};
             const css = `${recolor(this._baseCss(dark), p, dark)}\n${glassCss(p, dark)}`;
@@ -159,11 +225,16 @@ export default class AuroraTheme extends Extension {
             this._loadDockSheet(null);
             Main.setThemeStylesheet(this._file.get_path());
             Main.loadTheme();
+            if (this._greeter)
+                return;
             this._loadDockSheet(write('dock', dockCss(PALETTES[variant])));
             applyDock(variant);
             if (this._settings.get_boolean('apps'))
                 applyApps(this.path, variant, this._blurOn);
+            if (this._settings.get_boolean('icons'))
+                applyIcons(variant);
             this._tray?.schedule();
+            this._loginShare?.sync();
         });
     }
 

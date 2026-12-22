@@ -1,0 +1,43 @@
+#!/bin/sh
+# Turns the Aurora look of the login screen (GDM) on or off. Run as root:
+#   gnome-aurora-theme-login enable | disable | status
+# It only adds or removes one settings file for the "gdm" user and lets GDM compile its settings again; the login
+# screen picks it up the next time it starts (log out, or restart).
+set -eu
+FILE=/usr/share/gdm/dconf/95-gnome-aurora-theme
+COMPILE=/usr/share/gdm/generate-config
+
+need_root() {
+    [ "$(id -u)" -eq 0 ] || { echo "Run it with sudo: sudo $0 $1" >&2; exit 1; }
+}
+
+compile() {
+    if [ -x "$COMPILE" ]; then "$COMPILE"; else echo "Note: $COMPILE not found; GDM reads the change when it starts." >&2; fi
+}
+
+case "${1:-status}" in
+enable)
+    need_root enable
+    [ -d "$(dirname "$FILE")" ] || { echo "GDM's settings folder $(dirname "$FILE") is missing: is GDM the login screen here?" >&2; exit 1; }
+    cat > "$FILE" <<'CONF'
+# made by gnome-aurora-theme-login: the Aurora look on the login screen; remove with: sudo gnome-aurora-theme-login disable
+[org/gnome/shell]
+enabled-extensions=['gnome-aurora-theme@jgu']
+CONF
+    chmod 644 "$FILE"
+    compile
+    echo "On: the login screen has the Aurora look from its next start (log out to see it)."
+    echo "Way back, also from a text console (Ctrl+Alt+F3): sudo gnome-aurora-theme-login disable"
+    ;;
+disable)
+    need_root disable
+    rm -f "$FILE"
+    compile
+    echo "Off: the login screen is GNOME's own again from its next start."
+    ;;
+status)
+    if [ -f "$FILE" ]; then echo "on"; else echo "off"; fi
+    ;;
+*)
+    echo "usage: $0 enable | disable | status" >&2; exit 2 ;;
+esac

@@ -6,13 +6,20 @@ VERSION=$(python3 -c "import json;print(json.load(open('$ROOT/extension/metadata
 STAGE=$(mktemp -d); trap 'rm -rf "$STAGE"' EXIT
 EXT="$STAGE/usr/share/gnome-shell/extensions/gnome-aurora-theme@jgu"
 DOC="$STAGE/usr/share/doc/linux-gnome-aurora-theme"
-mkdir -p "$EXT/lib" "$EXT/schemas" "$EXT/gtk" "$DOC" "$STAGE/DEBIAN" "$ROOT/dist"
+mkdir -p "$EXT/lib" "$EXT/schemas" "$EXT/gtk" "$DOC" "$STAGE/DEBIAN" "$STAGE/usr/sbin" "$ROOT/dist"
 glib-compile-schemas --strict "$ROOT/extension/schemas"
 install -m644 "$ROOT"/extension/{metadata.json,extension.js,prefs.js} "$EXT/"
 install -m644 "$ROOT"/extension/schemas/{*.xml,gschemas.compiled} "$EXT/schemas/"
 install -m644 "$ROOT"/extension/gtk/*.css "$EXT/gtk/"
 install -m644 "$ROOT"/extension/lib/*.js "$EXT/lib/"
+install -m755 "$ROOT/packaging/gnome-aurora-theme-login" "$STAGE/usr/sbin/"
 install -m644 "$ROOT/README.md" "$DOC/"; install -m644 "$ROOT/LICENSE" "$DOC/copyright"
+# the Aurora icon themes, built from icons/ (alias names come from the Papirus installed on the build machine)
+python3 "$ROOT/icons/tools/build.py" --out "$STAGE/.icons" >/dev/null
+mkdir -p "$STAGE/usr/share/icons"
+cp -a "$STAGE/.icons/Aurora-Icons-Dark" "$STAGE/.icons/Aurora-Icons-Light" "$STAGE/usr/share/icons/"
+find "$STAGE/usr/share/icons" -type f -exec chmod 644 {} +
+rm -rf "$STAGE/.icons"
 cat > "$STAGE/DEBIAN/control" <<CTL
 Package: linux-gnome-aurora-theme
 Version: $VERSION
@@ -21,12 +28,49 @@ Maintainer: JGu
 Section: gnome
 Priority: optional
 Depends: gnome-shell (>= 51~), gnome-shell (<< 52~)
+Recommends: papirus-icon-theme
 Description: Aurora look for the whole GNOME Shell
  Blurred navy-violet (dark) or muted lavender (light) glass for the top bar,
  calendar, Quick Settings, menus, notifications, dialogs and the overview,
- and the same look inside GTK apps (Files, Calculator, Settings...).
+ and the same look inside GTK apps (Files, Calculator, Settings...), the lock
+ screen and, when turned on with gnome-aurora-theme-login, the login screen.
+ Also the Aurora icon themes (Aurora-Icons-Dark and Aurora-Icons-Light), which
+ follow light and dark; icons not drawn yet come from Papirus.
  Turn it on in the Extensions app after logging in again.
 CTL
+# the folder where each person's session leaves the wallpaper and light/dark choice for the login screen: anyone may
+# add their own files (sticky: nobody can touch another's), nobody can list it, the "gdm" user reads known names
+cat > "$STAGE/DEBIAN/postinst" <<'SH'
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    install -d -m 755 /var/lib/gnome-aurora-theme
+    install -d -m 1733 /var/lib/gnome-aurora-theme/login
+    for t in Aurora-Icons-Dark Aurora-Icons-Light; do
+        gtk-update-icon-cache -q -f /usr/share/icons/$t 2>/dev/null || true
+    done
+fi
+SH
+# removing the package also takes the login screen back to GNOME's own
+cat > "$STAGE/DEBIAN/postrm" <<'SH'
+#!/bin/sh
+set -e
+case "$1" in
+remove|purge)
+    if [ -f /usr/share/gdm/dconf/95-gnome-aurora-theme ]; then
+        rm -f /usr/share/gdm/dconf/95-gnome-aurora-theme
+        [ -x /usr/share/gdm/generate-config ] && /usr/share/gdm/generate-config || true
+    fi
+    for t in Aurora-Icons-Dark Aurora-Icons-Light; do      # the cache is made after unpacking, dpkg does not know it
+        rm -f /usr/share/icons/$t/icon-theme.cache
+        rmdir --ignore-fail-on-non-empty /usr/share/icons/$t 2>/dev/null || true
+    done
+    [ "$1" = purge ] && rm -rf /var/lib/gnome-aurora-theme
+    ;;
+esac
+exit 0
+SH
+chmod 755 "$STAGE/DEBIAN/postinst" "$STAGE/DEBIAN/postrm"
 chmod 755 "$STAGE" "$STAGE/DEBIAN"; find "$STAGE/usr" -type d -exec chmod 755 {} +
 OUT="$ROOT/dist/linux-gnome-aurora-theme_${VERSION}_all.deb"
 dpkg-deb --root-owner-group --build "$STAGE" "$OUT" >/dev/null; echo "$OUT"

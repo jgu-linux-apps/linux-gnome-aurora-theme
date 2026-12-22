@@ -20,10 +20,11 @@ export function glassCss(p, dark) {
 #panel .panel-button:active, #panel .panel-button:checked, #panel .panel-button.clock-display:active .clock, #panel .panel-button.clock-display:checked .clock
   { box-shadow: inset 0 0 0 100px rgba(${on}, 0.20); }
 #panel .panel-button#panelActivities .workspace-dot { background-color: ${p.text} !important; }
+#panel:overview .panel-button#panelActivities .workspace-dot { background-color: ${p.dotOverview} !important; }
 #panel .clock-display .clock { font-weight: 600; }
 /* on the lock screen the bar is only white icons on the wallpaper */
-#panel.unlock-screen { background-color: transparent !important; border-bottom-color: transparent; }
-#panel.unlock-screen .panel-button, #panel.unlock-screen .system-status-icon { color: #ffffff !important; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); icon-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+#panel.unlock-screen, #panel.login-screen { background-color: transparent !important; border-bottom-color: transparent; }
+#panel.unlock-screen .panel-button, #panel.unlock-screen .system-status-icon, #panel.login-screen .panel-button, #panel.login-screen .system-status-icon { color: #ffffff !important; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); icon-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
 
 /* lock screen (lockscreen.js): white clock and names on the wallpaper, glass cards and password field */
 .aurora-lock .aurora-lock-clock { spacing: 0; }
@@ -47,6 +48,21 @@ export function glassCss(p, dark) {
 .aurora-lock .login-dialog-message, .aurora-lock .login-dialog-message-hint { color: #ffffff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.40); }
 .aurora-lock .login-dialog-message-warning { color: #ffd2dc; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.40); }
 .aurora-lock .unlock-dialog-notifications-container { spacing: 10px; }
+/* the login screen: users in a row at the bottom, as the lock screen's user (Yaru's own rules here have three classes) */
+.aurora-login .login-dialog-user-selection-box { padding: 0 0 54px; spacing: 18px; }
+.aurora-login .login-dialog-user-list-view { width: 1200px; padding: 0; }
+.aurora-login .login-dialog-user-list-view .login-dialog-user-list { spacing: 36px; margin: 0; padding: 6px 12px; }
+.aurora-login .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item { padding: 12px 18px; border-radius: 26px; color: #ffffff; background-color: transparent; border: none; box-shadow: none !important; }
+.aurora-login .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:hover { background-color: rgba(255, 255, 255, 0.12); }
+.aurora-login .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus, .aurora-login .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected { background-color: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 2px ${p.selectRim} !important; }
+.aurora-login .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item .user-widget.vertical .user-icon { icon-size: 112px; }
+.aurora-login .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item .user-widget.vertical .user-widget-label { font-size: 21px; }
+.aurora-login .login-dialog-not-listed-button { padding: 7px 16px; border-radius: 999px; background-color: ${p.lockEntry}; border: 1px solid ${p.rim}; }
+.aurora-login .login-dialog-not-listed-button:hover, .aurora-login .login-dialog-not-listed-button:focus { border-color: ${p.selectRim}; }
+.aurora-login .login-dialog-not-listed-label { color: ${p.text}; font-size: 14px; font-weight: 600; text-shadow: none; }
+.aurora-login .login-dialog-bottom-button-group .login-dialog-button { border-radius: 999px; background-color: ${p.lockEntry}; border: 1px solid ${p.rim}; color: ${p.text}; }
+.aurora-login .login-dialog-logo-bin { opacity: 0; }
+.aurora-login-fallback { background-color: #241a52; background-gradient-direction: vertical; background-gradient-start: #2b1f66; background-gradient-end: #0e3a5a; }
 .aurora-lock .unlock-dialog-notifications-container .unlock-dialog-notification-source, .aurora-lock .unlock-dialog-notifications-container .message
   { background-color: ${p.lockCard}; border: 1px solid ${p.rim}; border-radius: 20px; color: ${p.text}; box-shadow: 0 4px 14px ${p.shadow}; }
 .aurora-lock .unlock-dialog-notification-label, .aurora-lock .unlock-dialog-notification-count-text, .aurora-lock .unlock-dialog-notifications-container .message-title,
@@ -95,7 +111,7 @@ export function glassCss(p, dark) {
 .quick-settings .quick-toggle-menu-button:checked { background-color: ${p.accent2}; color: #ffffff; }
 .quick-settings .quick-toggle-menu-button:checked:hover, .quick-settings .quick-toggle-menu-button:checked:focus { background-color: ${p.accent2Hover}; }
 .quick-toggle-has-menu .quick-toggle-separator, .quick-toggle-has-menu:checked .quick-toggle-separator { background-color: ${p.cardRim}; }
-.quick-toggle-menu { ${solid} border-radius: 18px; box-shadow: 0 3px 10px ${p.shadow}; }
+.quick-toggle-menu, .quick-toggle-menu:insensitive { ${solid} border-radius: 18px; box-shadow: 0 3px 10px ${p.shadow}; }
 .quick-toggle-menu .header .icon.active { ${accent} }
 .background-app-item { background-color: ${p.card}; }
 .slider { color: ${p.knob}; -barlevel-background-color: ${p.track}; -barlevel-active-background-color: ${p.accent}; }
