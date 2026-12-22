@@ -1,0 +1,94 @@
+#!/bin/sh
+# Turns the Aurora boot splash (Plymouth) on or off. Run as root:
+#   gnome-aurora-theme-boot enable | disable | status
+# The splash is part of the initramfs, so both enable and disable pick the theme with update-alternatives and then
+# rebuild the initramfs of every installed kernel (update-initramfs -u -k all). enable first writes down which theme was
+# in use and whether the choice was automatic; disable puts exactly that back. The package itself never turns the
+# splash on: installing only adds Aurora to the list of themes, at a lower priority than Ubuntu's own.
+#
+# Way back if something looks wrong at boot: the splash cannot stop the computer from starting (without it Plymouth
+# falls back to text). In GRUB press e, delete the word "splash" from the line starting with "linux", boot with
+# Ctrl+X, then run: sudo gnome-aurora-theme-boot disable
+set -eu
+LINK=/usr/share/plymouth/themes/default.plymouth
+NAME=default.plymouth
+AURORA=/usr/share/plymouth/themes/aurora/aurora.plymouth
+STATE=/var/lib/gnome-aurora-theme
+PREV=$STATE/boot-previous
+
+need_root() {
+    [ "$(id -u)" -eq 0 ] || { echo "Run it with sudo: sudo $0 $1" >&2; exit 1; }
+}
+
+current() {
+    readlink -f "$LINK" 2>/dev/null || true
+}
+
+mode() {          # auto or manual
+    update-alternatives --query "$NAME" 2>/dev/null | sed -n 's/^Status: //p'
+}
+
+# a copy of the running kernel's initramfs from before Aurora, made once and never overwritten: if a rebuilt initramfs
+# ever failed to start, GRUB can start this one (press e, add .before-aurora to the end of the "initrd" line, Ctrl+X)
+backup() {
+    k=$(uname -r); src=/boot/initrd.img-$k; dst=$src.before-aurora
+    [ -f "$src" ] && [ ! -e "$dst" ] || return 0
+    need=$(du -k "$src" | cut -f1); free=$(df -Pk /boot | awk 'NR==2 {print $4}')
+    if [ "$free" -gt $((need * 3)) ]; then cp -n "$src" "$dst" && echo "Saved a copy of the current initramfs: $dst"
+    else echo "Note: not enough room in /boot for a copy of the initramfs; going on without it." >&2; fi
+}
+
+rebuild() {
+    echo "Rebuilding the initramfs (this takes a minute)..."
+    update-initramfs -u -k all
+}
+
+case "${1:-status}" in
+enable)
+    need_root enable
+    [ -f "$AURORA" ] || { echo "$AURORA is missing: is linux-gnome-aurora-theme installed?" >&2; exit 1; }
+    command -v update-initramfs >/dev/null || { echo "update-initramfs not found (it comes with dracut or initramfs-tools)." >&2; exit 1; }
+    # registered by the package; registering again is harmless and repairs a missing entry
+    update-alternatives --quiet --install "$LINK" "$NAME" "$AURORA" 100
+    now=$(current)
+    if [ "$now" = "$AURORA" ]; then
+        echo "The Aurora boot splash is already on."
+        exit 0
+    fi
+    mkdir -p "$STATE"
+    # what to come back to: the theme and whether the system picked it by itself
+    printf 'theme=%s\nmode=%s\n' "$now" "$(mode)" > "$PREV"
+    backup
+    update-alternatives --quiet --set "$NAME" "$AURORA"
+    rebuild
+    echo "On: the Aurora boot splash shows from the next start."
+    echo "Before: $now ($(sed -n 's/^mode=//p' "$PREV"))."
+    echo "Way back: sudo gnome-aurora-theme-boot disable"
+    echo "If the start ever looks wrong: in GRUB press e, delete \"splash\" from the linux line, Ctrl+X, then run the line above."
+    ;;
+disable)
+    need_root disable
+    theme=""; was=auto
+    if [ -f "$PREV" ]; then
+        theme=$(sed -n 's/^theme=//p' "$PREV")
+        was=$(sed -n 's/^mode=//p' "$PREV")
+    fi
+    if [ "$was" = manual ] && [ -n "$theme" ] && [ -f "$theme" ] && [ "$theme" != "$AURORA" ]; then
+        update-alternatives --quiet --set "$NAME" "$theme"
+    else
+        update-alternatives --quiet --auto "$NAME"
+    fi
+    rm -f "$PREV"
+    if [ "$(current)" = "$AURORA" ]; then      # Aurora is the only theme left: nothing else to go back to
+        echo "No other boot splash is installed; install plymouth-theme-spinner or plymouth-themes, then run this again." >&2
+        exit 1
+    fi
+    rebuild
+    echo "Off: the boot splash is $(current) again from the next start."
+    ;;
+status)
+    if [ "$(current)" = "$AURORA" ]; then echo "on"; else echo "off ($(current))"; fi
+    ;;
+*)
+    echo "usage: $0 enable | disable | status" >&2; exit 2 ;;
+esac

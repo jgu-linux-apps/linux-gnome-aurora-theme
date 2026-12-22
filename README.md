@@ -21,6 +21,9 @@ mode, muted lavender glass in light mode.
   without rims, switched together with light/dark; icons not drawn yet come from Papirus (see `icons/`)
 - Ten Aurora wallpapers (five in the theme's violet, five quiet neutral scenes), each a light and a dark version, in Settings →
   Appearance; the picture switches together with light/dark (see below)
+- Aurora boot splash, when turned on (see below): aurora curtains over a night sky, the Aurora mark and pulsing dots
+  instead of the maker's logo and the spinner, with Ubuntu's logo kept at the bottom (a link to the system's own
+  file); a glass field if the disk asks for a passphrase
 - Not changed: older GTK 3 apps get the colours only partly (libhandy apps such as
   Disks keep their own)
 
@@ -28,7 +31,7 @@ Requires GNOME Shell 51 (Ubuntu 26.10).
 
 ## Install
 
-    sudo apt install ./linux-gnome-aurora-theme_0.4.10_all.deb
+    sudo apt install ./linux-gnome-aurora-theme_0.5.6_all.deb
 
 Log out and in, then turn on **Aurora Theme** in the Extensions app.
 
@@ -70,7 +73,8 @@ preview sheet; the scenes' sheet shows each pair under a mock Aurora panel and d
 ## Development
 
 `tools/nested/run.sh OUTDIR WALLPAPER` opens every surface in an isolated headless GNOME Shell and takes screenshots
-(`PART=a|b`, `COLOR_SCHEME=prefer-light`). `packaging/build.sh` builds the package into `dist/`.
+(`PART=a|b`, `COLOR_SCHEME=prefer-light`).
+`packaging/build.sh` builds the package into `dist/`.
 
 ## Login screen
 
@@ -92,6 +96,31 @@ package take it away. `disable` is remembered (`/var/lib/gnome-aurora-theme/logi
 back on. If the login screen ever misbehaves, switch to a text console (Ctrl+Alt+F3), log in there and run the
 `disable` command. Logging in itself stays GNOME's own: only the look changes, and any error brings back the stock
 login screen.
+
+## Boot splash
+
+The splash shown while the computer starts (Plymouth) lives in the initramfs, so changing it means rebuilding the
+initramfs. The package only adds Aurora to the list of splashes (`/usr/share/plymouth/themes/aurora`, at a lower
+priority than Ubuntu's own), so nothing changes until you turn it on:
+
+```bash
+sudo gnome-aurora-theme-boot enable
+sudo gnome-aurora-theme-boot disable
+gnome-aurora-theme-boot status
+```
+
+`enable` writes down the splash in use and whether the system picked it by itself
+(`/var/lib/gnome-aurora-theme/boot-previous`), keeps one copy of the running kernel's initramfs
+(`/boot/initrd.img-VERSION.before-aurora`, made once, never overwritten), selects Aurora with update-alternatives and
+runs `update-initramfs -u -k all`. `disable` puts back exactly the splash from before and rebuilds again. Removing the
+package does the same if Aurora is still selected; updating it while Aurora is selected rebuilds the initramfs too.
+
+If the start ever looks wrong: the splash cannot stop the computer from starting (without it Plymouth shows text).
+In GRUB (hold Shift or press Esc while starting) press `e`, delete the word `splash` from the line that starts with
+`linux`, start with Ctrl+X, log in and run `sudo gnome-aurora-theme-boot disable`. If a rebuilt initramfs itself
+ever failed, add `.before-aurora` to the end of the `initrd` line in the same editor to start from the saved copy.
+
+`python3 tools/boot/make_plymouth.py` draws the splash's images into `plymouth/aurora/`.
 
 ## Light and dark
 

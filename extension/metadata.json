@@ -6,9 +6,9 @@
     "51"
   ],
   "url": "https://github.com/jgu-linux-apps/linux-gnome-aurora-theme",
-  "version-name": "0.4.10",
+  "version-name": "0.5.6",
   "settings-schema": "org.gnome.shell.extensions.gnome-aurora-theme",
-  "version": 17,
+  "version": 24,
   "session-modes": [
     "user",
     "unlock-dialog",

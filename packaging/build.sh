@@ -12,7 +12,13 @@ install -m644 "$ROOT"/extension/{metadata.json,extension.js,prefs.js} "$EXT/"
 install -m644 "$ROOT"/extension/schemas/{*.xml,gschemas.compiled} "$EXT/schemas/"
 install -m644 "$ROOT"/extension/gtk/*.css "$EXT/gtk/"
 install -m644 "$ROOT"/extension/lib/*.js "$EXT/lib/"
-install -m755 "$ROOT/packaging/gnome-aurora-theme-login" "$STAGE/usr/sbin/"
+install -m755 "$ROOT/packaging/gnome-aurora-theme-login" "$ROOT/packaging/gnome-aurora-theme-boot" "$STAGE/usr/sbin/"
+# the Aurora boot splash (images from tools/boot/make_plymouth.py); only offered, turned on with gnome-aurora-theme-boot
+PLY="$STAGE/usr/share/plymouth/themes/aurora"
+mkdir -p "$PLY"
+install -m644 "$ROOT"/plymouth/aurora/{aurora.plymouth,aurora.script,*.png} "$PLY/"
+# Ubuntu's logo at the bottom: a link to the system's own file (base-files), as Ubuntu's spinner theme does
+ln -s ../../../pixmaps/ubuntu-logo-text-dark.png "$PLY/watermark.png"
 # Aurora-Light and Aurora-Dark in Tweaks' Shell theme list (User Themes): the extension sees the name and holds the Shell
 # in that variant; the stylesheet itself is GNOME's own, for when the extension is off
 for v in Light Dark; do
@@ -88,7 +94,8 @@ Description: Aurora look for the whole GNOME Shell
  screen and, when turned on with gnome-aurora-theme-login, the login screen.
  Also the Aurora icon themes (Aurora-Icons-Dark and Aurora-Icons-Light), which
  follow light and dark; icons not drawn yet come from Papirus.
- And ten Aurora wallpapers, each a light/dark pair, in Settings > Appearance.
+ And ten Aurora wallpapers, each a light/dark pair, in Settings > Appearance,
+ and an Aurora boot splash, turned on with gnome-aurora-theme-boot.
  Turn it on in the Extensions app after logging in again.
 CTL
 # the folder where each person's session leaves the wallpaper and light/dark choice for the login screen: anyone may
@@ -104,6 +111,29 @@ if [ "$1" = configure ]; then
     done
     # the Aurora login screen comes on by itself, unless someone turned it off with "gnome-aurora-theme-login disable"
     /usr/sbin/gnome-aurora-theme-login auto || true
+    # the Aurora boot splash joins the list of splashes at a lower priority than Ubuntu's own (bgrt 110): the system
+    # keeps its choice until someone runs "gnome-aurora-theme-boot enable"
+    update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth \
+        /usr/share/plymouth/themes/aurora/aurora.plymouth 100
+    # the splash in use was updated: the initramfs holds a copy of it, so rebuild that
+    if [ "$(readlink -f /usr/share/plymouth/themes/default.plymouth)" = /usr/share/plymouth/themes/aurora/aurora.plymouth ] \
+        && command -v update-initramfs >/dev/null; then
+        echo "Aurora boot splash is in use: rebuilding the initramfs..."
+        update-initramfs -u -k all || echo "Rebuilding the initramfs failed; run: sudo update-initramfs -u -k all" >&2
+    fi
+fi
+SH
+# before the files go: if the Aurora splash is in use, go back to the one from before and rebuild the initramfs, so the
+# next start never looks for a theme that is no longer there
+cat > "$STAGE/DEBIAN/prerm" <<'SH'
+#!/bin/sh
+set -e
+AURORA=/usr/share/plymouth/themes/aurora/aurora.plymouth
+if [ "$1" = remove ]; then
+    if [ "$(readlink -f /usr/share/plymouth/themes/default.plymouth)" = "$AURORA" ]; then
+        /usr/sbin/gnome-aurora-theme-boot disable || true
+    fi
+    update-alternatives --remove default.plymouth "$AURORA" || true
 fi
 SH
 # removing the package also takes the login screen back to GNOME's own
@@ -125,7 +155,7 @@ remove|purge)
 esac
 exit 0
 SH
-chmod 755 "$STAGE/DEBIAN/postinst" "$STAGE/DEBIAN/postrm"
+chmod 755 "$STAGE/DEBIAN/postinst" "$STAGE/DEBIAN/prerm" "$STAGE/DEBIAN/postrm"
 chmod 755 "$STAGE" "$STAGE/DEBIAN"; find "$STAGE/usr" -type d -exec chmod 755 {} +
 OUT="$ROOT/dist/linux-gnome-aurora-theme_${VERSION}_all.deb"
 dpkg-deb --root-owner-group --build "$STAGE" "$OUT" >/dev/null; echo "$OUT"

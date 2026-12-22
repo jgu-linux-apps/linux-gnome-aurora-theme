@@ -1,0 +1,167 @@
+// Aurora boot splash: a night sky with slowly breathing aurora curtains, the Aurora mark, the word AURORA and five
+// pulsing dots. Asked for a password (an encrypted disk) or a question, the dots give way to a glass field.
+// The images are drawn for a 1080-pixel-high screen at twice that size (tools/boot/make_plymouth.py); everything
+// here is scaled to the screen with S.
+
+W = Window.GetWidth();
+H = Window.GetHeight();
+S = Math.Min(H / 1080, W / 1920 * 1.6);   // narrow or portrait screens get a smaller mark, never a cropped one
+if (S <= 0) S = 1;
+
+// the sky: Plymouth's own gradient, so every screen is covered whatever its size
+Window.SetBackgroundTopColor(0.039, 0.031, 0.125);      // #0a0820
+Window.SetBackgroundBottomColor(0.016, 0.012, 0.063);   // #040310
+
+fun scaled(name, factor) {
+    img = Image(name);
+    return img.Scale(Math.Int(img.GetWidth() * S * factor / 2), Math.Int(img.GetHeight() * S * factor / 2));
+}
+
+// the curtains: two layers across the top of the screen that fade into each other and drift a little
+curtain_w = Math.Int(W * 1.3);
+curtain_h = Math.Int(H * 0.62);
+curtain_a = Sprite(Image("aurora-a.png").Scale(curtain_w, curtain_h));
+curtain_b = Sprite(Image("aurora-b.png").Scale(curtain_w, curtain_h));
+curtain_a.SetPosition(Math.Int(-W * 0.15), Math.Int(-H * 0.06), -20);
+curtain_b.SetPosition(Math.Int(-W * 0.15), Math.Int(-H * 0.06), -19);
+
+// the mark (its glow reaches past the ring: the image is larger than the 190-pixel ring), the word, the dots
+mark_img = scaled("mark.png", 1);
+mark = Sprite(mark_img);
+center_y = Math.Int(H * 0.44);
+mark.SetPosition(Math.Int((W - mark_img.GetWidth()) / 2), Math.Int(center_y - mark_img.GetHeight() / 2), 10);
+
+word_img = scaled("word.png", 1);
+word = Sprite(word_img);
+word_y = Math.Int(center_y + 95 * S + 36 * S);
+word.SetPosition(Math.Int((W - word_img.GetWidth()) / 2), word_y, 10);
+
+dot_img = scaled("dot.png", 1);
+dots_y = Math.Int(word_y + word_img.GetHeight() + 50 * S);
+gap = 24 * S;
+for (i = 0; i < 5; i++) {
+    dots[i] = Sprite(dot_img);
+    dots[i].SetPosition(Math.Int(W / 2 + (i - 2) * gap - dot_img.GetWidth() / 2), dots_y, 10);
+}
+
+// Ubuntu's logo at the bottom, where Ubuntu's own splash has it: watermark.png is a link to the system's logo
+// (/usr/share/pixmaps/ubuntu-logo-text-dark.png, from base-files), like in Ubuntu's spinner theme; left out if missing
+logo_img = Image("watermark.png");
+if (logo_img) {
+    logo_img = logo_img.Scale(Math.Int(logo_img.GetWidth() * S), Math.Int(logo_img.GetHeight() * S));
+    logo = Sprite(logo_img);
+    logo.SetPosition(Math.Int((W - logo_img.GetWidth()) / 2), Math.Int(H - 41 * S - logo_img.GetHeight()), 10);
+}
+
+// the password field, hidden until asked
+entry_img = scaled("entry.png", 1);
+entry = Sprite(entry_img);
+entry_x = Math.Int((W - entry_img.GetWidth()) / 2);
+entry_y = Math.Int(dots_y - 12 * S);
+entry.SetPosition(entry_x, entry_y, 20);
+entry.SetOpacity(0);
+lock_img = scaled("lock.png", 1);
+lock = Sprite(lock_img);
+lock.SetPosition(Math.Int(entry_x + 16 * S), Math.Int(entry_y + (entry_img.GetHeight() - lock_img.GetHeight()) / 2), 21);
+lock.SetOpacity(0);
+bullet_img = scaled("bullet.png", 1);
+prompt = Sprite();
+prompt.SetZ(21);
+answer = Sprite();
+answer.SetZ(21);
+message = Sprite();
+message.SetZ(30);
+asking = 0;
+bullet_count = 0;
+
+FONT = "Ubuntu " + Math.Int(15 * S);
+FONT_BIG = "Ubuntu " + Math.Int(17 * S);
+
+fun text(sprite, string, font, y, alpha) {
+    img = Image.Text(string, 0.925, 0.922, 1, alpha, font);
+    sprite.SetImage(img);
+    sprite.SetPosition(Math.Int((W - img.GetWidth()) / 2), Math.Int(y), sprite.GetZ());
+    sprite.SetOpacity(1);
+}
+
+t = 0;
+fun refresh() {
+    global.t = t + 1;
+    phase = t / 50 * 0.35;                           // Plymouth refreshes 50 times a second
+    a = 0.55 + 0.45 * Math.Sin(phase);
+    curtain_a.SetOpacity(a);
+    curtain_b.SetOpacity(1.15 - a);
+    curtain_a.SetX(Math.Int(-W * 0.15 + Math.Sin(phase * 0.7) * W * 0.03));
+    curtain_b.SetX(Math.Int(-W * 0.15 - Math.Sin(phase * 0.6) * W * 0.03));
+    for (i = 0; i < 5; i++) {
+        if (asking) {
+            dots[i].SetOpacity(0);
+        } else {
+            wave = Math.Cos(t / 50 * 4 - i * 0.9);
+            if (wave < 0) wave = 0;
+            dots[i].SetOpacity(0.22 + 0.78 * wave * wave);
+        }
+    }
+}
+Plymouth.SetRefreshFunction(refresh);
+
+fun show_field(prompt_text) {
+    global.asking = 1;
+    entry.SetOpacity(1);
+    lock.SetOpacity(1);
+    text(prompt, prompt_text, FONT, entry_y - 34 * S, 0.75);
+}
+
+fun hide_field() {
+    global.asking = 0;
+    entry.SetOpacity(0);
+    lock.SetOpacity(0);
+    prompt.SetOpacity(0);
+    answer.SetOpacity(0);
+    for (i = 0; i < bullet_count; i++)
+        bullets[i].SetOpacity(0);
+}
+
+// an encrypted disk: the passphrase as bullets in the glass field
+fun display_password(prompt_text, count) {
+    if (prompt_text == "") prompt_text = "Hasło do dysku";
+    show_field(prompt_text);
+    answer.SetOpacity(0);
+    shown = Math.Min(count, 22);
+    step = 20 * S;
+    start = W / 2 - (shown - 1) * step / 2;
+    for (i = bullet_count; i < shown; i++)
+        bullets[i] = Sprite(bullet_img);
+    global.bullet_count = Math.Max(shown, bullet_count);
+    for (i = 0; i < bullet_count; i++) {
+        if (i < shown) {
+            bullets[i].SetPosition(Math.Int(start + i * step - bullet_img.GetWidth() / 2),
+                Math.Int(entry_y + (entry_img.GetHeight() - bullet_img.GetHeight()) / 2), 22);
+            bullets[i].SetOpacity(1);
+        } else {
+            bullets[i].SetOpacity(0);
+        }
+    }
+}
+Plymouth.SetDisplayPasswordFunction(display_password);
+
+// any other question: the answer in plain text
+fun display_question(prompt_text, entry_text) {
+    show_field(prompt_text);
+    for (i = 0; i < bullet_count; i++)
+        bullets[i].SetOpacity(0);
+    img = Image.Text(entry_text, 0.925, 0.922, 1, 1, FONT_BIG);
+    answer.SetImage(img);
+    answer.SetPosition(Math.Int((W - img.GetWidth()) / 2), Math.Int(entry_y + (entry_img.GetHeight() - img.GetHeight()) / 2), 22);
+    answer.SetOpacity(1);
+}
+Plymouth.SetDisplayQuestionFunction(display_question);
+
+Plymouth.SetDisplayNormalFunction(hide_field);
+
+// messages (a disk check, updates being installed): one quiet line near the bottom
+fun display_message(string) {
+    text(message, string, FONT, H - 150 * S, 0.7);
+}
+Plymouth.SetMessageFunction(display_message);
+Plymouth.SetHideMessageFunction(fun(string) { message.SetOpacity(0); });

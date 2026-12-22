@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Aurora
+Description=Aurora Theme boot splash: aurora curtains over a night sky, the Aurora mark and pulsing dots
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/aurora
+ScriptFile=/usr/share/plymouth/themes/aurora/aurora.script
