@@ -33,7 +33,7 @@ Requires GNOME Shell 51 (Ubuntu 26.10).
 
 ## Install
 
-    sudo apt install ./linux-gnome-aurora-theme_0.5.11_all.deb
+    sudo apt install ./linux-gnome-aurora-theme_0.5.13_all.deb
 
 Log out and in, then turn on **Aurora Theme** in the Extensions app.
 

@@ -105,17 +105,21 @@ def device(shape, variant, places, p='d'):
 PAGE = 'M62 26h90l54 54v136a16 16 0 0 1-16 16H62a16 16 0 0 1-16-16V42a16 16 0 0 1 16-16Z'
 FOLD = 'M152 26v40a14 14 0 0 0 14 14h40Z'
 BAND = 'M46 192h160v24a16 16 0 0 1-16 16H62a16 16 0 0 1-16-16Z'
+BAND_THIN = 'M46 208h160v8a16 16 0 0 1-16 16H62a16 16 0 0 1-16-16Z'
 
 
-def document(glyph, family, variant, p='m'):
-    """A paper page with a folded corner, an emblem in the family gradient and a band at the foot."""
-    fam = family['light']
+def document(glyph, family, variant, p='m', colours=None, band='full', box=(74, 72, 104)):
+    """A paper page with a folded corner, an emblem in the family gradient and a band at the foot.
+
+    colours: a type's own {'light': [...], 'dark': [...]} gradient. The page is light in both variants, so the dark
+    one is the deeper pair, not a paler one. band 'thin' leaves room for a larger emblem in box (x, y, size)."""
+    fam = colours[variant] if colours else family['light']
     defs = (_grad(f'{p}p', PAPER[variant], 128, 26, 128, 232) + _grad(f'{p}g', [fam[0], fam[-1]], 60, 60, 200, 232)
             + f'<filter id="{p}s" x="-10%" y="-10%" width="120%" height="130%">'
               f'<feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0b0820" flood-opacity="0.30"/></filter>')
     out = (f'<defs>{defs}</defs><g filter="url(#{p}s)"><path d="{PAGE}" fill="url(#{p}p)"/></g>'
-           f'<path d="{BAND}" fill="url(#{p}g)"/>'
+           f'<path d="{BAND_THIN if band == "thin" else BAND}" fill="url(#{p}g)"/>'
            f'<path d="{FOLD}" fill="url(#{p}g)" opacity="0.55"/>')
     if glyph:
-        out += _emblem(glyph, f'url(#{p}g)', f'{p}e', box=(74, 72, 104))
+        out += _emblem(glyph, f'url(#{p}g)', f'{p}e', box=tuple(box))
     return out

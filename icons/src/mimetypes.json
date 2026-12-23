@@ -1,5 +1,5 @@
 {
- "_comment": "File types: a paper page with a folded corner, an emblem (glyph) and a band in a family colour. names: generic names; match: regexes over the installed Papirus mimetype names, tried in this order (first match wins).",
+ "_comment": "File types: a paper page with a folded corner, an emblem (glyph) and a band in a family colour. names: generic names; match: regexes over the installed Papirus mimetype names, tried in this order (first match wins). Optional per type: colours (own light/dark gradient instead of the family one: the page stays light in both variants), band \"thin\", box [x, y, size] for the emblem.",
  "types": [
   {
    "key": "pdf",
@@ -148,8 +148,24 @@
   },
   {
    "key": "audio",
-   "glyph": "note",
-   "family": "rose",
+   "glyph": "wave",
+   "family": "ocean",
+   "colours": {
+    "light": [
+     "#06b6d4",
+     "#0e7490"
+    ],
+    "dark": [
+     "#0891b2",
+     "#155e75"
+    ]
+   },
+   "band": "thin",
+   "box": [
+    64,
+    74,
+    128
+   ],
    "names": [
     "audio-x-generic"
    ],

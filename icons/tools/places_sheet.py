@@ -25,7 +25,9 @@ def main():
     if what == 'files':
         palette = load()[0]
         items = [(d['names'][0], lambda v, p, d=d: device(d['shape'], v, places, p)) for d in load_json('devices.json')['devices']]
-        items += [(t['key'], lambda v, p, t=t: document(glyphs.get(t['glyph']), palette['families'][t['family']], v, p))
+        items += [(t['key'], lambda v, p, t=t: document(glyphs.get(t['glyph']), palette['families'][t['family']], v, p,
+                                                            colours=t.get('colours'), band=t.get('band', 'full'),
+                                                            box=t.get('box', (74, 72, 104))))
                   for t in load_json('mimetypes.json')['types']]
     cols, cw, ch = 10, 150, 170
     rows = (len(items) + cols - 1) // cols

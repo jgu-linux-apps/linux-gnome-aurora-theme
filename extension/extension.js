@@ -221,7 +221,7 @@ export default class AuroraTheme extends Extension {
             // the login screen takes the light/dark choice of the last person who used the computer
             // everything else follows the system style, the Shell and the dock as the apps (GTK does);
             // dark is the navy-violet one, or black when that is picked in the settings
-            const system = Main.getStyleVariant() === 'light' ? 'light' : 'dark';
+            const system = this._systemStyle();
             const tone = system === 'dark' && !this._greeter && this._settings.get_string('dark-variant') === 'black' ? 'black' : system;
             const variant = this._loginData?.variant ?? tone;
             const dark = variant !== 'light';
@@ -252,6 +252,16 @@ export default class AuroraTheme extends Extension {
             this._tray?.schedule();
             this._loginShare?.sync();
         });
+    }
+
+    // the light/dark style the apps (GTK, libadwaita) and GNOME Settings show. The Shell itself reads the "default"
+    // style as dark, but Settings calls it light and Night Theme Switcher sets it for the day: here it is light, so
+    // the Shell, the dock, the apps and the icons switch together. The login screen keeps the Shell's own reading.
+    _systemStyle() {
+        const {colorScheme, shellColorScheme} = St.Settings.get();
+        if (this._greeter || shellColorScheme === 'prefer-light' || shellColorScheme === 'prefer-dark')
+            return Main.getStyleVariant() === 'light' ? 'light' : 'dark';
+        return colorScheme === St.SystemColorScheme.PREFER_DARK ? 'dark' : 'light';
     }
 
     _loadDockSheet(file) {

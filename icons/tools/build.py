@@ -240,7 +240,9 @@ def write_mimetypes(where, variant, palette, glyphs, taken, use_papirus):
             if any(re.search(m, n) for m in t['match']):
                 names[t['key']].append(n)
                 break
-    items = [(names[t['key']], document(glyphs.get(t['glyph']), palette['families'][t['family']], variant)) for t in types]
+    items = [(names[t['key']], document(glyphs.get(t['glyph']), palette['families'][t['family']], variant,
+                                        colours=t.get('colours'), band=t.get('band', 'full'),
+                                        box=t.get('box', (74, 72, 104)))) for t in types]
     before = len(taken)
     count = write_group(where, items, taken)
     return count, len(taken) - before
