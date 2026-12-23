@@ -90,10 +90,10 @@ Requires **GNOME Shell 51** (Ubuntu 26.10). The interface is in English, and in 
 
 ## Install
 
-Download `linux-gnome-aurora-theme_0.5.14_all.deb` and install it:
+Download `linux-gnome-aurora-theme_0.6.0_all.deb` and install it:
 
 ```bash
-sudo apt install ./linux-gnome-aurora-theme_0.5.14_all.deb
+sudo apt install ./linux-gnome-aurora-theme_0.6.0_all.deb
 ```
 
 Log out and back in (needed on Wayland). Then turn on **Aurora Theme** in the Extensions app.
