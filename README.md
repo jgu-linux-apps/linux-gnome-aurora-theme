@@ -1,155 +1,279 @@
 # Aurora Theme for GNOME Shell
 
-The Aurora look of the JGu Linux Apps series for the whole GNOME Shell on Ubuntu: blurred navy-violet glass in dark
-mode (or near-black glass, as an option), muted lavender glass in light mode.
+Frosted glass for the whole GNOME desktop on Ubuntu, in the Aurora look of the JGu Linux Apps series. Dark mode is
+blurred navy-violet glass, or near-black glass if you prefer. Light mode is muted lavender glass. Both switch
+together with the system's light/dark style.
 
-- Top bar, calendar and notifications, Quick Settings, all right-click menus of the Shell, notification banners,
-  volume and brightness pop-ups, Alt+Tab, dialogs, the screenshot tool, search and the app grid
-- Follows the system light/dark setting live, also with a menu open
-- Matches the [Dhruva](https://github.com/narkagni/dhruva) dock and its menus when it is in use
-- GTK 4 / libadwaita apps (Files, Calculator, Settings, Text Editor…) get the same glass, with a real blur of what
-  is behind the window, and their right-click menus too; selected rows are a soft navy
-- Settings (Extensions app → Aurora Theme): blur, the look in apps and the Aurora icons, each on or off (all on by default),
-  and the dark style: violet (the default) or near black
-- Lock screen in the same style: a large clock at the top, notifications under it, the user and the password field at
-  the bottom; the wallpaper is smoked behind the clock and blurred behind the password field (only the look changes:
-  unlocking stays the Shell's own, and any error brings back the stock lock screen)
-- Old X11 tray icons (shown by the AppIndicator extension) get the panel's real colour behind them, also after a
-  light/dark switch
-- Login screen (GDM) in the same style, when turned on (see below): a large clock, the users in a row at the bottom,
-  your wallpaper smoked behind them and blurred behind the password field
-- Aurora icons (Aurora-Icons-Dark and Aurora-Icons-Light, in the package): app, folder, device and file type icons
-  without rims, switched together with light/dark; icons not drawn yet come from Papirus (see `icons/`)
-- Eleven Aurora wallpapers (three in the theme's violet, three quiet neutral scenes, five real photographs: auroras,
-  snow-lit fjords), each a light and a dark version, in Settings →
-  Appearance; the picture switches together with light/dark (see below)
-- Aurora boot splash, when turned on (see below): aurora curtains over a night sky, the Aurora mark and pulsing dots
-  instead of the maker's logo and the spinner, with Ubuntu's logo kept at the bottom (a link to the system's own
-  file); a glass field if the disk asks for a passphrase
-- Not changed: older GTK 3 apps get the colours only partly (libhandy apps such as
-  Disks keep their own)
+![The top bar, calendar and notifications in dark and light](docs/screenshots/shell-dark-light.jpg)
 
-Requires GNOME Shell 51 (Ubuntu 26.10).
+It covers the top bar, menus, Quick Settings, notifications, the lock and login screens, the boot splash, GTK apps,
+icons and wallpapers, so the whole system looks like one piece. No Shell file is replaced, and turning the extension
+off brings back the previous look at once.
+
+Requires **GNOME Shell 51** (Ubuntu 26.10). The interface is in English, and in Polish on a Polish system.
+
+## Contents
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Install](#install)
+- [Settings](#settings)
+- [Light and dark](#light-and-dark)
+- [Wallpapers](#wallpapers)
+- [Login screen](#login-screen)
+- [Boot splash](#boot-splash)
+- [Go back and uninstall](#go-back-and-uninstall)
+- [How it works](#how-it-works)
+- [Development](#development)
+- [Credits](#credits)
+- [Licence](#licence)
+
+## Features
+
+**The Shell**
+
+- The top bar is frosted glass that shows the blurred wallpaper.
+- These Shell surfaces are themed:
+  - the calendar and notifications, Quick Settings and every right-click menu;
+  - notification banners and the volume and brightness pop-ups;
+  - Alt+Tab, dialogs, the screenshot tool, search and the app grid.
+- Changes between light and dark happen live, even while a menu is open.
+- The [Dhruva](https://github.com/narkagni/dhruva) dock and its menus match the theme when it is in use.
+- Old X11 tray icons, shown by the AppIndicator extension, get the panel's real colour behind them.
+
+**Apps**
+
+- GTK 4 and libadwaita apps get the same glass, with a real blur of what is behind the window. This covers Files,
+  Calculator, Settings, Text Editor and others.
+- Their right-click menus are themed too, and selected rows are a soft navy.
+- Older GTK 3 apps get the colours only partly. libhandy apps such as Disks keep their own look.
+
+**Lock and login**
+
+- **Lock screen:** a large clock at the top and notifications under it. The user and the password field are at the
+  bottom. The wallpaper is smoked behind the clock and blurred behind the password field.
+- **Login screen (GDM):** the same style, with a large clock and the users in a row at the bottom.
+- Only the look changes on both screens. Unlocking and logging in stay GNOME's own. If anything goes wrong, the stock
+  screen comes back.
+
+**Boot splash (Plymouth)**
+
+- Aurora curtains over a night sky, with the Aurora mark and pulsing dots.
+- Ubuntu's logo stays at the bottom.
+- If the disk asks for a passphrase, it shows a glass field.
+- It is off until you turn it on.
+
+**Aurora Icons**
+
+- Two icon themes are included: Aurora-Icons-Dark and Aurora-Icons-Light. They switch together with light/dark.
+- They cover app, folder, device and file-type icons, without rims.
+- Every app name in Papirus's list has an Aurora icon. See [icons/README.md](icons/README.md).
+
+**Wallpapers**
+
+- Eleven Aurora wallpapers at 3840×2160. Each has a light and a dark version.
+- They change together with light/dark.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![GTK apps as glass over a photo wallpaper](docs/screenshots/apps-glass.jpg) | ![A desktop right-click menu in dark mode](docs/screenshots/menus-dark.jpg) |
+| GTK apps as frosted glass | Menus in dark mode |
+| ![The lock screen with a large clock and notifications](docs/screenshots/lock-screen.jpg) | ![The Aurora boot splash](docs/screenshots/boot-splash.jpg) |
+| Lock screen | Boot splash |
+
+![The near-black dark style with a graphite accent](mockups/black-accents-0.5.11.jpg)
+*The optional near-black dark style.*
+
+![Aurora Icons for apps](icons/docs/preview-apps.png)
 
 ## Install
 
-    sudo apt install ./linux-gnome-aurora-theme_0.5.14_all.deb
-
-Log out and in, then turn on **Aurora Theme** in the Extensions app.
-
-## Go back
-
-Turn **Aurora Theme** off: the previous look returns at once, the dock's colours and the apps' theme too. Do this before removing the
-package. If the desktop does not respond, press Ctrl+Alt+F3, log in and run
-`gnome-extensions disable gnome-aurora-theme@jgu`.
-
-## How it works
-
-The extension reads the stylesheet of the installed Shell theme (Yaru), changes only its colours and adds the glass
-surfaces on top, so no Shell file is replaced. The result is kept in `~/.cache/gnome-aurora-theme`. The dock's own
-colours are saved in `~/.config/gnome-aurora-theme` before they are changed.
-
-For apps, `~/.config/gtk-4.0/gtk.css` is moved aside to `~/.config/gnome-aurora-theme/` and replaced by a short file
-that imports the stylesheets of the extension; GTK 3 apps get the `Aurora` / `Aurora-dark` theme, made in
-`~/.local/share/themes` from the installed Yaru. Both are put back when the extension is turned off.
-
-The icon theme is set to Aurora-Icons-Dark or -Light to match the mode; the one chosen before is kept in
-`~/.config/gnome-aurora-theme/icon-theme-before` and comes back when the extension or the icons switch is turned off.
-Picking another icon theme yourself turns the switch off and keeps your choice.
-
-## Wallpapers
-
-Eleven wallpapers, 3840×2160. Three are drawn from code in the theme's colours: Aurora, Aurora Waves and Aurora Fjord.
-Three are quiet, desaturated scenes drawn from code, on which the violet glass stands out instead of blending in, each
-one place by day (light) and by moonlight (dark): Aurora Dunes, Aurora Ridges and Aurora Tide. Five are real
-photographs from Wikimedia Commons in greens, golds and blues (never violet), each graded into a light and a dark
-version of the same place, with the light one's brightness capped so it does not glare: Aurora Hebgen Lake, Aurora
-Bear Lake and Aurora Abisko (northern lights; by night for dark, a soft hazy dawn for light), Aurora Øksfjord (low
-sun over a fjord; turned into a cool night for dark) and Aurora Brofjord (moon over a fjord at blue hour). They are
-installed in
-`/usr/share/backgrounds/aurora-theme` and listed in Settings → Appearance; each entry holds a light and a dark
-picture and GNOME shows the one that matches the system style. Aurora Waves is the default wallpaper (a gsettings
-override, `50_linux-gnome-aurora-theme.gschema.override`): it shows for anyone who has not picked a wallpaper yet,
-and a wallpaper you picked yourself stays.
-
-`python3 tools/wallpapers/make_wallpapers.py` (the violet ones), `python3 tools/wallpapers/make_scenes.py` (the
-scenes) and `python3 tools/wallpapers/make_photos.py --fetch` (the photos; `--fetch` downloads the originals, about
-25 MB, into `~/.cache/aurora-theme-photos`) make them again into `wallpapers/` (numpy, scipy and Pillow; `--width 960
---sheet --out DIR` for a quick preview sheet; the scenes' and photos' sheets show each pair under a mock Aurora panel
-and dock).
-
-Photo credits (the photo wallpapers keep these licences, not the theme's licence; the graded versions of the CC BY-SA
-photos are CC BY-SA 4.0 too; also in `wallpapers/CREDITS` and the package's copyright file):
-
-- Aurora Hebgen Lake: "Aurora borealis at Earthquake Lake", Ellen Butler, USDA Forest Service, Northern Region,
-  public domain
-- Aurora Bear Lake: "The Aurora Borealis or Northern Lights shine above Bear Lake in Alaska", SSgt Joshua Strang,
-  U.S. Air Force, public domain
-- Aurora Abisko: "Aurora in Abisko near Torneträsk", Pavel.shyshkouski, CC BY-SA 4.0
-- Aurora Øksfjord: "Low sunlight at Øksfjorden in Loppa, Troms og Finnmark, Norway, 2022 August", Ximonic (Simo
-  Räsänen), CC BY-SA 4.0
-- Aurora Brofjord: "Moon and clouds over Brofjorden 2", W.carter, CC0
-
-## Development
-
-`tools/nested/run.sh OUTDIR WALLPAPER` opens every surface in an isolated headless GNOME Shell and takes screenshots
-(`PART=a|b`, `COLOR_SCHEME=prefer-light`).
-`packaging/build.sh` builds the package into `dist/`.
-
-## Login screen
-
-The login screen runs as the system user `gdm`, which cannot read your home folder. So while the theme is on, your
-session leaves a copy of your wallpaper and your light/dark choice in `/var/lib/gnome-aurora-theme/login` (a folder the
-package makes: anyone can add their own files there, nobody can list or change someone else's). The login screen shows
-the newest copy, and only files owned by the person they are named after.
-
-The package turns the Aurora login screen on by itself when it is installed or updated (it takes effect the next time
-the login screen starts, e.g. after logging out). Turn it off or on again with:
+Download `linux-gnome-aurora-theme_0.5.14_all.deb` and install it:
 
 ```bash
-sudo gnome-aurora-theme-login disable
-sudo gnome-aurora-theme-login enable
+sudo apt install ./linux-gnome-aurora-theme_0.5.14_all.deb
 ```
 
-`enable` adds one settings file for GDM (`/usr/share/gdm/dconf/95-gnome-aurora-theme`); `disable` and removing the
-package take it away. `disable` is remembered (`/var/lib/gnome-aurora-theme/login-off`), so updates do not turn it
-back on. If the login screen ever misbehaves, switch to a text console (Ctrl+Alt+F3), log in there and run the
-`disable` command. Logging in itself stays GNOME's own: only the look changes, and any error brings back the stock
-login screen.
+Log out and back in (needed on Wayland). Then turn on **Aurora Theme** in the Extensions app.
 
-## Boot splash
+## Settings
 
-The splash shown while the computer starts (Plymouth) lives in the initramfs, so changing it means rebuilding the
-initramfs. The package only adds Aurora to the list of splashes (`/usr/share/plymouth/themes/aurora`, at a lower
-priority than Ubuntu's own), so nothing changes until you turn it on:
+Open the Extensions app and choose **Aurora Theme** → Settings. Every switch is on by default.
 
-```bash
-sudo gnome-aurora-theme-boot enable
-sudo gnome-aurora-theme-boot disable
-gnome-aurora-theme-boot status
-```
-
-`enable` writes down the splash in use and whether the system picked it by itself
-(`/var/lib/gnome-aurora-theme/boot-previous`), keeps one copy of the running kernel's initramfs
-(`/boot/initrd.img-VERSION.before-aurora`, made once, never overwritten), selects Aurora with update-alternatives and
-runs `update-initramfs -u -k all`. `disable` puts back exactly the splash from before and rebuilds again. Removing the
-package does the same if Aurora is still selected; updating it while Aurora is selected rebuilds the initramfs too.
-
-If the start ever looks wrong: the splash cannot stop the computer from starting (without it Plymouth shows text).
-In GRUB (hold Shift or press Esc while starting) press `e`, delete the word `splash` from the line that starts with
-`linux`, start with Ctrl+X, log in and run `sudo gnome-aurora-theme-boot disable`. If a rebuilt initramfs itself
-ever failed, add `.before-aurora` to the end of the `initrd` line in the same editor to start from the saved copy.
-
-`python3 tools/boot/make_plymouth.py` draws the splash's images into `plymouth/aurora/`.
+| Setting | What it does |
+|---|---|
+| **Blur** | Blurs what is behind the top bar, menus, pop-ups and app windows. Off: the same colours, nearly solid. |
+| **Theme apps too** | Gives Files, Calculator, Settings and other GTK apps the Aurora colours as well. |
+| **Aurora icons** | Uses Aurora-Icons-Dark or -Light to match the mode. Off: the icons you chose before come back. |
+| **Dark style** | **Violet** (the default) or **Near black**. Light mode stays the same. |
 
 ## Light and dark
 
-The Shell, the dock, apps, icons and the wallpaper always follow the system's light/dark style together. Picking
-**Aurora-Light** or **Aurora-Dark** as the Shell theme in Tweaks (needs the User Themes extension) is a shortcut that
-switches the system style to light or dark; after that everything follows the system style again, also when it is
-switched elsewhere (Quick Settings, Settings, a night switcher).
+The Shell, the dock, apps, icons and the wallpaper always follow the system's light/dark style together. It does not
+matter where the style is switched: Quick Settings, Settings or a night-light switcher extension.
 
-**Dark style** in the settings chooses what dark mode looks like: **Violet**, the navy-violet glass (the default), or
-**Near black**, near-black glass with neutral greys and a graphite (silver) accent, closer to macOS dark mode. It
-changes the Shell, the dock, GTK apps (Aurora-black for GTK 3), the lock screen and the login screen, live. Light
-mode stays the same, and dark mode still comes and goes with the system style.
+**Dark style** chooses what dark mode looks like:
+
+- **Violet** is the navy-violet glass. It is the default.
+- **Near black** is near-black glass with neutral greys and a graphite (silver) accent, closer to macOS dark mode.
+
+The choice applies live to the Shell, the dock, GTK apps (Aurora-black for GTK 3), the lock screen and the login
+screen.
+
+In Tweaks (needs the User Themes extension), picking **Aurora-Light** or **Aurora-Dark** as the Shell theme is a
+shortcut: it switches the system style to light or dark. After that, everything follows the system style again.
+
+## Wallpapers
+
+![The photo wallpapers, light and dark](mockups/wallpapers-photos.jpg)
+
+The eleven wallpapers come in three groups:
+
+- **Drawn in the theme's colours:** Aurora, Aurora Waves and Aurora Fjord.
+- **Quiet scenes:** Aurora Dunes, Aurora Ridges and Aurora Tide. These are desaturated scenes drawn from code, so the
+  violet glass stands out instead of blending in. Each shows one place by day (light) and by moonlight (dark).
+- **Photographs** from Wikimedia Commons in greens, golds and blues: Aurora Hebgen Lake, Aurora Bear Lake, Aurora
+  Abisko, Aurora Øksfjord and Aurora Brofjord. Each photo is graded into a light and a dark version of the same place.
+  The light version's brightness is capped so it does not glare.
+
+They are installed in `/usr/share/backgrounds/aurora-theme` and listed in Settings → Appearance. GNOME shows the
+picture that matches the system style.
+
+Aurora Waves is the default wallpaper for anyone who has not picked one yet. It is set by a gsettings override,
+`50_linux-gnome-aurora-theme.gschema.override`. A wallpaper you picked yourself stays.
+
+## Login screen
+
+The package turns the Aurora login screen on when it is installed or updated. It takes effect the next time the login
+screen starts, for example after you log out. Turn it off or on again with:
+
+```bash
+sudo gnome-aurora-theme-login disable
+```
+
+```bash
+sudo gnome-aurora-theme-login enable
+```
+
+- `enable` adds one settings file for GDM: `/usr/share/gdm/dconf/95-gnome-aurora-theme`.
+- `disable` removes it, and so does removing the package.
+- `disable` is remembered in `/var/lib/gnome-aurora-theme/login-off`, so updates do not turn the login screen back on.
+
+The login screen runs as the system user `gdm`, which cannot read your home folder. So while the theme is on, your
+session leaves a copy of your wallpaper and your light/dark choice in `/var/lib/gnome-aurora-theme/login`. The package
+makes that folder so that anyone can add their own files there, but nobody can list or change someone else's. The
+login screen shows the newest copy, and only files owned by the person they are named after.
+
+## Boot splash
+
+The boot splash (Plymouth) lives in the initramfs, so changing it means rebuilding the initramfs. The package only
+adds Aurora to the list of splashes, at a lower priority than Ubuntu's own
+(`/usr/share/plymouth/themes/aurora`). Nothing changes until you turn it on:
+
+```bash
+sudo gnome-aurora-theme-boot enable
+```
+
+```bash
+sudo gnome-aurora-theme-boot disable
+```
+
+```bash
+gnome-aurora-theme-boot status
+```
+
+`enable` does four things:
+
+1. It notes the splash in use, and whether the system picked it by itself, in
+   `/var/lib/gnome-aurora-theme/boot-previous`.
+2. It keeps one copy of the running kernel's initramfs as `/boot/initrd.img-VERSION.before-aurora`. The copy is made
+   once and never overwritten.
+3. It selects Aurora with `update-alternatives`.
+4. It runs `update-initramfs -u -k all`.
+
+`disable` puts back exactly the splash you had before and rebuilds again. Removing the package does the same if
+Aurora is still selected. Updating the package while Aurora is selected rebuilds the initramfs too.
+
+**If the start ever looks wrong:** the splash cannot stop the computer from starting. Without it, Plymouth shows text.
+
+1. In GRUB (hold Shift or press Esc while the computer starts), press `e`.
+2. Delete the word `splash` from the line that starts with `linux`, and start with Ctrl+X.
+3. Log in and run `sudo gnome-aurora-theme-boot disable`.
+
+If a rebuilt initramfs itself ever fails, add `.before-aurora` to the end of the `initrd` line in the same editor.
+The computer then starts from the saved copy.
+
+## Go back and uninstall
+
+Turn **Aurora Theme** off in the Extensions app. The previous look returns at once, including the dock's colours, the
+apps' theme and your icon theme. Do this before you remove the package.
+
+If the desktop does not respond, press Ctrl+Alt+F3, log in on the text console and run:
+
+```bash
+gnome-extensions disable gnome-aurora-theme@jgu
+```
+
+Then remove the package:
+
+```bash
+sudo apt remove linux-gnome-aurora-theme
+```
+
+## How it works
+
+- **Shell:** the extension reads the stylesheet of the installed Shell theme (Yaru) and changes only its colours. It
+  then adds the glass surfaces on top. No Shell file is replaced. The result is kept in `~/.cache/gnome-aurora-theme`.
+- **Dock:** the dock's own colours are saved in `~/.config/gnome-aurora-theme` before they are changed.
+- **GTK 4 apps:** `~/.config/gtk-4.0/gtk.css` is moved aside to `~/.config/gnome-aurora-theme/`. A short file takes its
+  place and imports the extension's stylesheets.
+- **GTK 3 apps:** they get the `Aurora` / `Aurora-dark` theme, which is made in `~/.local/share/themes` from the
+  installed Yaru.
+- **Icons:** the icon theme is set to Aurora-Icons-Dark or -Light to match the mode. The theme you used before is kept
+  in `~/.config/gnome-aurora-theme/icon-theme-before`. It comes back when the extension or the icons switch is turned
+  off. If you pick another icon theme yourself, the switch turns off and your choice stays.
+
+Everything is put back when the extension is turned off.
+
+## Development
+
+| Command | What it does |
+|---|---|
+| `packaging/build.sh` | Builds the package into `dist/` |
+| `tools/nested/run.sh OUTDIR WALLPAPER` | Opens every surface in an isolated headless GNOME Shell and takes screenshots (`PART=a\|b`, `COLOR_SCHEME=prefer-light`) |
+| `python3 icons/tools/build.py` | Builds both Aurora icon themes (see [icons/README.md](icons/README.md)) |
+| `python3 tools/boot/make_plymouth.py` | Draws the boot splash images into `plymouth/aurora/` |
+| `python3 tools/wallpapers/make_wallpapers.py` | Draws the violet wallpapers into `wallpapers/` |
+| `python3 tools/wallpapers/make_scenes.py` | Draws the quiet scenes into `wallpapers/` |
+| `python3 tools/wallpapers/make_photos.py --fetch` | Grades the photo wallpapers. `--fetch` downloads the originals, about 25 MB, into `~/.cache/aurora-theme-photos` |
+
+The wallpaper scripts need numpy, scipy and Pillow. Add `--width 960 --sheet --out DIR` for a quick preview sheet.
+For the scenes and photos, the sheet shows each pair under a mock Aurora panel and dock.
+
+## Credits
+
+Made by JGu, supported by Claude.
+
+The photo wallpapers keep the licences of their photographs, not the theme's licence. The graded versions of the
+CC BY-SA photos are CC BY-SA 4.0 too. The credits are also in `wallpapers/CREDITS` and in the package's copyright file.
+
+| Wallpaper | Photo | Author | Licence |
+|---|---|---|---|
+| Aurora Hebgen Lake | "Aurora borealis at Earthquake Lake" | Ellen Butler, USDA Forest Service, Northern Region | Public domain |
+| Aurora Bear Lake | "The Aurora Borealis or Northern Lights shine above Bear Lake in Alaska" | SSgt Joshua Strang, U.S. Air Force | Public domain |
+| Aurora Abisko | "Aurora in Abisko near Torneträsk" | Pavel.shyshkouski | CC BY-SA 4.0 |
+| Aurora Øksfjord | "Low sunlight at Øksfjorden in Loppa, Troms og Finnmark, Norway, 2022 August" | Ximonic (Simo Räsänen) | CC BY-SA 4.0 |
+| Aurora Brofjord | "Moon and clouds over Brofjorden 2" | W.carter | CC0 |
+
+The theme builds on GNOME Shell and the Yaru theme. Papirus provides the list of app icon names, and its small symbolic
+icons are still used for toolbars and panels.
+
+Aurora Theme is unofficial. It is not affiliated with or endorsed by the GNOME Foundation or Canonical. Brand logos
+in Aurora Icons belong to their owners and are used only to identify their apps.
+
+## Licence
+
+Freeware, no modifications: you may use the theme and share it unchanged, free of charge. See [LICENSE](LICENSE). The
+photo wallpapers keep their own licences (see [Credits](#credits)).
