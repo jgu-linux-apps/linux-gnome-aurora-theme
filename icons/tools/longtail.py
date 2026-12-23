@@ -27,7 +27,8 @@ def words(name):
 def letter(names):
     """The letter of a group: from its most readable name (no reverse-DNS, no Steam number)."""
     def score(n):
-        return (n.startswith(('steam_icon_', 'lutris_')), n.count('.'), len(n))
+        # the name itself breaks ties: a set's order changes with Python's hash seed, so the build would not repeat
+        return (n.startswith(('steam_icon_', 'lutris_')), n.count('.'), len(n), n)
     for n in sorted(names, key=score):
         for w in words(n.replace('distributor-logo-', '')):
             if w not in SKIP and not w.isdigit() or (w.isdigit() and len(w) < 3 and w != '0' * len(w)):
@@ -42,7 +43,7 @@ def groups(papirus_apps):
     for f in papirus_apps.iterdir():
         if f.suffix == '.svg':
             by_file.setdefault(os.path.realpath(f), set()).add(f.stem)
-    return list(by_file.values())
+    return [by_file[k] for k in sorted(by_file)]
 
 
 def plan(papirus_apps, taken):
