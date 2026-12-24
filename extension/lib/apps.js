@@ -5,6 +5,7 @@
 // What was there before is moved aside and put back by restoreApps().
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import * as Config from 'resource:///org/gnome/shell/misc/config.js';
 
 import {recolorAll} from './recolor.js';
 
@@ -38,6 +39,12 @@ const isOurs = file => {
     }
 };
 
+// GTK blurs what is behind a window only through the compositor's background effect (Wayland ext-background-effect),
+// which GNOME 51's Mutter brings together with GTK 4.24. Without it a see-through window would only show the windows
+// behind it, sharp, so on GNOME 50 the glass of apps is a little more solid (gtk-4-frost.css); the Shell's own glass
+// keeps its blur.
+const COMPOSITOR_BLUR = parseInt(Config.PACKAGE_VERSION) >= 51;
+
 function applyGtk4(extensionPath, variant, blur) {
     const css = gtk4Css();
     if (exists(css) && !isOurs(css)) {
@@ -48,7 +55,8 @@ function applyGtk4(extensionPath, variant, blur) {
     // the black variant: its own named colours, and its colours laid over the dark ones of gtk-4.css
     const black = variant === 'black';
     const text = `${MARK}\n${sheet(`colors-${variant}.css`)}${sheet('gtk-4.css')}${black ? sheet('gtk-4-black.css') : ''}` +
-        `${blur ? '' : sheet('gtk-4-solid.css')}${blur || !black ? '' : sheet('gtk-4-black-solid.css')}`;
+        `${blur ? '' : sheet('gtk-4-solid.css')}${blur || !black ? '' : sheet('gtk-4-black-solid.css')}` +
+        `${blur && !COMPOSITOR_BLUR ? sheet('gtk-4-frost.css') + (black ? sheet('gtk-4-black-frost.css') : '') : ''}`;
     if (!isOurs(css) || read(css) !== text)                 // apps reload their style on every change
         write(css, text);
 }
@@ -69,6 +77,7 @@ function makeGtk3(name, tone) {
         link.make_symbolic_link(from.get_path(), null);
     return true;
 }
+
 
 export function applyApps(extensionPath, variant, blur = true) {
     applyGtk4(extensionPath, variant, blur);

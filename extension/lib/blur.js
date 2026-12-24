@@ -12,6 +12,10 @@ import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const RADIUS = 52;
+// Mutter 51 draws a clone of an actor without a size of its own (the window group and the overview group are 0 x 0) at
+// its natural size, and brought Clutter.Clone.get_source_transform with that change. Mutter 50 divides by the size and
+// draws nothing, so there every window gets a clone of its own.
+const WHOLE_GROUP_CLONES = typeof Clutter.Clone.prototype.get_source_transform === 'function';
 const PAD = RADIUS;      // extra blurred area around the surface, so its edges do not fade
 
 function float(number) {
@@ -21,64 +25,86 @@ function float(number) {
     return value;
 }
 
+// A custom effect that runs a piece of GLSL on what the actor draws. GNOME Shell 51 takes it from
+// Clutter.ShaderEffect as a Cogl snippet; GNOME Shell 50's Clutter.ShaderEffect has no such hook and the same snippet goes
+// through Shell.GLSLEffect instead, which 51 removed. Which one is used depends only on what this Shell has.
+function glslEffect(name, declarations, code) {
+    if (Shell.GLSLEffect) {
+        return GObject.registerClass({GTypeName: name}, class extends Shell.GLSLEffect {
+            vfunc_build_pipeline() {
+                this.add_glsl_snippet(Cogl.SnippetHook.FRAGMENT, declarations, code, false);
+            }
+
+            setUniform(uniform, number) {
+                this.set_uniform_float(this.get_uniform_location(uniform), 1, [number]);
+            }
+        });
+    }
+    return GObject.registerClass({GTypeName: name}, class extends Clutter.ShaderEffect {
+        vfunc_get_static_snippet() {
+            return Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT, declarations, code);
+        }
+
+        setUniform(uniform, number) {
+            this.set_uniform_value(uniform, float(number));
+        }
+    });
+}
+
+const RoundedCornersBase = glslEffect('AuroraThemeRoundedCornersBase', `
+    uniform float au_width;
+    uniform float au_height;
+    uniform float au_target_width;
+    uniform float au_target_height;
+    uniform float au_radius;
+`, `
+    vec2 au_half = vec2(au_width, au_height) * 0.5;
+    vec2 au_pos = abs((cogl_tex_coord0_in.xy - vec2(0.5)) * vec2(au_target_width, au_target_height));
+    vec2 au_q = au_pos - au_half + vec2(au_radius);
+    float au_dist = length(max(au_q, 0.0)) + min(max(au_q.x, au_q.y), 0.0) - au_radius;
+    cogl_color_out *= clamp(-au_dist, 0.0, 1.0);
+`);
+
 const RoundedCorners = GObject.registerClass({
     GTypeName: 'AuroraThemeRoundedCorners',
-}, class RoundedCorners extends Clutter.ShaderEffect {
-    vfunc_get_static_snippet() {
-        return Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT, `
-            uniform float au_width;
-            uniform float au_height;
-            uniform float au_target_width;
-            uniform float au_target_height;
-            uniform float au_radius;
-        `, `
-            vec2 au_half = vec2(au_width, au_height) * 0.5;
-            vec2 au_pos = abs((cogl_tex_coord0_in.xy - vec2(0.5)) * vec2(au_target_width, au_target_height));
-            vec2 au_q = au_pos - au_half + vec2(au_radius);
-            float au_dist = length(max(au_q, 0.0)) + min(max(au_q.x, au_q.y), 0.0) - au_radius;
-            cogl_color_out *= clamp(-au_dist, 0.0, 1.0);
-        `);
-    }
-
+}, class RoundedCorners extends RoundedCornersBase {
     // the texture an effect draws from is a few pixels larger than the actor
     vfunc_paint_target(...args) {
         const [ok, width, height] = this.get_target_size();
         if (ok) {
-            this.set_uniform_value('au_target_width', float(width));
-            this.set_uniform_value('au_target_height', float(height));
+            this.setUniform('au_target_width', width);
+            this.setUniform('au_target_height', height);
         }
         super.vfunc_paint_target(...args);
     }
 
     setShape(width, height, radius) {
-        this.set_uniform_value('au_width', float(width));
-        this.set_uniform_value('au_height', float(height));
-        this.set_uniform_value('au_radius', float(Math.min(radius, width / 2, height / 2)));
+        this.setUniform('au_width', width);
+        this.setUniform('au_height', height);
+        this.setUniform('au_radius', Math.min(radius, width / 2, height / 2));
     }
 });
 
 // the macOS "vibrancy" of the top bar: the blurred wallpaper a little more colourful and veiled in white, so the glass
 // shows even over an even, dark sky, where a blur alone changes nothing
+const VibrancyBase = glslEffect('AuroraThemeVibrancyBase', `
+    uniform float au_frost;
+    uniform float au_saturation;
+`, `
+    float au_a = max(cogl_color_out.a, 0.0001);
+    vec3 au_rgb = cogl_color_out.rgb / au_a;
+    float au_grey = dot(au_rgb, vec3(0.2126, 0.7152, 0.0722));
+    au_rgb = clamp(mix(vec3(au_grey), au_rgb, au_saturation), 0.0, 1.0);
+    au_rgb = mix(au_rgb, vec3(1.0), au_frost);
+    cogl_color_out.rgb = au_rgb * au_a;
+`);
+
 const Vibrancy = GObject.registerClass({
     GTypeName: 'AuroraThemeVibrancy',
-}, class Vibrancy extends Clutter.ShaderEffect {
-    vfunc_get_static_snippet() {
-        return Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT, `
-            uniform float au_frost;
-            uniform float au_saturation;
-        `, `
-            float au_a = max(cogl_color_out.a, 0.0001);
-            vec3 au_rgb = cogl_color_out.rgb / au_a;
-            float au_grey = dot(au_rgb, vec3(0.2126, 0.7152, 0.0722));
-            au_rgb = clamp(mix(vec3(au_grey), au_rgb, au_saturation), 0.0, 1.0);
-            au_rgb = mix(au_rgb, vec3(1.0), au_frost);
-            cogl_color_out.rgb = au_rgb * au_a;
-        `);
-    }
-
+}, class Vibrancy extends VibrancyBase {
     set(frost, saturation) {
-        this.set_uniform_value('au_frost', float(frost));
-        this.set_uniform_value('au_saturation', float(saturation));
+        this.setUniform('au_frost', frost);
+        this.setUniform('au_saturation', saturation);
         this.queue_repaint();
     }
 });
@@ -102,10 +128,13 @@ export const Blur = GObject.registerClass({
         const sources = wallpaperOnly
             ? [Main.layoutManager._backgroundGroup]
             : [global.window_group, Main.layoutManager.overviewGroup];
-        this._clones = sources.map(source => {
-            const clone = new Clutter.Clone({source});
-            this._blurred.add_child(clone);
-            return clone;
+        // one holder per source; it holds a clone of the source, or with Mutter 50 of each of its children
+        this._holders = sources.map(source => {
+            const holder = new Clutter.Actor();
+            holder._auroraSource = source;
+            holder._auroraClones = new Map();
+            this._blurred.add_child(holder);
+            return holder;
         });
         if (vibrancy) {
             this._vibrancy = new Vibrancy();
@@ -174,6 +203,13 @@ export const Blur = GObject.registerClass({
         this.opacity = target.get_paint_opacity();
         const scale = width / Math.max(target.width, 1);
         const radius = this._panel ? 0 : target.get_theme_node().get_border_radius(St.Corner.TOPLEFT) * scale;
+        if (this._holders[1])
+            this._holders[1].visible = inOverview;
+        // the clones of single windows follow them on every frame; a clone of a whole group follows by itself
+        for (const holder of this._holders) {
+            if (holder.visible)
+                this._syncClones(holder, x, y);
+        }
         const key = [x, y, width, height, radius, inOverview].join();
         if (key === this._key)
             return;
@@ -181,12 +217,34 @@ export const Blur = GObject.registerClass({
         this.set_position(x, y);
         this.set_size(width, height);
         this._blurred.set_size(width + 2 * PAD, height + 2 * PAD);
-        for (const clone of this._clones) {
-            const [sx, sy] = clone.source.get_transformed_position().map(v => Number.isFinite(v) ? v : 0);
-            clone.set_position(sx - x + PAD, sy - y + PAD);
-        }
-        if (this._clones[1])
-            this._clones[1].visible = inOverview;
         this._corners?.setShape(width, height, radius);
+    }
+
+    _syncClones(holder, x, y) {
+        const group = holder._auroraSource;
+        const clones = holder._auroraClones;
+        const sources = WHOLE_GROUP_CLONES || group.width >= 1 ? [group] : group.get_children().filter(c => c.visible);
+        if (sources.length !== clones.size || sources.some(source => !clones.has(source))) {
+            for (const [source, clone] of clones) {
+                if (!sources.includes(source)) {
+                    clone.destroy();
+                    clones.delete(source);
+                }
+            }
+            sources.forEach((source, i) => {
+                let clone = clones.get(source);
+                if (!clone) {
+                    clone = new Clutter.Clone({source});
+                    clone.connect('destroy', () => clones.delete(source));
+                    clones.set(source, clone);
+                    holder.add_child(clone);
+                }
+                holder.set_child_at_index(clone, i);     // the stacking of the windows
+            });
+        }
+        for (const [source, clone] of clones) {
+            const [sx, sy] = source.get_transformed_position().map(v => Number.isFinite(v) ? v : 0);
+            clone.set_position(Math.round(sx - x + PAD), Math.round(sy - y + PAD));
+        }
     }
 });

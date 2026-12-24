@@ -59,8 +59,8 @@ TILE = squircle()
 
 # how much depth each variant gets: kept quiet on purpose
 DEPTH = {
-    'dark': {'tile_shadow': 0.30, 'sheen': 0.08, 'glyph_shadow': ('#000000', 0.45), 'alt': 0.45},
-    'light': {'tile_shadow': 0.20, 'sheen': 0.24, 'glyph_shadow': (None, 0.40), 'alt': 0.55},
+    'dark': {'tile_shadow': 0.30, 'sheen': 0.08, 'glyph_shadow': ('#000000', 0.45), 'alt': 0.45, 'deep': ('#1a1238', 0.34)},
+    'light': {'tile_shadow': 0.20, 'sheen': 0.24, 'glyph_shadow': (None, 0.40), 'alt': 0.55, 'deep': ('#1a1238', 0.20)},
 }
 
 
@@ -68,7 +68,9 @@ def compose(glyph, family, variant, palette, prefix='', accent=None):
     """Return the inner SVG (defs and shapes) of one icon.
 
     Layers, back to front: soft tile shadow, squircle tile, top sheen,
-    then the glyph with a small drop shadow: #ALT (a lighter second plane), #MAIN, #TOP.
+    then the glyph with a small drop shadow: #ALT (a lighter second plane), #LAND (a darker shade on the
+    #ALT plane only, such as land on a globe), #MAIN, #DEEP (the same shade over both, for details such
+    as an eye), #TOP.
     accent: another family for the #ALT plane, for brands with two colours (Firefox: fox and globe).
     """
     p = prefix
@@ -87,16 +89,18 @@ def compose(glyph, family, variant, palette, prefix='', accent=None):
 
     def layer(token):
         out = glyph
-        fill = f'url(#{p}a)' if token == '#ALT' and accent else g
-        for t in ('#MAIN', '#ALT', '#TOP', '#CUT'):
+        fill = f'url(#{p}a)' if token == '#ALT' and accent else d['deep'][0] if token in ('#DEEP', '#LAND') else g
+        for t in ('#MAIN', '#ALT', '#TOP', '#CUT', '#DEEP', '#LAND'):
             out = out.replace(t, fill if t == token else 'none')
         return out
 
     knock = glyph.replace('#CUT', '#000')
-    for t in ('#MAIN', '#ALT', '#TOP'):
+    for t in ('#MAIN', '#ALT', '#TOP', '#DEEP', '#LAND'):
         knock = knock.replace(t, 'none')
     alt = (layer('#ALT') if accent else f'<g opacity="{d["alt"]}">{layer("#ALT")}</g>') if '#ALT' in glyph else ''
     top = layer('#TOP') if '#TOP' in glyph else ''
+    land = f'<g opacity="{d["deep"][1]}">{layer("#LAND")}</g>' if '#LAND' in glyph else ''
+    deep = f'<g opacity="{d["deep"][1]}">{layer("#DEEP")}</g>' if '#DEEP' in glyph else ''
     return (f'<defs>{tile}{paint}'
             f'<linearGradient id="{p}s" x1="0" y1="12" x2="0" y2="170" gradientUnits="userSpaceOnUse">'
             f'<stop offset="0" stop-color="#fff" stop-opacity="{d["sheen"]}"/>'
@@ -110,7 +114,7 @@ def compose(glyph, family, variant, palette, prefix='', accent=None):
             f'<rect width="256" height="256" fill="#fff"/>{knock}</mask></defs>'
             f'<path d="{TILE}" fill="url(#{p}t)" filter="url(#{p}ts)"/>'
             f'<path d="{TILE}" fill="url(#{p}s)"/>'
-            f'<g filter="url(#{p}gs)"><g mask="url(#{p}k)">{alt}{layer("#MAIN")}</g>{top}</g>')
+            f'<g filter="url(#{p}gs)"><g mask="url(#{p}k)">{alt}{land}{layer("#MAIN")}{deep}</g>{top}</g>')
 
 
 def accent_of(icon, palette):

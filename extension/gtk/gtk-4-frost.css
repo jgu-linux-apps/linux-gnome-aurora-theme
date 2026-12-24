@@ -1,0 +1,5 @@
+/* Aurora Theme on GNOME 50: GTK cannot blur what is behind a window there (that needs GNOME 51), so the glass is a
+   little more solid than with the blur, and the wallpaper only tints through */
+@media (prefers-color-scheme: dark) { :root { --aurora-window: rgba(25, 19, 50, 0.95); --aurora-menu: rgba(36, 27, 70, 0.96); } }
+@media (prefers-color-scheme: light) { :root { --aurora-window: rgba(222, 215, 244, 0.94); --aurora-menu: rgba(224, 217, 246, 0.96); } }
+window.background, popover > contents { backdrop-filter: none; }

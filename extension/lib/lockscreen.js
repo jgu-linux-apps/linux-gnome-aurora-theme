@@ -62,9 +62,10 @@ class AuroraLockLayout extends Clutter.LayoutManager {
             Math.min(notesHeight, stackY - notesY - 16));
         d._auroraRoom = [Math.round(stackY - notesY - 16), Math.round(notesHeight)];     // read by the tests
 
-        // as the Shell: the unlock options at the bottom start, the switch user button at the bottom end
+        // as the Shell: the unlock options at the bottom start, the switch user button at the bottom end (GNOME Shell 51
+        // groups it with other buttons; 50 has only the switch user button there, and no unlock options)
         const rtl = d.get_text_direction() === Clutter.TextDirection.RTL;
-        for (const [actor, start] of [[d._authIndicatorButton, true], [d._bottomButtonGroup, false]]) {
+        for (const [actor, start] of [[d._authIndicatorButton, true], [d._bottomButtonGroup ?? d._otherUserButton, false]]) {
             if (!actor?.visible)
                 continue;
             const [, , w, h] = actor.get_preferred_size();
@@ -120,7 +121,8 @@ export class LockScreen {
     }
 
     _decorate(dialog) {
-        if (dialog._auroraTop || !dialog._clock || !dialog._stack)
+        // anything missing (a later GNOME Shell may rename it) leaves the stock lock screen
+        if (dialog._auroraTop || !dialog._clock?._time || !dialog._clock?._date || !dialog._stack || !dialog._promptBox || !dialog._notificationsBox)
             return;
         const mainBox = dialog._stack.get_parent();
         const clock = dialog._clock;

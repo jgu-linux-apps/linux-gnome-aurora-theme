@@ -88,7 +88,7 @@ Architecture: all
 Maintainer: JGu
 Section: gnome
 Priority: optional
-Depends: gnome-shell (>= 51~), gnome-shell (<< 52~)
+Depends: gnome-shell (>= 50~), gnome-shell (<< 52~)
 Recommends: papirus-icon-theme
 Description: Aurora look for the whole GNOME Shell
  Blurred navy-violet (dark) or muted lavender (light) glass for the top bar,
@@ -96,7 +96,8 @@ Description: Aurora look for the whole GNOME Shell
  and the same look inside GTK apps (Files, Calculator, Settings...), the lock
  screen and, when turned on with gnome-aurora-theme-login, the login screen.
  Also the Aurora icon themes (Aurora-Icons-Dark and Aurora-Icons-Light), which
- follow light and dark; icons not drawn yet come from Papirus.
+ follow light and dark; small symbolic toolbar and status icons come from Papirus.
+ Works on Ubuntu 26.04 LTS (GNOME Shell 50) and Ubuntu 26.10 (GNOME Shell 51).
  And eleven Aurora wallpapers, each a light/dark pair, in Settings > Appearance,
  and an Aurora boot splash, turned on with gnome-aurora-theme-boot.
  Turn it on in the Extensions app after logging in again.

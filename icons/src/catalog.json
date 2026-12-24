@@ -192,7 +192,8 @@
    "family": "teal",
    "names": [
     "org.gnome.Resources",
-    "org.gnome.SystemMonitor"
+    "org.gnome.SystemMonitor",
+    "net.nokyan.Resources"
    ]
   },
   {

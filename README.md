@@ -10,12 +10,14 @@ It covers the top bar, menus, Quick Settings, notifications, the lock and login 
 icons and wallpapers, so the whole system looks like one piece. No Shell file is replaced, and turning the extension
 off brings back the previous look at once.
 
-Requires **GNOME Shell 51** (Ubuntu 26.10). The interface is in English, and in Polish on a Polish system.
+Works on **Ubuntu 26.04 LTS** (GNOME Shell 50) and **Ubuntu 26.10** (GNOME Shell 51); see
+[Supported systems](#supported-systems). The interface is in English, and in Polish on a Polish system.
 
 ## Contents
 
 - [Features](#features)
 - [Screenshots](#screenshots)
+- [Supported systems](#supported-systems)
 - [Install](#install)
 - [Settings](#settings)
 - [Light and dark](#light-and-dark)
@@ -44,7 +46,8 @@ Requires **GNOME Shell 51** (Ubuntu 26.10). The interface is in English, and in 
 **Apps**
 
 - GTK 4 and libadwaita apps get the same glass, with a real blur of what is behind the window. This covers Files,
-  Calculator, Settings, Text Editor and others.
+  Calculator, Settings, Text Editor and others. On GNOME 50 the glass of apps is a little more solid and not blurred,
+  because blurring behind a window needs GNOME 51 (see [Blur on Ubuntu 26.04](#blur-on-ubuntu-2604-gnome-50)).
 - Their right-click menus are themed too, and selected rows are a soft navy.
 - Older GTK 3 apps get the colours only partly. libhandy apps such as Disks keep their own look.
 
@@ -68,6 +71,7 @@ Requires **GNOME Shell 51** (Ubuntu 26.10). The interface is in English, and in 
 - Two icon themes are included: Aurora-Icons-Dark and Aurora-Icons-Light. They switch together with light/dark.
 - They cover app, folder, device and file-type icons, without rims.
 - Every app name in Papirus's list has an Aurora icon. See [icons/README.md](icons/README.md).
+- Snaps such as Firefox, App Center, Firmware Updater and Security Center get their Aurora icon too.
 
 **Wallpapers**
 
@@ -88,12 +92,42 @@ Requires **GNOME Shell 51** (Ubuntu 26.10). The interface is in English, and in 
 
 ![Aurora Icons for apps](icons/docs/preview-apps.png)
 
+## Supported systems
+
+| Ubuntu | GNOME Shell | Status |
+|---|---|---|
+| 26.04 LTS | 50 | Supported. App windows are frosted, not blurred ([details](#blur-on-ubuntu-2604-gnome-50)). |
+| 26.10 | 51 | Supported. |
+| 27.04 | 52 (expected) | Not yet. It is added after it has been tested. |
+
+The package installs only next to a GNOME Shell it was tested with (`gnome-shell (>= 50~), gnome-shell (<< 52~)`).
+A new GNOME Shell version is added to the extension and to that range only after the whole theme has been tried on it:
+the Shell, the lock and login screens, the boot splash and the apps.
+
+### Blur on Ubuntu 26.04 (GNOME 50)
+
+One package serves both systems, and on 26.04 the theme looks the same except for the app windows:
+
+| | 26.04 (GNOME 50) | 26.10 (GNOME 51) |
+|---|---|---|
+| Top bar, dock, menus, calendar, Quick Settings, notifications | blurred | blurred |
+| Overview, app grid, lock screen, login screen | blurred | blurred |
+| App windows (Files, Settings, Calculator, Text Editor…) | frosted, not blurred | blurred |
+
+Why: the Shell glass is drawn by the extension itself, so it is blurred on both versions. The blur behind app
+windows comes from the system instead: Mutter 51 and GTK 4.24 support the Wayland background effect that apps ask for,
+and GNOME 50 has no such effect. On 26.04 the Aurora glass of apps is therefore a little more solid (about 95 %
+opaque) and shows the wallpaper only faintly, so text stays readable over busy windows.
+
+The **Blur** setting works the same on both: off, the Shell glass keeps its colours and becomes nearly solid. On
+26.04 app windows are frosted with Blur on and nearly solid with it off.
+
 ## Install
 
-Download `linux-gnome-aurora-theme_0.6.0_all.deb` and install it:
+Download `linux-gnome-aurora-theme_0.7.0_all.deb` and install it:
 
 ```bash
-sudo apt install ./linux-gnome-aurora-theme_0.6.0_all.deb
+sudo apt install ./linux-gnome-aurora-theme_0.7.0_all.deb
 ```
 
 Log out and back in (needed on Wayland). Then turn on **Aurora Theme** in the Extensions app.
@@ -104,7 +138,7 @@ Open the Extensions app and choose **Aurora Theme** → Settings. Every switch i
 
 | Setting | What it does |
 |---|---|
-| **Blur** | Blurs what is behind the top bar, menus, pop-ups and app windows. Off: the same colours, nearly solid. |
+| **Blur** | Blurs what is behind the top bar, menus, pop-ups and app windows (app windows on GNOME 51 only). Off: the same colours, nearly solid. |
 | **Theme apps too** | Gives Files, Calculator, Settings and other GTK apps the Aurora colours as well. |
 | **Aurora icons** | Uses Aurora-Icons-Dark or -Light to match the mode. Off: the icons you chose before come back. |
 | **Dark style** | **Violet** (the default) or **Near black**. Light mode stays the same. |
@@ -234,6 +268,9 @@ sudo apt remove linux-gnome-aurora-theme
 - **Icons:** the icon theme is set to Aurora-Icons-Dark or -Light to match the mode. The theme you used before is kept
   in `~/.config/gnome-aurora-theme/icon-theme-before`. It comes back when the extension or the icons switch is turned
   off. If you pick another icon theme yourself, the switch turns off and your choice stays.
+- **Snap launchers:** snaps name an icon file instead of an icon, which no icon theme can replace. While the Aurora
+  icons are on, such a launcher gets a copy in `~/.local/share/applications` that names the Aurora icon. Each copy is
+  marked and is removed again with the icons; a copy you made yourself is never touched.
 
 Everything is put back when the extension is turned off.
 

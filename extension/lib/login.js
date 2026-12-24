@@ -156,15 +156,21 @@ export class LoginScreen {
             original.apply(this, args);
             self._safely(this, () => self._decorate(this));
         });
-        // the dialog places the password box by the middle of the screen and the user list in the middle: both go down
-        injections.overrideMethod(proto, '_getFixedTopActorAllocation', original => function (dialogBox, actor) {
-            const box = original.call(this, dialogBox, actor);
-            if (this._aurora && actor === this._authPrompt)
-                self._safely(this, () => self._toBottom(box, dialogBox));
-            return box;
-        });
+        // the dialog places the password box by the middle of the screen and the user list in the middle: both go down.
+        // GNOME Shell 51 places the password box with its own method; 50 places it like the user list.
+        const fixedTop = typeof proto._getFixedTopActorAllocation === 'function';
+        if (fixedTop) {
+            injections.overrideMethod(proto, '_getFixedTopActorAllocation', original => function (dialogBox, actor) {
+                const box = original.call(this, dialogBox, actor);
+                if (this._aurora && actor === this._authPrompt)
+                    self._safely(this, () => self._toBottom(box, dialogBox));
+                return box;
+            });
+        }
         injections.overrideMethod(proto, '_getCenterActorAllocation', original => function (dialogBox, actor) {
             const box = original.call(this, dialogBox, actor);
+            if (this._aurora && !fixedTop && actor === this._authPrompt)
+                self._safely(this, () => self._toBottom(box, dialogBox));
             if (this._aurora && actor === this._userSelectionBox) {
                 // the whole height, so the dialog has nothing to add; a spacer inside pushes the users down
                 box.y1 = dialogBox.y1;

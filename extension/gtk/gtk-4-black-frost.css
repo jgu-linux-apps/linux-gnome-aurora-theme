@@ -1,0 +1,2 @@
+/* Aurora Theme, black variant, on GNOME 50: as gtk-4-frost.css */
+@media (prefers-color-scheme: dark) { :root { --aurora-window: rgba(8, 8, 10, 0.95); --aurora-menu: rgba(14, 14, 16, 0.96); } }
